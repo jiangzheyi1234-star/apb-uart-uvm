@@ -1,0 +1,52 @@
+[
+  {
+    "bundled_path": "close_rates/simulation.txt",
+    "sha256": "e3983817cdfbaa4e328c9090134a68a4ca25dec58d83e55dc2754bcaf8e0d0bd",
+    "bytes": 328
+  },
+  {
+    "bundled_path": "close_rates/waves.vcd",
+    "sha256": "676b84d5ad8442a91deee0457a2202efe0ddfa8b4e702f1c29a28a67130f1667",
+    "bytes": 216115
+  },
+  {
+    "bundled_path": "compile.txt",
+    "sha256": "b92efe038799cbaa4746d173cd463aeaaa0e20ab9c4fb47f633fcbf96b1fc33e",
+    "bytes": 2893
+  },
+  {
+    "bundled_path": "equal_rates_phase_shift/simulation.txt",
+    "sha256": "48529198ded9b932c6b0d0f9fc09b6e9d1e07e424b016d40f9a88833e1c4789e",
+    "bytes": 327
+  },
+  {
+    "bundled_path": "equal_rates_phase_shift/waves.vcd",
+    "sha256": "b6137664f4b527de41018e83f05b0485faabdc5f1a89576325918dd786b023b8",
+    "bytes": 200378
+  },
+  {
+    "bundled_path": "report.json",
+    "sha256": "f1165abd5dcefbcd4513f70f80d244014ac622b9f62048adfe53feb0b53c210f",
+    "bytes": 3648
+  },
+  {
+    "bundled_path": "source_fast/simulation.txt",
+    "sha256": "91c9ac334e65a03631cdd8f063551de0c8fb2aea2cbe58712ebbdc83f0106cee",
+    "bytes": 329
+  },
+  {
+    "bundled_path": "source_fast/waves.vcd",
+    "sha256": "b3d1094f11a9f19bb81a3ed799d9cd46b963b5d5871c8e78275aacc1321d3b68",
+    "bytes": 322013
+  },
+  {
+    "bundled_path": "target_fast/simulation.txt",
+    "sha256": "d0723cbc99b8a722e4063c8746ed631f5fa729f754a7416b235897b28ebc602b",
+    "bytes": 324
+  },
+  {
+    "bundled_path": "target_fast/waves.vcd",
+    "sha256": "b9d9de7645fb9d4cf35f3152884d15f9c7f621f2a10ca8e14f2b84c332c00681",
+    "bytes": 165472
+  }
+]

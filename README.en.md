@@ -23,6 +23,8 @@ The subsystem places the fixed PULP UART and an original 64 × 32-bit RAM / MBIS
 
 The subsystem passed **12/12 runs** across four tests and three seeds. The workbench links each run to its log, report and same-run VCD. Its implementation view compares the baseline controller and a one-buffer hold ECO under the same 10 ns pre-layout constraints. Worst hold slack moves from **−0.00636 ns** to **+0.00375 ns**, with setup worst slack at **+4.88060 ns**. The comparison links gate simulation and 58-cell scan evidence for both versions. [Verification plan](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#plan) · [Implementation and DFT](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#frontend)
 
+The dual-clock APB wrapper gives the host and peripherals independent clocks. All four configurations pass with **504 matching completions** on each side and one clock-pause reset abort and recovery in each run. [Interface and replay](docs/apb_cdc.md) · [Regression logs](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#cdc) · [Reset waveform](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#cdc-reset)
+
 ## Requirements and setup
 
 The toolchain uses Python 3.12, Verilator 5.054 and Accellera UVM 2020.3.1 with SHA-256-pinned source archives. [Full CI run 45321619200](https://github.com/jiangzheyi1234-star/apb-uart-uvm/actions/runs/45321619200) completed UART, RAL, upstream-baseline and independent APB protocol verification on GitHub Ubuntu 24.04 at source revision `127f21e0d695cd0e6aa32b46541b158196058679`. Questa/VCS entry points are provided; dynamic commercial-simulator results are not available.

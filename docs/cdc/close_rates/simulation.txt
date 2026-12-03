@@ -1,0 +1,3 @@
+VCD info: dumpfile waves.vcd opened for output.
+APB_CDC_TEST_PASS src_half_ns=5 dst_half_ns=7 phase_ns=3 source_completed=139 target_completed=139 target_setups=140 source_wait_cycles=1212 target_wait_cycles=6 errors=6 aborted=1 uart_loopback=1 mbist_done=1
+tb/cdc/tb_apb_peripheral_cdc.sv:295: $finish called at 16481000 (1ps)

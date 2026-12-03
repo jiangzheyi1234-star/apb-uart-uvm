@@ -19,6 +19,7 @@ import shutil
 import sys
 
 from build_evidence import read_json, validate_transcript
+from cdc_evidence import cdc_data
 from frontend_evidence import frontend_data
 from hold_evidence import hold_data
 from report_coverage import native_summary, parse_records, lcov_summary, lcov_file_details, source_scope
@@ -562,7 +563,7 @@ def subsystem_data(report_path: Path, output: Path, *, published: bool = False) 
 
 
 def build(root: Path, output: Path, template: Path, version: str, repository: str, commit: str | None = None,
-          subsystem_report: Path | None = None) -> dict:
+          subsystem_report: Path | None = None, cdc_report: Path | None = None) -> dict:
     root, output = root.resolve(), output.resolve()
     ref = commit or "main"
     # Preserve legacy repository/ref handling. New drilldown links must name a
@@ -619,6 +620,16 @@ def build(root: Path, output: Path, template: Path, version: str, repository: st
                                "scope": "独立 UVM 回归", "note": "故障用例检查首错诊断及恢复。历史 UART 回归单独统计。"})
         data["project"]["source_note"] += " RAM / MBIST 子系统结果以独立回归报告和源码快照为准。"
         extra_plan = read_json(template / "subsystem-verification-plan.json")["groups"]
+    bundled_cdc = cdc_report is None and (root / "cdc" / "inputs.json").is_file()
+    if cdc_report is not None or bundled_cdc:
+        report = root / "cdc" / "report.json" if bundled_cdc else cdc_report
+        cdc_rows, cdc_waves, cdc_inputs = cdc_data(report, output, published=bundled_cdc)
+        rows.extend(cdc_rows)
+        waves.extend(cdc_waves)
+        inputs.extend(cdc_inputs)
+        data["suites"].append({"id": "apb_cdc", "title": "双时钟 APB", "kind": "protocol",
+                               "scope": "Icarus Verilog · 4 组时钟配置", "note": "覆盖传输、从端错误响应与停钟复位恢复。"})
+        extra_plan.extend(read_json(template / "cdc-verification-plan.json")["groups"])
     frontend_base = root / "frontend"
     if (frontend_base / "inputs.json").is_file():
         checks, frontend_waves, frontend_inputs = frontend_data(frontend_base, root)
@@ -636,7 +647,8 @@ def build(root: Path, output: Path, template: Path, version: str, repository: st
         inputs.extend(hold_inputs)
         if output != root:
             shutil.copytree(hold_base, output / "frontend_hold", dirs_exist_ok=True)
-    if output != root and (subsystem_report is not None or bundled_subsystem or "frontend_checks" in data):
+    if output != root and (subsystem_report is not None or bundled_subsystem or cdc_report is not None
+                           or bundled_cdc or "frontend_checks" in data):
         # Supply every historical artifact referenced by the combined view.
         for directory in ("release", "features", "protocol", "reproductions", "ci"):
             if (root / directory).is_dir():
@@ -690,10 +702,13 @@ def main() -> int:
     parser.add_argument("--repository", default="jiangzheyi1234-star/apb-uart-uvm")
     parser.add_argument("--commit", help="Optional source commit associated with this report")
     parser.add_argument("--subsystem-report", type=Path, help="Optional real subsystem report.json for the combined local workbench")
+    parser.add_argument("--cdc-report", type=Path, help="Optional real dual-clock report.json with four raw VCDs")
     args = parser.parse_args()
     try:
-        output = args.out or (ROOT / "results" / "subsystem_workbench" if args.subsystem_report else ROOT / "docs")
-        data = build(args.evidence_root, output, args.template, args.version, args.repository, args.commit, args.subsystem_report)
+        output = args.out or (ROOT / "results" / "subsystem_workbench" if args.subsystem_report else
+                              ROOT / "results" / "cdc_workbench" if args.cdc_report else ROOT / "docs")
+        data = build(args.evidence_root, output, args.template, args.version, args.repository, args.commit,
+                     args.subsystem_report, args.cdc_report)
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(f"DASHBOARD_ERROR: {error}", file=sys.stderr)
         return 1

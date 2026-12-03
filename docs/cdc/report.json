@@ -1,0 +1,68 @@
+{
+  "simulator": "Icarus Verilog version 12.0 (stable) ()",
+  "compile_log": "compile.txt",
+  "inputs": {
+    "sim/files_cdc.f": "ed994b56f4bbab79c8694ea95f745f9f8af6d9057132e25b385116060dd801bd",
+    "rtl_fixed/io_generic_fifo.sv": "9d05f38b5144cf328207c25de5e603f1a069f0a4a75779135032fb0a1625b554",
+    "rtl_fixed/uart_tx.sv": "3a41c83239ada87024d8321be1f6097caf6b1c36c4b9761a4e7c56f7a18cc306",
+    "rtl_fixed/uart_rx.sv": "e6e07da7333d0d1e5c56a87d43b730ebeaa4b46442adb0d79d2d695a8da2a3d1",
+    "rtl_fixed/uart_interrupt.sv": "5821d41e14ab33704138b2e59bc06e113aeb969b808841e672bf7b7e385c6375",
+    "rtl_fixed/apb_uart.sv": "a708e1c59b172c12ed2613ec5796bc008fca6a61c2536f8f8b9519934015498e",
+    "rtl_subsystem/apb_ram_mbist.sv": "3743009dcec9bee56d361beb5167dc9709d967d7d16a086ca4cd80ba72d074f0",
+    "rtl_subsystem/apb_sync_ram.sv": "066d2c2e974b4aedf4b6721ec8a2e216d97f8a86a89f5b8f69f98ca4606573bd",
+    "rtl_subsystem/apb_peripheral_subsystem.sv": "d17afcb61342e0c5ec251e1afca79e2df757dd5bb4cd42958ec1a22a1bcc4fd9",
+    "rtl_subsystem/apb_peripheral_top.sv": "3217561d7e654316e18817b5b181e3a07d259662d00c8fd1ac83e8dae5d5275a",
+    "rtl_subsystem/apb_cdc_bridge.sv": "5eda326ab09565a20024ece9c2d7e47b922a860442879a9512000a6fb13f785e",
+    "rtl_subsystem/apb_peripheral_cdc_top.sv": "77fdb0810bacf62d6d59add348e51a43515292907164f401998c69b449599a27",
+    "tb/cdc/tb_apb_peripheral_cdc.sv": "8e454c6437c8d3c06d52f51d1d2ae32f55d28f23b8230cd5fe9469fc3e8ce81e"
+  },
+  "passed": 4,
+  "total": 4,
+  "runs": [
+    {
+      "case": "source_fast",
+      "source_period_ns": 6,
+      "target_period_ns": 22,
+      "target_start_offset_ns": 2,
+      "returncode": 0,
+      "status": "PASS",
+      "log": "source_fast/simulation.txt",
+      "pass_detail": "APB_CDC_TEST_PASS src_half_ns=3 dst_half_ns=11 phase_ns=2 source_completed=184 target_completed=184 target_setups=185 source_wait_cycles=3536 target_wait_cycles=6 errors=6 aborted=1 uart_loopback=1 mbist_done=1",
+      "waveform": "source_fast/waves.vcd"
+    },
+    {
+      "case": "target_fast",
+      "source_period_ns": 22,
+      "target_period_ns": 6,
+      "target_start_offset_ns": 1,
+      "returncode": 0,
+      "status": "PASS",
+      "log": "target_fast/simulation.txt",
+      "pass_detail": "APB_CDC_TEST_PASS src_half_ns=11 dst_half_ns=3 phase_ns=1 source_completed=61 target_completed=61 target_setups=62 source_wait_cycles=244 target_wait_cycles=6 errors=6 aborted=1 uart_loopback=1 mbist_done=1",
+      "waveform": "target_fast/waves.vcd"
+    },
+    {
+      "case": "close_rates",
+      "source_period_ns": 10,
+      "target_period_ns": 14,
+      "target_start_offset_ns": 3,
+      "returncode": 0,
+      "status": "PASS",
+      "log": "close_rates/simulation.txt",
+      "pass_detail": "APB_CDC_TEST_PASS src_half_ns=5 dst_half_ns=7 phase_ns=3 source_completed=139 target_completed=139 target_setups=140 source_wait_cycles=1212 target_wait_cycles=6 errors=6 aborted=1 uart_loopback=1 mbist_done=1",
+      "waveform": "close_rates/waves.vcd"
+    },
+    {
+      "case": "equal_rates_phase_shift",
+      "source_period_ns": 10,
+      "target_period_ns": 10,
+      "target_start_offset_ns": 2,
+      "returncode": 0,
+      "status": "PASS",
+      "log": "equal_rates_phase_shift/simulation.txt",
+      "pass_detail": "APB_CDC_TEST_PASS src_half_ns=5 dst_half_ns=5 phase_ns=2 source_completed=120 target_completed=120 target_setups=121 source_wait_cycles=846 target_wait_cycles=6 errors=6 aborted=1 uart_loopback=1 mbist_done=1",
+      "waveform": "equal_rates_phase_shift/waves.vcd"
+    }
+  ],
+  "source_report_sha256": "ea54431a0ec90f034252f832d5426c96c3f11d6888ead6787b7864c3df82f40a"
+}

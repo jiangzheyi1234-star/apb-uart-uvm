@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a dual-clock APB wrapper for UART, RAM and MBIST, with synchronized local reset release and a four-configuration regression. Link same-run logs and reset VCDs from the workbench.
+
 - Group failing runs by their recorded diagnostics in the regression view, retaining the exact run and its evidence. Add signal-name and hierarchy search to the waveform controls.
 - Import declared JUnit test attachments from an explicit artifact root and expose the archived files alongside their run.
 - Add a portable workbench importer for other verification projects. Build an offline report from JUnit XML, or link a project manifest's test plan, exact run records, logs, reports and selected VCD signals.

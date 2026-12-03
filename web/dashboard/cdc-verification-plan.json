@@ -1,0 +1,19 @@
+{
+  "groups": [
+    {
+      "id": "dual-clock-apb",
+      "title": "双时钟 APB · 传输与复位",
+      "items": [
+        {
+          "id": "apb-cdc-transfer-reset",
+          "title": "跨域传输、停钟复位与恢复",
+          "summary": "按四组时钟配置核对两端 APB 事务、错误响应、UART 环回和 MBIST。外设停钟时中止在途读，并检查两端复位释放边沿与恢复后的读写。",
+          "checks": [{
+            "suite_id": "apb_cdc",
+            "tests": ["source_fast", "target_fast", "close_rates", "equal_rates_phase_shift"]
+          }]
+        }
+      ]
+    }
+  ]
+}

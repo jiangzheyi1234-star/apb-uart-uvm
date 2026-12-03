@@ -15,6 +15,7 @@
 | [检查器敏感性](checker_sensitivity.md) | 受控故障、指定错误 ID、正常对照与判定条件 |
 | [独立 APB 协议验证](apb_protocol.md) | 可编程从设备、等待/错误响应、复位中止、超时与恢复要求 |
 | [APB RAM / MBIST 子系统](subsystem.md) | 自研控制器、March C−、复位和访问仲裁、独立故障验证和证据 |
+| [双时钟 APB 外设集成](apb_cdc.md) | APB 请求与响应跨域、分域复位、异步时钟仿真与桥接器综合 |
 | [控制器综合、STA 与扫描链](../flow/frontend/README.md) | 标准单元映射、时序约束、门级比较与扫描验证流程 |
 | [离线交互工作台](dashboard.md) | 数据生成、真实 VCD 解码、游标/缩放和证据分发 |
 
@@ -32,6 +33,7 @@
 | [RAL 与检查器报告](features/index.html) | RAL 访问计数、四类故障检出与六次正常对照 |
 | [独立 APB 协议报告](protocol/index.html) | 正向、超时负向及恢复对照的原始状态、审计分类和代表性 VCD |
 | [RAM / MBIST 子系统报告](subsystem/report.json) | 12 次独立 UVM 运行及同次日志和 VCD，通过工作台验证计划导航 |
+| [双时钟 APB 回归报告](cdc/report.json) · [停钟复位波形](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#cdc-reset) | 四组时钟配置的逐次日志、原始 VCD 和事务核对 |
 | [前端基线报告](frontend/report.json) · [Hold 修复证据](frontend_hold/README.md) | 同约束下的控制器综合、STA、门级对照及扫描检查，两版结果从工作台「实现与 DFT」导航 |
 | [GitHub CI 记录](ci/README.md) | 远端运行的提交身份、步骤状态与原始验收报告 |
 

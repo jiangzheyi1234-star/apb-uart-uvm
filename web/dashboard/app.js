@@ -134,6 +134,10 @@
   const suitesById=new Map(suites.map(suite=>[suite.id,suite]));
   const runsById=new Map(runs.filter(run=>hasId(run.id)).map(run=>[run.id,run]));
   const suiteTitle = id => text(suitesById.get(id)?.title || id);
+  const cdcDemo = !portable && runsById.get("apb_cdc:close_rates");
+  const runCase = run => run.clock_case && run.suite_id === "apb_cdc"
+    ? `${number(run.clock_case.source_period_ns)} / ${number(run.clock_case.target_period_ns)} ns · 外设偏移 ${number(run.clock_case.target_start_offset_ns)} ns`
+    : `seed ${text(run.seed)}`;
   const state={tab:"overview",caseIndex:1,plan:{groupId:"",itemId:"",runId:"",failures:false},
     reg:{runId:"",suite:"",variant:"",test:"",seed:"",status:"",phase:"",query:"",page:1,size:25,sort:"recorded"},
     failureBuckets:{open:false,opened:new Set(),runIds:new Map()},
@@ -176,7 +180,7 @@
       other:rows.filter(run=>!["PASS","FAIL"].includes(run.raw_status)).length};
   }
 
-  function setView(name, focus=false) {
+  function setView(name, focus=false, anchor=null) {
     if (name === "plan" && !planGroups.length) name="regressions";
     if (!Object.hasOwn(viewTitles, name)) name="overview";
     if (name !== "waveforms") state.waveReturn = null;
@@ -186,7 +190,8 @@
     nav.querySelectorAll("button[data-tab]").forEach(node=>{
       if(node.dataset.tab===name||(!portable&&node.dataset.tab==="plan"&&["regressions","frontend"].includes(name)))node.setAttribute("aria-current","page");else node.removeAttribute("aria-current");
     });
-    try { if(location.hash!=="#"+name)history.replaceState(null,"","#"+name); } catch (_) { if(location.hash!=="#"+name)location.hash=name; }
+    const route = anchor || name;
+    try { if(location.hash!=="#"+route)history.replaceState(null,"","#"+route); } catch (_) { if(location.hash!=="#"+route)location.hash=route; }
     root.replaceChildren();
     ({overview:portable ? renderPortableOverview : renderOverview,plan:renderVerificationPlan,regressions:renderRegressions,frontend:renderFrontend,coverage:renderCoverage,waveforms:renderWaveforms,architecture:renderArchitecture,defects:renderDefects})[name]();
     if(focus) {
@@ -208,10 +213,11 @@
     showRuns({runId:run.id,suite:String(run.suite_id??"__missing__"),variant:String(run.variant??"__missing__"),test:String(run.test??"__missing__"),seed:String(run.seed??"__missing__"),phase:run.phase?String(run.phase):""});
   }
   function showWave(id, eventId = null) {
-    state.waveReturn = {view:state.tab, filters:state.tab === "regressions" ? {...state.reg} : null};
+    state.waveReturn = {view:state.tab, anchor:location.hash === "#cdc" ? "cdc" : null,
+      filters:state.tab === "regressions" ? {...state.reg} : null};
     state.waveId = id;
     state.waveFocusEventId = eventId;
-    setView("waveforms", true);
+    setView("waveforms", true, cdcDemo && originalWaveFor(cdcDemo)?.id === id ? "cdc-reset" : null);
   }
   function intro(message) { root.append(el("div",{className:"view-intro"},el("p",{},message))); }
   function evidenceLinks(items) { return el("div",{className:"evidence-links"},list(items).map(item=>link(text(item.label),item.url))); }
@@ -525,6 +531,9 @@
   }
   function countersFor(run) {
     const m=run.metrics||{};
+    if (run.suite_id==="apb_cdc")
+      return el("div",{},`两端各完成 ${number(m.apb_completed)} 笔`,el("span",{className:"row-secondary"},
+        `错误响应 ${number(m.apb_error_responses)} · 复位中止 ${number(m.reset_aborts)}`));
     if(finite(m.apb_completed)||finite(m.apb_reads)||finite(m.apb_writes)) {
       return el("div",{},`完成 ${number(m.apb_completed)}`,el("span",{className:"row-secondary"},`读 ${number(m.apb_reads)} · 写 ${number(m.apb_writes)}`),finite(m.max_wait)?el("span",{className:"row-secondary"},`最大等待 ${m.max_wait} 周期`):null);
     }
@@ -536,7 +545,8 @@
     if(frontendChecks.length||frontendStages.length)views.push(["frontend","实现与 DFT"]);
     return el("div", {className:"coverage-modes", role:"group", "aria-label":"计划与回归视图"},
       views.map(([view,label]) =>
-        button(label, () => setView(view, true), {className:"coverage-mode", "aria-pressed":String(state.tab===view)})));
+        button(label, () => setView(view, true), {className:"coverage-mode", "aria-pressed":String(state.tab===view)})),
+      cdcDemo ? link("双时钟 APB", "#cdc", {className:"coverage-mode"}) : null);
   }
 
   function frontendStatus(check) {
@@ -759,8 +769,9 @@
   function renderPlanRun(run) {
     const waveform = originalWaveFor(run);
     const diagnostics = runDiagnostics(run);
-    const context = [suiteTitle(run.suite_id), variantName(run.variant), `seed ${text(run.seed)}`];
-    if (run.phase) context.push(phaseName(run.phase));
+    const cdc = run.suite_id === "apb_cdc" && !portable;
+    const context = cdc ? [suiteTitle(run.suite_id), runCase(run)] : [suiteTitle(run.suite_id), variantName(run.variant), runCase(run)];
+    if (run.phase && !cdc) context.push(phaseName(run.phase));
     if (run.mutation) context.push(run.mutation);
     return el("section", {className:"plan-run-evidence", "aria-label":"当前运行证据"},
       el("div", {className:"plan-evidence-header"},
@@ -769,8 +780,10 @@
         resultBadges(run)),
       el("div", {className:"row-actions"}, portable ? portableEvidenceLinks(run, waveform) : [
         run.log_url ? link("原始日志", run.log_url, {target:"_blank", rel:"noopener"}) : null,
-        waveform ? button("查看同次波形", () => showWave(waveform.id), {className:"link-button"}) : null,
+        waveform ? button(cdc ? "查看复位波形" : "查看同次波形", () => showWave(waveform.id), {className:"link-button"}) : null,
+        cdc && waveform?.source?.url ? link("原始 VCD", waveform.source.url) : null,
         run.report_url ? link("原始报告", run.report_url, {target:"_blank", rel:"noopener"}) : null]),
+      cdc ? countersFor(run) : null,
       waveform || (portable && run.vcd_url) ? null : el("p", {className:"plan-wave-status secondary"}, run.waveform_unavailable || "本次运行未归档波形。"),
       diagnostics.length ? el("pre", {className:"plan-log-excerpt", tabIndex:0, "aria-label":"原始日志摘录"}, diagnostics.join("\n")) : null,
       reproductionEvidence(run));
@@ -801,6 +814,7 @@
 
     function updateItems() {
       const items = itemsOf(group);
+      const cdc = group.id === "dual-clock-apb" && !portable;
       const rowControls = [];
       const itemRows = items.map(item => {
         const results = counts(runsFor(item));
@@ -826,9 +840,9 @@
           results.other ? badge(`其他状态 ${results.other}`, "unknown") : null,
           results.total ? null : badge("未记录", "unknown"),
           item.binding_status === "partial" ? el("span", {className:"secondary"}, "部分用例未记录") : null);
-        return el("tr", {}, el("th", {scope:"row"}, title), el("td", {}, `${number(tests.size)} 个用例`), el("td", {}, statuses));
+        return el("tr", {}, el("th", {scope:"row"}, title), el("td", {}, `${number(tests.size)} ${cdc ? "组配置" : "个用例"}`), el("td", {}, statuses));
       });
-      listHost.replaceChildren(table(["验证项", "映射用例", "归档结果"], itemRows, {className:"table-scroll compact plan-point-table"}));
+      listHost.replaceChildren(table(["验证项", cdc ? "时钟矩阵" : "映射用例", "归档结果"], itemRows, {className:"table-scroll compact plan-point-table"}));
       function open(item, failures) {
         if (item.id !== plan.itemId || failures !== plan.failures) plan.runId = "";
         Object.assign(plan,{itemId:item.id, failures});
@@ -843,6 +857,7 @@
 
     function updateRuns(item) {
       const allRuns = runsFor(item);
+      const cdc = group.id === "dual-clock-apb" && !portable;
       const report = counts(allRuns);
       const selectedRuns = plan.failures ? allRuns.filter(run=>run.raw_status==="FAIL") : allRuns;
       const evidence = el("div", {id:"plan-selected-run"});
@@ -853,7 +868,7 @@
         evidence.replaceChildren(renderPlanRun(run));
       };
       const body = selectedRuns.map(run => {
-        const context = [variantName(run.variant), `seed ${text(run.seed)}`];
+        const context = cdc ? [runCase(run)] : [variantName(run.variant), runCase(run)];
         if (run.mutation) context.push(run.mutation);
         const control = button(text(run.raw_status), () => {
           choose(run);
@@ -882,7 +897,7 @@
       const unrecorded = list(item.checks).flatMap(check => list(check?.missing_tests));
       itemHost.replaceChildren(panel(text(item.title), item.summary || null, mode,
         unrecorded.length ? el("p", {className:"secondary"}, `未归档用例 · ${unrecorded.join("、")}`) : null,
-        body.length ? table([portable ? "测试用例" : "UVM 用例", "版本 / seed", "原始状态"], body,
+        body.length ? table([cdc ? "回归配置" : portable ? "测试用例" : "UVM 用例", cdc ? "主机 / 外设周期" : "版本 / seed", "原始状态"], body,
           {className:"table-scroll compact plan-run-table", tabIndex:0, "aria-label":"归档运行"}) :
           el("p", {className:"secondary"}, "当前筛选无归档运行。"), evidence));
       const selected = selectedRuns.find(run => run.id === plan.runId) || (plan.failures ? selectedRuns[0] : null);
@@ -952,9 +967,10 @@
               !portable || finite(run.metrics?.duration_s) ? [el("dt",{},"用时"),el("dd",{},duration)] : null),
             excerpt.length ? el("pre",{className:"plan-log-excerpt",tabIndex:0,"aria-label":"原始日志摘录"},excerpt.join("\n")) : null);
           return el("tr",{className:"regression-row"},
-            el("td",{className:"reg-col-test","data-label":"测试 / 范围"},el("code",{className:portable ? "wrap-anywhere" : null},text(run.test)),el("span",{className:"row-secondary"},suiteTitle(run.suite_id))),
+            el("td",{className:"reg-col-test","data-label":"测试 / 范围"},el("code",{className:portable ? "wrap-anywhere" : null},text(run.test)),el("span",{className:"row-secondary"},suiteTitle(run.suite_id)),
+              run.suite_id==="apb_cdc" ? el("span",{className:"row-secondary"},runCase(run)) : null),
             hasVariant ? el("td",{className:"reg-col-variant","data-label":"版本"},variantName(run.variant)) : null,
-            el("td",{className:"reg-col-seed mono","data-label":"Seed"},text(run.seed)),
+            el("td",{className:"reg-col-seed mono","data-label":"Seed"},run.suite_id==="apb_cdc" ? "—" : text(run.seed)),
             hasPhase ? el("td",{className:"reg-col-phase","data-label":"阶段"},run.phase?badge(phaseName(run.phase),"phase"):el("span",{className:"secondary"},missing)) : null,
             el("td",{className:"reg-col-status","data-label":"原始状态 / 分类"},resultBadges(run, point ? () => {
               Object.assign(state.plan,point,{runId:run.id,failures:run.raw_status === "FAIL"});
@@ -1164,6 +1180,7 @@
     const source=waves.find(wave=>String(wave.id)===String(state.waveId))||waves[0];state.waveId=source.id;
     const wave=prepareWave(source);
     const scan=wave.kind==="scan",frontend=scan||wave.kind==="gate",generic=wave.kind==="generic";
+    const cdc = !portable && runsById.get(wave.run_id)?.suite_id==="apb_cdc";
     const frontendCheck=frontend?frontendWaveContext(wave.id):null;
     const reproduced=isReproductionWave(wave),reproduction=reproductionInfo(wave);
     if(reproduced&&!reproduction){root.append(empty("复现来源无法核对","复现波形需要独立执行身份与对应原始运行的明确关联。请核对归档元数据。"));return;}
@@ -1174,6 +1191,9 @@
     }else if(frontend){
       title.textContent=scan?"实现波形 · 扫描检查":"实现波形 · 门级比较";
       if(frontendCheck?.variant)title.textContent+=` · ${frontendCheck.variant}`;
+      document.title=`${title.textContent} · ${text(data.project?.title||"APB UART")}`;
+    }else if(cdc){
+      title.textContent="双时钟 APB · 复位波形";
       document.title=`${title.textContent} · ${text(data.project?.title||"APB UART")}`;
     }
     if(!validRange(wave.range)){root.append(empty("波形时间范围未记录","需要有效的 range:[start,end] 才能显示真实时间轴。"));return;}
@@ -1240,7 +1260,7 @@
         reproduction.index_url?link("复现清单",reproduction.index_url):null)):
       frontendCheck?el("div",{className:"wave-run-context"},evidenceLinks(frontendCheck.artifacts)):
       related?el("div",{className:"wave-run-context"},
-      related?el("div",{className:"legend wave-run-identity"},el("span",{},el("code",{},text(related.test)),` · seed ${text(related.seed)} · ${variantName(related.variant)}`),resultBadges(related),el("span",{},suiteTitle(related.suite_id),related.phase?` · ${phaseName(related.phase)}`:"")):null,
+      related?el("div",{className:"legend wave-run-identity"},el("span",{},el("code",{},text(related.test)),` · ${runCase(related)}${cdc ? "" : " · " + variantName(related.variant)}`),resultBadges(related),el("span",{},suiteTitle(related.suite_id),!cdc&&related.phase?` · ${phaseName(related.phase)}`:"")):null,
       el("div",{className:"evidence-links wave-run-links"},related?.log_url?link("同次运行日志",related.log_url):null,related?.report_url?link("同次原始报告",related.report_url):null,
         button("查看此运行",()=>showRun(related),{className:"button small"}))):null;
     const signalCount=el("span",{className:"wave-signal-count"});
@@ -1321,7 +1341,9 @@
     function centerCursor(){const span=ws.end-ws.start;setWindow(ws.cursor-span/2,ws.cursor+span/2);}
     function invalid(message){status.classList.add("invalid");status.textContent=message;}
     function applyWindow(){const start=inputNumber(startInput),end=inputNumber(endInput);if(!finite(start)||!finite(end)||end<=start||start<domain[0]||end>domain[1]){invalid("请填写有效起止时间；终点须大于起点，且窗口应位于记录范围内。");return;}setWindow(start,end);}
-    controls.append(button("放大",()=>zoom(.5),{className:"button small"}),button("缩小",()=>zoom(2),{className:"button small"}),button("全程",()=>setWindow(...domain),{className:"button small"}),button("初始窗口",()=>setWindow(...(validRange(wave.default_window)?wave.default_window:domain)),{className:"button small"}),button("居中游标",centerCursor,{className:"button small"}));
+    controls.append(button("放大",()=>zoom(.5),{className:"button small"}),button("缩小",()=>zoom(2),{className:"button small"}),button(cdc?"复位窗口":"全程",()=>setWindow(...domain),{className:"button small"}));
+    if (!cdc) controls.append(button("初始窗口",()=>setWindow(...(validRange(wave.default_window)?wave.default_window:domain)),{className:"button small"}));
+    controls.append(button("居中游标",centerCursor,{className:"button small"}));
     const eventSummary = el("div", {className:"wave-transaction-summary wave-focus-bar",role:"status",hidden:true});
     function updateEventSummary(event) {
       eventSummary.hidden=!event;eventSummary.style.display=event?"":"none";
@@ -1341,7 +1363,7 @@
     const returnLabel = {overview:"返回总览", plan:"返回验证计划", frontend:"返回实现与 DFT", defects:"返回缺陷对照", regressions:"返回筛选结果"}[origin?.view];
     if (returnLabel) quickActions.append(button(returnLabel, () => {
       if (origin.filters) Object.assign(state.reg, origin.filters);
-      setView(origin.view, true);
+      setView(origin.view, true, origin.anchor);
     }, {className:"button small"}));
     waveformPanel.insertBefore(eventSummary, waveformPanel.querySelector(".wave-layout"));
     function dimensions(){const width=Math.max(260,chartFrame.clientWidth-2);const left=width<500?116:174;return {width,left,right:14,plot:Math.max(80,width-left-14)};}
@@ -1563,6 +1585,27 @@
   document.getElementById("generated-at").textContent=project.generated_utc?`数据生成 UTC：${String(project.generated_utc).replace("T"," ").replace(/Z$/,"")}`:"数据生成时间未记录";
   nav.addEventListener("click",event=>{const target=event.target.closest("button[data-tab]");if(target)setView(target.dataset.tab,true);});
   nav.addEventListener("keydown",event=>{const buttons=[...nav.querySelectorAll("button[data-tab]")],index=buttons.indexOf(document.activeElement);if(index<0)return;let next=null;if(["ArrowDown","ArrowRight"].includes(event.key))next=(index+1)%buttons.length;if(["ArrowUp","ArrowLeft"].includes(event.key))next=(index-1+buttons.length)%buttons.length;if(event.key==="Home")next=0;if(event.key==="End")next=buttons.length-1;if(next!==null){event.preventDefault();buttons[next].focus();}});
-  window.addEventListener("hashchange",()=>{const requested=location.hash.slice(1);if(Object.hasOwn(viewTitles,requested)&&requested!==state.tab)setView(requested);});
-  setView(location.hash.slice(1));
+  function openLocation(initial=false) {
+    const requested = location.hash.slice(1);
+    if (cdcDemo && (requested === "cdc" || requested === "cdc-reset")) {
+      const point = planByRun.get(cdcDemo.id);
+      if (point) {
+        Object.assign(state.plan, point, {runId:cdcDemo.id, failures:false});
+        if (requested === "cdc-reset") {
+          const wave = originalWaveFor(cdcDemo);
+          if (wave) {
+            state.waveId = wave.id;
+            state.waveReturn = {view:"plan", anchor:"cdc"};
+            setView("waveforms", false, requested);
+            return;
+          }
+        }
+        setView("plan", false, "cdc");
+        return;
+      }
+    }
+    if (initial || (Object.hasOwn(viewTitles,requested) && requested!==state.tab)) setView(requested);
+  }
+  window.addEventListener("hashchange",()=>openLocation());
+  openLocation(true);
 })();

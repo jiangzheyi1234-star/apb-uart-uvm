@@ -23,6 +23,8 @@
 
 四个子系统用例各跑三个 seed，**12/12 PASS**。在线工作台的「计划与回归」关联每次运行的日志、报告和同次 VCD。「实现与 DFT」展示控制器在同一 10 ns 布图前约束下的 hold 修复对照。插入一个 `BUF_X1` 后，全局 hold 最差余量从 **−0.00636 ns** 到 **+0.00375 ns**，setup 最差余量为 **+4.88060 ns**。门级仿真和 58 级扫描链检查均已复跑。[子系统验证计划](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#plan) · [实现与 DFT](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#frontend)
 
+双时钟 APB 顶层把主机与外设接入独立时钟，跨域传递读写数据、等待和错误响应，并使用分域同步释放的共用复位。四组时钟配置 **4/4 通过**，两端各完成 **504 笔事务**，每组另有一次停外设时钟后的复位中止与恢复。 [接口与复跑](docs/apb_cdc.md) · [回归日志](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#cdc) · [复位波形](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#cdc-reset)
+
 ## 运行环境
 
 工具链为 Python 3.12、Verilator 5.054、Accellera UVM 2020.3.1，工具下载固定 SHA-256。[完整 CI 45321619200](https://github.com/jiangzheyi1234-star/apb-uart-uvm/actions/runs/45321619200) 已在 GitHub Ubuntu 24.04 runner 完成 UART、RAL、原版对照及独立 APB 协议验收，实测源码提交为 `127f21e0d695cd0e6aa32b46541b158196058679`。Questa/VCS 入口已提供，尚无商业仿真器动态验收记录。

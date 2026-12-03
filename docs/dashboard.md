@@ -14,13 +14,15 @@
 
 在「验证范围」选择「APB 外设子系统 · RAM / MBIST」，展开验证项并选择具体 seed，即可打开同次日志、回归报告与 VCD。故障用例同时展示首错诊断摘录，波形默认定位到 `MBIST fail` 上升沿。子系统的 12 次 UVM 执行有独立的报告和源文件快照。
 
+「双时钟 APB」展示 4 组时钟配置。点击任一运行的 PASS 查看主机与外设完成计数、计划内错误响应和复位中止次数。该次日志可直接打开，交互波形定位到外设停钟、共同复位、两端同步释放及恢复读写。原始 VCD 保留全程。 [双时钟 APB 回归](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#cdc) · [10/14 ns 复位波形](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#cdc-reset)
+
 「实现与 DFT」先对比相同约束和工艺库下的 setup、hold、单元数量与面积，再列出综合、STA、门级仿真和扫描链的两版证据。时序行提供 SDC、完整 min/max 路径和变更记录。门级与扫描行可分别进入修复前后同次执行的波形。[在线实现与 DFT](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#frontend)
 
 QoR 对照采用基线与候选并排的读法，参考 OpenROAD 的差值表。检查阶段与各自产物的对应关系沿用 OpenTitan 的验证计划和结果分层。[OpenROAD QoR Dashboard](https://openroad-flow-scripts.readthedocs.io/en/latest/user/QoRDashboard.html) · [OpenTitan DV 数据](https://opentitan.org/dvdata/)
 
 「Hold 路径分析」用共同的 ps 时间轴对照数据到达与最早允许到达，分别标出基线违例路径、修复后的同一条路径和修复后全局最差路径。选择路径可查看每级引脚、单元、增量延时、累计到达及对应的 STA 原文。所有时间和余量来自已归档的 OpenSTA 报告，图上显示的精度与报告一致。查看同一路径可定位新增的 `BUF_X1`，切到全局最差路径可核对新的终点。[OpenROAD 时序查看器](https://openroad.readthedocs.io/en/latest/main/openroad/web/README.html)
 
-侧栏“计划与回归”默认打开“验证计划”，可切换到“全部运行”使用原有筛选和 CSV 导出。计划由 [`verification-plan.json`](../web/dashboard/verification-plan.json) 声明，通过套件、UVM 测试、RTL 版本和阶段绑定到精确归档运行；当前为 **6 组、15 个验证项、118 个独立运行身份**。
+侧栏“计划与回归”默认打开“验证计划”，可切换到“全部运行”使用原有筛选和 CSV 导出。计划按套件、用例或时钟配置、RTL 版本和阶段绑定到精确归档运行。UART 等原始 118 次运行、RAM / MBIST 的 12 次 UVM 回归、双时钟 APB 的 4 次运行分别计量。
 
 1. 在“验证范围”选择 APB/寄存器、UART 数据流与 FIFO、错误状态/中断/复位、RAL、独立 APB 或检查器对照。
 2. 点击验证项查看关联运行，或点击其原始 FAIL 数量，只查看失败记录。
@@ -183,6 +185,16 @@ python3 py/build_dashboard.py --evidence-root docs --out docs --version 1.2.0
 ```
 
 发布报告时应通过 `--commit` 参数传入实际受测提交 SHA，使架构、覆盖源码和缺陷链接固定到对应版本。省略时源码链接指向 `main`；报告中的编译快照仍保存实际源码身份。
+
+新增双时钟证据时，先按 [双时钟 APB 运行说明](apb_cdc.md) 生成含 VCD 的实测报告，再传入 `--cdc-report`。下列命令保留历史 UART 链接的受测提交 SHA，并将双时钟证据写到新的离线工作台；发布归档使用新输出目录或空的 `docs/cdc/`。已有封存的 `docs/cdc/inputs.json` 时，省略 `--cdc-report` 会按清单重验并复用。
+
+```bash
+python3 py/build_dashboard.py --version main \
+  --commit 127f21e0d695cd0e6aa32b46541b158196058679 \
+  --cdc-report results/apb_cdc/report.json --out results/apb_cdc_workbench
+```
+
+生成器核对双时钟源码指纹、仿真日志、VCD 的两端事务计数及复位释放边沿。归档日志复制到 `.txt` 链接供浏览器阅读，原始 VCD 保持字节一致。
 
 协议打包器重读全部 15 份日志，调用与运行审计相同的纯判定函数，核对日志 SHA-256、原始状态、统计及分类；同时校验各阶段报告、源码快照与暂存映射的一致性。它原样复制报告、日志、版本/编译记录，以及 seed 1 的等待、复位中止和超时负向三份代表性 VCD。二进制身份来自执行时记录，跨系统打包不要求 Linux 可执行文件仍存在。
 

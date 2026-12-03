@@ -47,6 +47,34 @@ jobs:
           python3 py/package_project.py --profile source --out dist/ci-source.zip
           python3 py/package_project.py --profile evidence --out dist/ci-evidence.zip
 
+  apb-cdc:
+    name: Dual-clock APB bridge simulation and synthesis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install Icarus Verilog and Yosys
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends iverilog yosys
+      - name: Run dual-clock APB scenarios
+        run: python3 py/run_cdc_regression.py --trace --out results/ci_cdc
+      - name: Synthesize the CDC bridge and check synchronizer attributes
+        run: yosys -Q -l results/ci_cdc/synthesis.log -s flow/frontend/cdc_bridge.ys
+      - name: Archive CDC evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: apb-cdc-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          path: |
+            results/ci_cdc/*.log
+            results/ci_cdc/report.json
+            results/ci_cdc/*/simulation.log
+            results/ci_cdc/*/waves.vcd
+
   uvm:
     name: Real UVM regression, checker mutations and register model
     needs: python-and-source

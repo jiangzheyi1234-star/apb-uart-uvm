@@ -18,6 +18,7 @@ dist/
 !docs/protocol/inputs/*.vcd
 !docs/reproductions/runs/*/waves.vcd
 !docs/subsystem/*/waves.vcd
+!docs/cdc/*/waves.vcd
 !docs/frontend/inputs/gate_smoke.vcd
 !docs/frontend_hold/inputs/gate_smoke.vcd
 *.ucdb
