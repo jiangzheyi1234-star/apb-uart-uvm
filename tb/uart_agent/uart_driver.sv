@@ -16,9 +16,31 @@ class uart_driver extends uvm_driver #(uart_seq_item);
   endfunction
 
   task drive_bit(bit value, int unsigned cycles);
-    // Every transition occurs at a falling clock edge, away from DUT sampling.
+    // Nominal bit transitions occur at falling clock edges.
     vif.rx = value;
     repeat (cycles) @(negedge vif.clk);
+  endtask
+
+  task drive_phased_start(uart_seq_item item, int unsigned cycles);
+    realtime last_falling_edge = $realtime;
+    realtime clock_period;
+    @(negedge vif.clk);
+    clock_period = $realtime - last_falling_edge;
+    if (!item.data[0] || item.start_phase_ps * 1ps >= clock_period ||
+        (item.start_phase_ps + item.start_low_ps) * 1ps >= cycles * clock_period)
+      `uvm_fatal("UART_START_TIMING", "Phased pulse must fit in the start slot and precede a high first data bit")
+
+    fork
+      begin
+        if (item.start_phase_ps != 0)
+          #(item.start_phase_ps * 1ps);
+        item.start_time = $time;
+        vif.rx = 0;
+        #(item.start_low_ps * 1ps);
+        vif.rx = 1;
+      end
+      repeat (cycles) @(negedge vif.clk);
+    join
   endtask
 
   task drive_frame(uart_seq_item item);
@@ -33,12 +55,17 @@ class uart_driver extends uvm_driver #(uart_seq_item);
     parity = 0;
     @(negedge vif.clk);
     item.start_time = $time;
+    if (item.start_phase_ps != 0 && item.start_low_ps == 0)
+      `uvm_fatal("UART_START_TIMING", "Start phase requires an explicit pulse duration")
     if (item.start_glitch_cycles != 0) begin
-      if (item.start_glitch_cycles >= cycles / 2)
-        `uvm_fatal("UART_GLITCH_WIDTH", "Short start bit must be shorter than half a bit period")
+      if (item.start_glitch_cycles >= cycles / 2 || item.start_low_ps != 0)
+        `uvm_fatal("UART_GLITCH_WIDTH", "Cycle-based glitch must be exclusive and shorter than half a bit period")
       drive_bit(0, item.start_glitch_cycles);
     end else begin
-      drive_bit(0, cycles);
+      if (item.start_low_ps != 0)
+        drive_phased_start(item, cycles);
+      else
+        drive_bit(0, cycles);
       for (int unsigned i = 0; i < bits; i++) begin
         drive_bit(item.data[i], cycles);
         parity ^= item.data[i];

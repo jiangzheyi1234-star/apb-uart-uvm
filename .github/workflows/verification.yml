@@ -106,10 +106,11 @@ jobs:
         run: bash scripts/bootstrap_verilator.sh
       - name: Run all 45 fixed-RTL test and seed combinations
         run: bash scripts/run_full_regression.sh --out results/ci_fixed
-      - name: Verify RX glitch rejection and sustained overload at three seeds
+      - name: Verify RX glitch phase and FIFO overload scenarios at three seeds
         run: |
           python3 py/run_linux_regression.py --rtl fixed --test uart_rx_glitch_test \
-            --test uart_rx_overload_test --seeds 1 2 3 --coverage --trace --jobs 2 \
+            --test uart_rx_overload_test --test uart_rx_phase_sweep_test \
+            --test uart_rx_concurrent_overload_test --seeds 1 2 3 --coverage --trace --jobs 2 \
             --build-timeout 1800 --out results/ci_rx_robustness
       - name: Prove checker sensitivity with four real runtime faults
         run: |

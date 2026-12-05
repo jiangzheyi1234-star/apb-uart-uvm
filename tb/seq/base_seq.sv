@@ -17,6 +17,8 @@ class uart_send_seq extends uvm_sequence#(uart_seq_item);
   bit[7:0] value;
   bit bad_parity,bad_stop;
   int unsigned start_glitch_cycles;
+  int unsigned start_low_ps;
+  int unsigned start_phase_ps;
   function new(string name="uart_send_seq"); super.new(name); endfunction
   task body();
     uart_seq_item req=uart_seq_item::type_id::create("req");
@@ -25,6 +27,8 @@ class uart_send_seq extends uvm_sequence#(uart_seq_item);
     req.parity_error=bad_parity;
     req.framing_error=bad_stop;
     req.start_glitch_cycles=start_glitch_cycles;
+    req.start_low_ps=start_low_ps;
+    req.start_phase_ps=start_phase_ps;
     finish_item(req);
   endtask
 endclass

@@ -9,6 +9,7 @@ class apb_uart_scoreboard extends uvm_scoreboard;
   byte unsigned expected_tx[$], expected_rx[$];
   bit [7:0] lcr, ier, dll, dlm;
   int unsigned tx_checked, rx_checked, resets_seen, rx_parity_faults, rx_stop_faults;
+  time last_checked_rbr_time;
   int unsigned max_tx_pending, max_rx_pending;
   int unsigned min_tx_checks = 1, min_rx_checks = 1;
   int unsigned tx_accepted, tx_dropped, empty_rbr_reads;
@@ -55,6 +56,7 @@ class apb_uart_scoreboard extends uvm_scoreboard;
       `uvm_error("MODEL_SCOPE","Reset interrupted the isolated RX overload burst")
     rx_overload_active=0;
     expected_tx.delete(); expected_rx.delete();
+    last_checked_rbr_time=0;
     lcr=0; ier=0; dll=0; dlm=0;
     tx_fifo_count=0; tx_busy_cycles=0;
     pending_thr_write=0; pending_tx_clear=0; tx_clear_due=0;
@@ -62,10 +64,11 @@ class apb_uart_scoreboard extends uvm_scoreboard;
     cfg.parity_en=0; cfg.stop_bits=1;
     resets_seen++;
   endfunction
-  function void begin_rx_overload_burst();
-    if(rx_overload_active || expected_rx.size()!=0 || cfg.data_bits!=8 ||
+  function void begin_rx_overload_burst(bit from_full=0);
+    int initial_pending=from_full ? RX_RETAIN_LIMIT : 0;
+    if(rx_overload_active || expected_rx.size()!=initial_pending || cfg.data_bits!=8 ||
        cfg.parity_en || cfg.stop_bits!=1 || vif.rst_n!==1'b1)
-      `uvm_fatal("MODEL_SCOPE","RX overload requires a fresh, empty 8N1 receive queue")
+      `uvm_fatal("MODEL_SCOPE",$sformatf("RX overload requires 8N1 with %0d pending bytes",initial_pending))
     rx_overload_pin_frames=0;
     rx_overload_drop_expected=0;
     rx_overload_active=1;
@@ -183,6 +186,7 @@ class apb_uart_scoreboard extends uvm_scoreboard;
              if(t.rdata !== {24'b0,expected})
                `uvm_error("RX_MISMATCH",$sformatf("expected=%02h actual=%h",expected,t.rdata))
              rx_checked++;
+             last_checked_rbr_time=$time; // Passive APB completion, before the next transfer.
            end
         1: compare_register(t,lcr[7]?dlm:ier);
         3: compare_register(t,lcr);

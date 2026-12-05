@@ -28,6 +28,8 @@ package apb_uart_pkg;
   `include "test/uart_extended_tests.sv"
   `include "test/uart_rx_glitch_test.sv"
   `include "test/uart_rx_overload_test.sv"
+  `include "test/uart_rx_phase_sweep_test.sv"
+  `include "test/uart_rx_concurrent_overload_test.sv"
   `include "ral/uart_apb_reg_adapter.sv"
   `include "ral/uart_dlab_frontdoor.sv"
   `include "ral/uart_reg_block.sv"
