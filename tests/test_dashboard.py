@@ -141,6 +141,54 @@ class DashboardInputTests(unittest.TestCase):
                     self.assertNotIn("source_url", result["coverage"][0]["code_files"][0])
 
 
+class FormalEvidenceTests(unittest.TestCase):
+    def test_unbounded_claim_and_cover_step_need_matching_archived_solver_evidence(self):
+        for modified in (None, "model", "step", "status"):
+            with self.subTest(modified=modified), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                base = root / "rx_formal"
+                base.mkdir()
+                files = {
+                    "model.smt2": b"model A", "other.smt2": b"model B", "model.ys": b"prepare",
+                    "prepare.log": b"prepared", "base.log": b"Status: PASSED\n",
+                    "induction.log": b"Temporal induction successful.\nStatus: PASSED\n",
+                    "cover.log": b"Reached cover statement in step 3\nStatus: PASSED\n",
+                    "cover.vcd": b"cover fixture",
+                }
+                if modified == "status":
+                    files["base.log"] = b"Status: FAILED\n"
+
+                def preparation(model):
+                    return {"model_url": model, "model_sha256": hashlib.sha256(files[model]).hexdigest(),
+                            "script_url": "model.ys", "log_url": "prepare.log", "returncode": 0}
+
+                report = {"name": "RX formal fixture", "scope": "Accepted byte ordering", "tools": {"yosys": "fixture"},
+                          "assumptions": ["Initialized queue"],
+                          "unbounded_proof": {"passed": True, "base_run_id": "base", "induction_run_id": "induction"},
+                          "runs": [{"id": "base", "mode": "bmc", "depth": 8, "status": "PASS", "property": "ordering",
+                                    "log_url": "base.log", "preparation": preparation("model.smt2")},
+                                   {"id": "induction", "mode": "induction", "depth": 4, "status": "PASS", "property": "ordering",
+                                    "base_run_id": "base", "log_url": "induction.log",
+                                    "preparation": preparation("other.smt2" if modified == "model" else "model.smt2")},
+                                   {"id": "cover", "mode": "cover", "depth": 8, "status": "PASS", "log_url": "cover.log",
+                                    "witness_url": "cover.vcd", "witness_step": 4 if modified == "step" else 3}]}
+                files["report.json"] = json.dumps(report).encode("utf-8")
+                inputs = []
+                for filename, payload in files.items():
+                    (base / filename).write_bytes(payload)
+                    inputs.append({"bundled_path": filename, "bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest()})
+                (base / "inputs.json").write_text(json.dumps(inputs), encoding="utf-8")
+                if modified:
+                    errors = {"model": "unbounded status", "step": "cover step", "status": "status disagrees"}
+                    with self.assertRaisesRegex(ValueError, errors[modified]):
+                        dashboard.rx_formal_data(base, root)
+                else:
+                    checked, _ = dashboard.rx_formal_data(base, root)
+                    self.assertTrue(checked["runs"][1]["unbounded"])
+                    self.assertEqual(checked["runs"][2]["reached_step"], 3)
+                    self.assertEqual(checked["runs"][2]["witness_url"], "rx_formal/cover.vcd")
+
+
 class FailureEvidenceTests(unittest.TestCase):
     def test_excerpt_preserves_actual_lines_excludes_counts_and_limits_size(self):
         first = "  # UVM_ERROR @ 10: env [STATUS] expected 0x65 got 0x61"

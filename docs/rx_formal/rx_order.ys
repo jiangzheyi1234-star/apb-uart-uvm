@@ -1,0 +1,43 @@
+read_verilog -formal -sv inputs/rx_source_abstract.sv inputs/apb_uart_yosys.sv inputs/io_generic_fifo.sv inputs/uart_tx.sv inputs/uart_interrupt.sv
+hierarchy -check -top apb_uart_sv
+proc
+flatten
+memory_map
+cd apb_uart_sv
+rename -output rx_valid proof_rx_valid
+rename -output rx_ready proof_rx_ready
+rename -output rx_data proof_frame_data
+rename -output parity_error proof_parity
+rename -output framing_error proof_framing
+rename -output fifo_rx_valid proof_fifo_valid
+rename -output fifo_rx_ready proof_fifo_read
+rename -output regs_q proof_registers
+rename -output rx_elements proof_count
+rename -output uart_rx_fifo_i.pointer_out proof_head
+rename -output uart_rx_fifo_i.pointer_in proof_tail
+rename -output uart_rx_fifo_i.buffer[0] proof_slot_0
+rename -output uart_rx_fifo_i.buffer[1] proof_slot_1
+rename -output uart_rx_fifo_i.buffer[2] proof_slot_2
+rename -output uart_rx_fifo_i.buffer[3] proof_slot_3
+rename -output uart_rx_fifo_i.buffer[4] proof_slot_4
+rename -output uart_rx_fifo_i.buffer[5] proof_slot_5
+rename -output uart_rx_fifo_i.buffer[6] proof_slot_6
+rename -output uart_rx_fifo_i.buffer[7] proof_slot_7
+rename -output uart_rx_fifo_i.buffer[8] proof_slot_8
+rename -output uart_rx_fifo_i.buffer[9] proof_slot_9
+rename -output uart_rx_fifo_i.buffer[10] proof_slot_10
+rename -output uart_rx_fifo_i.buffer[11] proof_slot_11
+rename -output uart_rx_fifo_i.buffer[12] proof_slot_12
+rename -output uart_rx_fifo_i.buffer[13] proof_slot_13
+rename -output uart_rx_fifo_i.buffer[14] proof_slot_14
+rename -output uart_rx_fifo_i.buffer[15] proof_slot_15
+cd ..
+rename apb_uart_sv apb_uart_rx_formal_dut
+read_verilog -formal -sv  inputs/apb_uart_rx_order_formal.sv
+prep -flatten -top apb_uart_rx_order_formal
+async2sync
+opt
+memory_map
+check -assert
+dffunmap
+write_smt2 -wires rx_order.smt2

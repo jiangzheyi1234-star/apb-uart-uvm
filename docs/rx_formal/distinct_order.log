@@ -1,0 +1,12 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:00  Checking cover reachability in step 3..
+##   0:00:00  Checking cover reachability in step 4..
+##   0:00:00  Checking cover reachability in step 5..
+##   0:00:00  Checking cover reachability in step 6..
+##   0:00:00  Checking cover reachability in step 7..
+##   0:00:00  Reached cover statement at inputs/apb_uart_rx_order_formal.sv:128.12-130.41 ($cover$inputs/apb_uart_rx_order_formal.sv:128$1618) in step 7.
+##   0:00:00  Writing trace to VCD file: distinct_order.vcd
+##   0:00:01  Status: PASSED

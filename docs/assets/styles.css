@@ -508,6 +508,16 @@
 .rx-phase-cell:hover { background: #e1e9ed; }
 .rx-phase-cell[data-outcome="ACCEPT"]:hover { background: #d2ebe5; }
 .rx-overlap-table td, .rx-overlap-table th { padding: 8px; }
+.rx-baud-matrix { max-height: 390px; }
+.rx-baud-matrix table { min-width: 355px; }
+.rx-baud-matrix thead th { position: sticky; top: 0; z-index: 1; background: #edf3f6; }
+.rx-baud-matrix [data-baud-offset="0"] > th { color: var(--teal-dark); background: #e7f3f0; }
+.rx-phase-cell[data-outcome="CORRECT"] { background: #e4f3f0; color: var(--teal-dark); border-color: #aed9d0; }
+.rx-phase-cell[data-outcome="DATA_MISMATCH"] { background: var(--amber-bg); color: var(--amber); border-color: #ead6a9; }
+.rx-phase-cell[data-outcome="FRAME_ERROR"] { background: var(--fail-bg); color: var(--fail); border-color: #edc7cf; }
+.rx-formal { scroll-margin-top: 14px; }
+.rx-formal-table table { min-width: 480px; }
+.rx-formal-table .evidence-links { margin: 0; gap: 6px 10px; }
 
 @media (max-width: 480px) {
   .rx-coverage-metrics td, .rx-coverage-metrics th { padding: 8px 6px; font-size: .8125rem; }

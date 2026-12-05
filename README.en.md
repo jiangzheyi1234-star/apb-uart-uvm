@@ -17,7 +17,7 @@ A SystemVerilog/UVM verification environment for a pinned PULP APB UART, with in
 - An offline diagnostic workbench with run filters, coverage gaps, interactive real VCD traces, APB-event navigation and original log/source links.
 - Pinned tools, seeds, source snapshots, native coverage databases and real UVM simulation in GitHub Actions.
 
-RX verification extends the fixed-RTL core to **57/57 passing runs**. A width and phase sweep at two baud settings checks 120 start pulses, bringing the rejection branch hit count from 9 to 69. The concurrent overload test checks APB reads inside incoming frames, ordered data retention, and recovery after draining. The workbench links each measured pulse or overlapped read to its same-run VCD. [Test scope and replay](docs/rx_stress.md) · [Coverage comparison and traces](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-coverage)
+The extended RX regression passed **60/60 runs**. The independent transmitter exercised 816 points across two dividers, four start phases and three seeds. Every sampled point from −5% through +5% TX baud offset read back correctly. RTL branch coverage increased from 78.82% to 80.24%. Formal verification established in-order retirement of accepted bytes under legal read-only APB traffic, with one byte removed per completed nonempty RBR read. [Test scope and replay](docs/rx_tolerance.md) · [Tolerance, coverage and traces](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-coverage) · [Proof and witnesses](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-formal)
 
 ### APB peripheral subsystem
 
@@ -139,6 +139,6 @@ Releases provide separate source, evidence and raw CI archives with `SHA256SUMS`
 
 The DUT is [pulp-platform/apb_uart_sv](https://github.com/pulp-platform/apb_uart_sv) at `dfad6e04d19cc9481d3cd2750b45b970dc61271b`. Register offsets are bytes 0–7; the bit period is divisor + 1 clocks. TX has 16 FIFO entries plus a serializer; RX can retain one additional waiting frame.
 
-Scope excludes complete 16550 compatibility, arbitrary baud mismatch, active TX FIFO clear, continuous RX overrun, configuration changes during traffic and four-state signoff.
+The verification scope is the documented UART subset. Baud tolerance is measured on a discrete grid. Configuration changes during traffic, active TX FIFO clear and four-state signoff remain outside that scope.
 
 The original and derived RTL retain Solderpad Hardware License 0.51. Original verification code, tools and documentation use MIT. See [LICENSE](LICENSE), [NOTICE](NOTICE.md) and the [upstream manifest](third_party/apb_uart_sv/manifest.json).

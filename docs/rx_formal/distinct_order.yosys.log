@@ -1,0 +1,1540 @@
+
+-- Executing script file `distinct_order.ys' --
+
+1. Executing Verilog-2005 frontend: inputs/rx_source_abstract.sv
+Parsing formal SystemVerilog input from `inputs/rx_source_abstract.sv' to AST representation.
+Generating RTLIL representation for module `\uart_rx'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: inputs/apb_uart_yosys.sv
+Parsing formal SystemVerilog input from `inputs/apb_uart_yosys.sv' to AST representation.
+Generating RTLIL representation for module `\apb_uart_sv'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: inputs/io_generic_fifo.sv
+Parsing formal SystemVerilog input from `inputs/io_generic_fifo.sv' to AST representation.
+Generating RTLIL representation for module `\io_generic_fifo'.
+Warning: Replacing memory \buffer with list of registers. See inputs/io_generic_fifo.sv:78
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: inputs/uart_tx.sv
+Parsing formal SystemVerilog input from `inputs/uart_tx.sv' to AST representation.
+Generating RTLIL representation for module `\uart_tx'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: inputs/uart_interrupt.sv
+Parsing formal SystemVerilog input from `inputs/uart_interrupt.sv' to AST representation.
+Generating RTLIL representation for module `\uart_interrupt'.
+Successfully finished Verilog frontend.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \apb_uart_sv
+Used module:     \uart_interrupt
+Used module:     \io_generic_fifo
+Used module:     \uart_tx
+Used module:     \uart_rx
+Parameter \TX_FIFO_DEPTH = 16
+Parameter \RX_FIFO_DEPTH = 16
+
+6.2. Executing AST frontend in derive mode using pre-parsed AST for module `\uart_interrupt'.
+Parameter \TX_FIFO_DEPTH = 16
+Parameter \RX_FIFO_DEPTH = 16
+Generating RTLIL representation for module `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt'.
+Parameter \DATA_WIDTH = 8
+Parameter \BUFFER_DEPTH = 16
+
+6.3. Executing AST frontend in derive mode using pre-parsed AST for module `\io_generic_fifo'.
+Parameter \DATA_WIDTH = 8
+Parameter \BUFFER_DEPTH = 16
+Generating RTLIL representation for module `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo'.
+Warning: Replacing memory \buffer with list of registers. See inputs/io_generic_fifo.sv:78
+Parameter \DATA_WIDTH = 10
+Parameter \BUFFER_DEPTH = 16
+
+6.4. Executing AST frontend in derive mode using pre-parsed AST for module `\io_generic_fifo'.
+Parameter \DATA_WIDTH = 10
+Parameter \BUFFER_DEPTH = 16
+Generating RTLIL representation for module `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo'.
+Warning: Replacing memory \buffer with list of registers. See inputs/io_generic_fifo.sv:78
+Reprocessing module apb_uart_sv because instantiated module uart_tx has become available.
+Generating RTLIL representation for module `\apb_uart_sv'.
+
+6.5. Analyzing design hierarchy..
+Top module:  \apb_uart_sv
+Used module:     \uart_interrupt
+Used module:     \io_generic_fifo
+Used module:     \uart_tx
+Used module:     \uart_rx
+Parameter \TX_FIFO_DEPTH = 16
+Parameter \RX_FIFO_DEPTH = 16
+Found cached RTLIL representation for module `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt'.
+Parameter \DATA_WIDTH = 8
+Parameter \BUFFER_DEPTH = 16
+Found cached RTLIL representation for module `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo'.
+Parameter \DATA_WIDTH = 10
+Parameter \BUFFER_DEPTH = 16
+Found cached RTLIL representation for module `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo'.
+
+6.6. Analyzing design hierarchy..
+Top module:  \apb_uart_sv
+Used module:     $paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt
+Used module:     $paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo
+Used module:     $paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo
+Used module:     \uart_tx
+Used module:     \uart_rx
+
+6.7. Analyzing design hierarchy..
+Top module:  \apb_uart_sv
+Used module:     $paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt
+Used module:     $paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo
+Used module:     $paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo
+Used module:     \uart_tx
+Used module:     \uart_rx
+Removing unused module `\uart_interrupt'.
+Removing unused module `\io_generic_fifo'.
+Removed 2 unused modules.
+
+7. Executing PROC pass (convert processes to netlists).
+
+7.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $proc$inputs/uart_interrupt.sv:0$127 in module $paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.
+Marked 3 switch rules as full_case in process $proc$inputs/uart_interrupt.sv:48$113 in module $paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.
+Removed 1 dead cases from process $proc$inputs/uart_interrupt.sv:0$112 in module $paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.
+Marked 1 switch rules as full_case in process $proc$inputs/uart_interrupt.sv:0$112 in module $paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_yosys.sv:316$248 in module apb_uart_sv.
+Marked 4 switch rules as full_case in process $proc$inputs/apb_uart_yosys.sv:0$244 in module apb_uart_sv.
+Marked 4 switch rules as full_case in process $proc$inputs/apb_uart_yosys.sv:0$234 in module apb_uart_sv.
+Marked 3 switch rules as full_case in process $proc$inputs/uart_tx.sv:183$80 in module uart_tx.
+Marked 2 switch rules as full_case in process $proc$inputs/uart_tx.sv:154$78 in module uart_tx.
+Marked 11 switch rules as full_case in process $proc$inputs/uart_tx.sv:0$74 in module uart_tx.
+Removed 1 dead cases from process $proc$inputs/uart_tx.sv:0$73 in module uart_tx.
+Marked 1 switch rules as full_case in process $proc$inputs/uart_tx.sv:0$73 in module uart_tx.
+Removed 1 dead cases from process $proc$inputs/io_generic_fifo.sv:0$178 in module $paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.
+Marked 1 switch rules as full_case in process $proc$inputs/io_generic_fifo.sv:0$178 in module $paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.
+Marked 4 switch rules as full_case in process $proc$inputs/io_generic_fifo.sv:88$167 in module $paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.
+Marked 3 switch rules as full_case in process $proc$inputs/io_generic_fifo.sv:73$157 in module $paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.
+Marked 3 switch rules as full_case in process $proc$inputs/io_generic_fifo.sv:49$143 in module $paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.
+Removed 1 dead cases from process $proc$inputs/io_generic_fifo.sv:0$219 in module $paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.
+Marked 1 switch rules as full_case in process $proc$inputs/io_generic_fifo.sv:0$219 in module $paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.
+Marked 4 switch rules as full_case in process $proc$inputs/io_generic_fifo.sv:88$208 in module $paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.
+Marked 3 switch rules as full_case in process $proc$inputs/io_generic_fifo.sv:73$198 in module $paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.
+Marked 3 switch rules as full_case in process $proc$inputs/io_generic_fifo.sv:49$184 in module $paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.
+Marked 1 switch rules as full_case in process $proc$inputs/rx_source_abstract.sv:22$3 in module uart_rx.
+Removed a total of 4 dead cases.
+
+7.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 8 redundant assignments.
+Promoted 41 assignments to connections.
+
+7.4. Executing PROC_INIT pass (extract init attributes).
+
+7.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rstn_i in `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:48$113'.
+Found async reset \RSTN in `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:316$248'.
+Found async reset \rstn_i in `\uart_tx.$proc$inputs/uart_tx.sv:183$80'.
+Found async reset \rstn_i in `\uart_tx.$proc$inputs/uart_tx.sv:154$78'.
+Found async reset \rstn_i in `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:88$167'.
+Found async reset \rstn_i in `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+Found async reset \rstn_i in `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:49$143'.
+Found async reset \rstn_i in `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:88$208'.
+Found async reset \rstn_i in `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+Found async reset \rstn_i in `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:49$184'.
+Found async reset \rstn_i in `\uart_rx.$proc$inputs/rx_source_abstract.sv:22$3'.
+
+7.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~56 debug messages>
+
+7.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:0$127'.
+     1/3: $3\IIR_o[3:0]
+     2/3: $2\IIR_o[3:0]
+     3/3: $1\IIR_o[3:0]
+Creating decoders for process `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:48$113'.
+     1/2: $0\line_acknowledged[0:0]
+     2/2: $0\tx_acknowledged[0:0]
+Creating decoders for process `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:0$112'.
+     1/1: $1\trigger_count[4:0]
+Creating decoders for process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:316$248'.
+     1/4: $0\rx_fifo_clr_q[0:0]
+     2/4: $0\tx_fifo_clr_q[0:0]
+     3/4: $0\trigger_level_q[1:0]
+     4/4: $0\regs_q[71:0]
+Creating decoders for process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$244'.
+     1/10: $4\PRDATA[31:0]
+     2/10: $3\PRDATA[31:0]
+     3/10: $3\fifo_rx_ready[0:0]
+     4/10: $3\clr_int[3:0]
+     5/10: $2\fifo_rx_ready[0:0]
+     6/10: $2\clr_int[3:0]
+     7/10: $2\PRDATA[31:0]
+     8/10: $1\fifo_rx_ready[0:0]
+     9/10: $1\clr_int[3:0]
+    10/10: $1\PRDATA[31:0]
+Creating decoders for process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$234'.
+     1/22: $6\regs_n[71:56] [15:8]
+     2/22: $8\regs_n[7:0]
+     3/22: $7\regs_n[63:56]
+     4/22: $3\fifo_tx_data[7:0]
+     5/22: $3\fifo_tx_valid[0:0]
+     6/22: $2\fifo_tx_data[7:0]
+     7/22: $2\fifo_tx_valid[0:0]
+     8/22: $9\regs_n[71:64]
+     9/22: $2\rx_fifo_clr_n[0:0]
+    10/22: $2\tx_fifo_clr_n[0:0]
+    11/22: $2\trigger_level_n[1:0]
+    12/22: $6\regs_n[71:56] [7:0]
+    13/22: $5\regs_n[23:16]
+    14/22: $4\regs_n[7:0]
+    15/22: $1\fifo_tx_data[7:0]
+    16/22: $1\fifo_tx_valid[0:0]
+    17/22: $1\rx_fifo_clr_n[0:0]
+    18/22: $1\tx_fifo_clr_n[0:0]
+    19/22: $1\trigger_level_n[1:0]
+    20/22: $3\regs_n[71:56]
+    21/22: $2\regs_n[23:16]
+    22/22: $1\regs_n[7:0]
+Creating decoders for process `\uart_tx.$proc$inputs/uart_tx.sv:183$80'.
+     1/2: $0\bit_done[0:0]
+     2/2: $0\baud_cnt[15:0]
+Creating decoders for process `\uart_tx.$proc$inputs/uart_tx.sv:154$78'.
+     1/4: $0\CS[2:0]
+     2/4: $0\reg_bit_count[2:0]
+     3/4: $0\parity_bit[0:0]
+     4/4: $0\reg_data[7:0]
+Creating decoders for process `\uart_tx.$proc$inputs/uart_tx.sv:0$74'.
+     1/24: $10\NS[2:0]
+     2/24: $9\NS[2:0]
+     3/24: $8\NS[2:0]
+     4/24: $7\NS[2:0]
+     5/24: $6\NS[2:0]
+     6/24: $5\NS[2:0]
+     7/24: $3\reg_bit_count_next[2:0]
+     8/24: $4\sampleData[0:0]
+     9/24: $3\sampleData[0:0]
+    10/24: $2\reg_bit_count_next[2:0]
+    11/24: $4\NS[2:0]
+    12/24: $3\NS[2:0]
+    13/24: $2\reg_data_next[7:0]
+    14/24: $2\sampleData[0:0]
+    15/24: $2\NS[2:0]
+    16/24: $2\tx_ready_o[0:0]
+    17/24: $1\sampleData[0:0]
+    18/24: $1\reg_data_next[7:0]
+    19/24: $1\NS[2:0]
+    20/24: $1\tx_ready_o[0:0]
+    21/24: $1\baudgen_en[0:0]
+    22/24: $1\parity_bit_next[0:0]
+    23/24: $1\reg_bit_count_next[2:0]
+    24/24: $1\tx_o[0:0]
+Creating decoders for process `\uart_tx.$proc$inputs/uart_tx.sv:0$73'.
+     1/1: $1\s_target_bits[2:0]
+Creating decoders for process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:0$178'.
+     1/1: $1$mem2reg_rd$\buffer$inputs/io_generic_fifo.sv:134$141_DATA[7:0]$180
+Creating decoders for process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:88$167'.
+     1/2: $0\pointer_out[3:0]
+     2/2: $0\pointer_in[3:0]
+Creating decoders for process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+     1/21: $2$mem2reg_wr$\buffer$inputs/io_generic_fifo.sv:84$140_ADDR[3:0]$165
+     2/21: $2$mem2reg_wr$\buffer$inputs/io_generic_fifo.sv:84$140_DATA[7:0]$166
+     3/21: $1$mem2reg_wr$\buffer$inputs/io_generic_fifo.sv:84$140_DATA[7:0]$162
+     4/21: $1$mem2reg_wr$\buffer$inputs/io_generic_fifo.sv:84$140_ADDR[3:0]$161
+     5/21: $1\loop1[31:0]
+     6/21: $0\buffer[15][7:0]
+     7/21: $0\buffer[14][7:0]
+     8/21: $0\buffer[13][7:0]
+     9/21: $0\buffer[12][7:0]
+    10/21: $0\buffer[11][7:0]
+    11/21: $0\buffer[10][7:0]
+    12/21: $0\buffer[9][7:0]
+    13/21: $0\buffer[8][7:0]
+    14/21: $0\buffer[7][7:0]
+    15/21: $0\buffer[6][7:0]
+    16/21: $0\buffer[5][7:0]
+    17/21: $0\buffer[4][7:0]
+    18/21: $0\buffer[3][7:0]
+    19/21: $0\buffer[2][7:0]
+    20/21: $0\buffer[1][7:0]
+    21/21: $0\buffer[0][7:0]
+Creating decoders for process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:49$143'.
+     1/1: $0\elements[4:0]
+Creating decoders for process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:0$219'.
+     1/1: $1$mem2reg_rd$\buffer$inputs/io_generic_fifo.sv:134$182_DATA[9:0]$221
+Creating decoders for process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:88$208'.
+     1/2: $0\pointer_out[3:0]
+     2/2: $0\pointer_in[3:0]
+Creating decoders for process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+     1/21: $2$mem2reg_wr$\buffer$inputs/io_generic_fifo.sv:84$181_ADDR[3:0]$206
+     2/21: $2$mem2reg_wr$\buffer$inputs/io_generic_fifo.sv:84$181_DATA[9:0]$207
+     3/21: $1$mem2reg_wr$\buffer$inputs/io_generic_fifo.sv:84$181_DATA[9:0]$203
+     4/21: $1$mem2reg_wr$\buffer$inputs/io_generic_fifo.sv:84$181_ADDR[3:0]$202
+     5/21: $1\loop1[31:0]
+     6/21: $0\buffer[15][9:0]
+     7/21: $0\buffer[14][9:0]
+     8/21: $0\buffer[13][9:0]
+     9/21: $0\buffer[12][9:0]
+    10/21: $0\buffer[11][9:0]
+    11/21: $0\buffer[10][9:0]
+    12/21: $0\buffer[9][9:0]
+    13/21: $0\buffer[8][9:0]
+    14/21: $0\buffer[7][9:0]
+    15/21: $0\buffer[6][9:0]
+    16/21: $0\buffer[5][9:0]
+    17/21: $0\buffer[4][9:0]
+    18/21: $0\buffer[3][9:0]
+    19/21: $0\buffer[2][9:0]
+    20/21: $0\buffer[1][9:0]
+    21/21: $0\buffer[0][9:0]
+Creating decoders for process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:49$184'.
+     1/1: $0\elements[4:0]
+Creating decoders for process `\uart_rx.$proc$inputs/rx_source_abstract.sv:22$3'.
+     1/2: $0\frame[9:0]
+     2/2: $0\rx_valid_o[0:0]
+
+7.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.\IIR_o' from process `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:0$127'.
+No latch inferred for signal `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.\interrupt_o' from process `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:0$127'.
+No latch inferred for signal `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.\line_pending' from process `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:0$127'.
+No latch inferred for signal `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.\rx_pending' from process `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:0$127'.
+No latch inferred for signal `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.\tx_pending' from process `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:0$127'.
+No latch inferred for signal `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.\trigger_count' from process `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:0$112'.
+No latch inferred for signal `\apb_uart_sv.\PRDATA' from process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$244'.
+No latch inferred for signal `\apb_uart_sv.\clr_int' from process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$244'.
+No latch inferred for signal `\apb_uart_sv.\apb_rx_ready' from process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$244'.
+No latch inferred for signal `\apb_uart_sv.\fifo_rx_ready' from process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$244'.
+No latch inferred for signal `\apb_uart_sv.\regs_n' from process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$234'.
+No latch inferred for signal `\apb_uart_sv.\trigger_level_n' from process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$234'.
+No latch inferred for signal `\apb_uart_sv.\tx_fifo_clr_n' from process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$234'.
+No latch inferred for signal `\apb_uart_sv.\rx_fifo_clr_n' from process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$234'.
+No latch inferred for signal `\apb_uart_sv.\fifo_tx_valid' from process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$234'.
+No latch inferred for signal `\apb_uart_sv.\fifo_tx_data' from process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$234'.
+No latch inferred for signal `\uart_tx.\tx_o' from process `\uart_tx.$proc$inputs/uart_tx.sv:0$74'.
+No latch inferred for signal `\uart_tx.\tx_ready_o' from process `\uart_tx.$proc$inputs/uart_tx.sv:0$74'.
+No latch inferred for signal `\uart_tx.\NS' from process `\uart_tx.$proc$inputs/uart_tx.sv:0$74'.
+No latch inferred for signal `\uart_tx.\reg_data_next' from process `\uart_tx.$proc$inputs/uart_tx.sv:0$74'.
+No latch inferred for signal `\uart_tx.\reg_bit_count_next' from process `\uart_tx.$proc$inputs/uart_tx.sv:0$74'.
+No latch inferred for signal `\uart_tx.\parity_bit_next' from process `\uart_tx.$proc$inputs/uart_tx.sv:0$74'.
+No latch inferred for signal `\uart_tx.\sampleData' from process `\uart_tx.$proc$inputs/uart_tx.sv:0$74'.
+No latch inferred for signal `\uart_tx.\baudgen_en' from process `\uart_tx.$proc$inputs/uart_tx.sv:0$74'.
+No latch inferred for signal `\uart_tx.\s_target_bits' from process `\uart_tx.$proc$inputs/uart_tx.sv:0$73'.
+No latch inferred for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$mem2reg_rd$\buffer$inputs/io_generic_fifo.sv:134$141_DATA' from process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:0$178'.
+No latch inferred for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$mem2reg_rd$\buffer$inputs/io_generic_fifo.sv:134$182_DATA' from process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:0$219'.
+
+7.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.\tx_acknowledged' using process `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:48$113'.
+  created $adff cell `$procdff$1262' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.\line_acknowledged' using process `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:48$113'.
+  created $adff cell `$procdff$1263' with positive edge clock and negative level reset.
+Creating register for signal `\apb_uart_sv.\regs_q' using process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:316$248'.
+  created $adff cell `$procdff$1264' with positive edge clock and negative level reset.
+Creating register for signal `\apb_uart_sv.\trigger_level_q' using process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:316$248'.
+  created $adff cell `$procdff$1265' with positive edge clock and negative level reset.
+Creating register for signal `\apb_uart_sv.\tx_fifo_clr_q' using process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:316$248'.
+  created $adff cell `$procdff$1266' with positive edge clock and negative level reset.
+Creating register for signal `\apb_uart_sv.\rx_fifo_clr_q' using process `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:316$248'.
+  created $adff cell `$procdff$1267' with positive edge clock and negative level reset.
+Creating register for signal `\uart_tx.\baud_cnt' using process `\uart_tx.$proc$inputs/uart_tx.sv:183$80'.
+  created $adff cell `$procdff$1268' with positive edge clock and negative level reset.
+Creating register for signal `\uart_tx.\bit_done' using process `\uart_tx.$proc$inputs/uart_tx.sv:183$80'.
+  created $adff cell `$procdff$1269' with positive edge clock and negative level reset.
+Creating register for signal `\uart_tx.\CS' using process `\uart_tx.$proc$inputs/uart_tx.sv:154$78'.
+  created $adff cell `$procdff$1270' with positive edge clock and negative level reset.
+Creating register for signal `\uart_tx.\reg_data' using process `\uart_tx.$proc$inputs/uart_tx.sv:154$78'.
+  created $adff cell `$procdff$1271' with positive edge clock and negative level reset.
+Creating register for signal `\uart_tx.\reg_bit_count' using process `\uart_tx.$proc$inputs/uart_tx.sv:154$78'.
+  created $adff cell `$procdff$1272' with positive edge clock and negative level reset.
+Creating register for signal `\uart_tx.\parity_bit' using process `\uart_tx.$proc$inputs/uart_tx.sv:154$78'.
+  created $adff cell `$procdff$1273' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\pointer_in' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:88$167'.
+  created $adff cell `$procdff$1274' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\pointer_out' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:88$167'.
+  created $adff cell `$procdff$1275' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\loop1' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1276' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[0]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1277' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[1]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1278' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[2]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1279' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[3]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1280' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[4]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1281' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[5]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1282' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[6]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1283' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[7]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1284' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[8]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1285' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[9]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1286' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[10]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1287' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[11]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1288' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[12]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1289' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[13]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1290' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[14]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1291' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\buffer[15]' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1292' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$mem2reg_wr$\buffer$inputs/io_generic_fifo.sv:84$140_ADDR' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1293' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$mem2reg_wr$\buffer$inputs/io_generic_fifo.sv:84$140_DATA' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+  created $adff cell `$procdff$1294' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.\elements' using process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:49$143'.
+  created $adff cell `$procdff$1295' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\pointer_in' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:88$208'.
+  created $adff cell `$procdff$1296' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\pointer_out' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:88$208'.
+  created $adff cell `$procdff$1297' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\loop1' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1298' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[0]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1299' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[1]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1300' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[2]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1301' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[3]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1302' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[4]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1303' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[5]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1304' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[6]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1305' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[7]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1306' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[8]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1307' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[9]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1308' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[10]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1309' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[11]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1310' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[12]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1311' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[13]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1312' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[14]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1313' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\buffer[15]' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1314' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$mem2reg_wr$\buffer$inputs/io_generic_fifo.sv:84$181_ADDR' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1315' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$mem2reg_wr$\buffer$inputs/io_generic_fifo.sv:84$181_DATA' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+  created $adff cell `$procdff$1316' with positive edge clock and negative level reset.
+Creating register for signal `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.\elements' using process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:49$184'.
+  created $adff cell `$procdff$1317' with positive edge clock and negative level reset.
+Creating register for signal `\uart_rx.\rx_valid_o' using process `\uart_rx.$proc$inputs/rx_source_abstract.sv:22$3'.
+  created $adff cell `$procdff$1318' with positive edge clock and negative level reset.
+Creating register for signal `\uart_rx.\frame' using process `\uart_rx.$proc$inputs/rx_source_abstract.sv:22$3'.
+  created $adff cell `$procdff$1319' with positive edge clock and negative level reset.
+
+7.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:0$127'.
+Removing empty process `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:0$127'.
+Found and cleaned up 4 empty switches in `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:48$113'.
+Removing empty process `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:48$113'.
+Found and cleaned up 1 empty switch in `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:0$112'.
+Removing empty process `$paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.$proc$inputs/uart_interrupt.sv:0$112'.
+Removing empty process `apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:316$248'.
+Found and cleaned up 4 empty switches in `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$244'.
+Removing empty process `apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$244'.
+Found and cleaned up 4 empty switches in `\apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$234'.
+Removing empty process `apb_uart_sv.$proc$inputs/apb_uart_yosys.sv:0$234'.
+Found and cleaned up 2 empty switches in `\uart_tx.$proc$inputs/uart_tx.sv:183$80'.
+Removing empty process `uart_tx.$proc$inputs/uart_tx.sv:183$80'.
+Found and cleaned up 3 empty switches in `\uart_tx.$proc$inputs/uart_tx.sv:154$78'.
+Removing empty process `uart_tx.$proc$inputs/uart_tx.sv:154$78'.
+Found and cleaned up 11 empty switches in `\uart_tx.$proc$inputs/uart_tx.sv:0$74'.
+Removing empty process `uart_tx.$proc$inputs/uart_tx.sv:0$74'.
+Found and cleaned up 1 empty switch in `\uart_tx.$proc$inputs/uart_tx.sv:0$73'.
+Removing empty process `uart_tx.$proc$inputs/uart_tx.sv:0$73'.
+Found and cleaned up 1 empty switch in `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:0$178'.
+Removing empty process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:0$178'.
+Found and cleaned up 5 empty switches in `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:88$167'.
+Removing empty process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:88$167'.
+Found and cleaned up 2 empty switches in `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+Removing empty process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$157'.
+Found and cleaned up 3 empty switches in `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:49$143'.
+Removing empty process `$paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:49$143'.
+Found and cleaned up 1 empty switch in `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:0$219'.
+Removing empty process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:0$219'.
+Found and cleaned up 5 empty switches in `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:88$208'.
+Removing empty process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:88$208'.
+Found and cleaned up 2 empty switches in `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+Removing empty process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:73$198'.
+Found and cleaned up 3 empty switches in `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:49$184'.
+Removing empty process `$paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.$proc$inputs/io_generic_fifo.sv:49$184'.
+Found and cleaned up 1 empty switch in `\uart_rx.$proc$inputs/rx_source_abstract.sv:22$3'.
+Removing empty process `uart_rx.$proc$inputs/rx_source_abstract.sv:22$3'.
+Cleaned up 56 empty switches.
+
+7.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.
+<suppressed ~3 debug messages>
+Optimizing module apb_uart_sv.
+<suppressed ~12 debug messages>
+Optimizing module uart_tx.
+<suppressed ~12 debug messages>
+Optimizing module $paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.
+<suppressed ~6 debug messages>
+Optimizing module $paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.
+<suppressed ~6 debug messages>
+Optimizing module uart_rx.
+
+8. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$b6c68a420e6ac3cd4596c97849f6a54ae4c703eb\uart_interrupt.
+Deleting now unused module uart_tx.
+Deleting now unused module $paramod$33762747b0fee45b7e1795576ffb7ce46accd680\io_generic_fifo.
+Deleting now unused module $paramod$f7f9d009fff7d46f016538d1d4692abdf2d042ff\io_generic_fifo.
+Deleting now unused module uart_rx.
+<suppressed ~5 debug messages>
+
+9. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Renaming wire rx_valid to proof_rx_valid in module apb_uart_sv.
+Renaming wire rx_ready to proof_rx_ready in module apb_uart_sv.
+Renaming wire rx_data to proof_frame_data in module apb_uart_sv.
+Renaming wire parity_error to proof_parity in module apb_uart_sv.
+Renaming wire framing_error to proof_framing in module apb_uart_sv.
+Renaming wire fifo_rx_valid to proof_fifo_valid in module apb_uart_sv.
+Renaming wire fifo_rx_ready to proof_fifo_read in module apb_uart_sv.
+Renaming wire regs_q to proof_registers in module apb_uart_sv.
+Renaming wire rx_elements to proof_count in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.pointer_out to proof_head in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.pointer_in to proof_tail in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[0] to proof_slot_0 in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[1] to proof_slot_1 in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[2] to proof_slot_2 in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[3] to proof_slot_3 in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[4] to proof_slot_4 in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[5] to proof_slot_5 in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[6] to proof_slot_6 in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[7] to proof_slot_7 in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[8] to proof_slot_8 in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[9] to proof_slot_9 in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[10] to proof_slot_10 in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[11] to proof_slot_11 in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[12] to proof_slot_12 in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[13] to proof_slot_13 in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[14] to proof_slot_14 in module apb_uart_sv.
+Renaming wire uart_rx_fifo_i.buffer[15] to proof_slot_15 in module apb_uart_sv.
+Renaming module \apb_uart_sv to \apb_uart_rx_formal_dut.
+
+10. Executing Verilog-2005 frontend: inputs/apb_uart_rx_order_formal.sv
+Parsing formal SystemVerilog input from `inputs/apb_uart_rx_order_formal.sv' to AST representation.
+Generating RTLIL representation for module `\apb_uart_rx_order_formal'.
+Warning: Replacing memory \accepted_frames with list of registers. See inputs/apb_uart_rx_order_formal.sv:80
+Successfully finished Verilog frontend.
+
+11. Executing PREP pass.
+
+11.1. Executing HIERARCHY pass (managing design hierarchy).
+
+11.1.1. Analyzing design hierarchy..
+Top module:  \apb_uart_rx_order_formal
+Used module:     \apb_uart_rx_formal_dut
+
+11.1.2. Analyzing design hierarchy..
+Top module:  \apb_uart_rx_order_formal
+Used module:     \apb_uart_rx_formal_dut
+Removed 0 unused modules.
+Module apb_uart_rx_order_formal directly or indirectly contains formal properties -> setting "keep" attribute.
+
+11.2. Executing PROC pass (convert processes to netlists).
+
+11.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+11.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1599 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1589 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1579 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1569 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1559 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1549 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1539 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1529 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1519 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1509 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1499 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1489 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1479 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1469 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1459 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:78$1449 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:121$1437 in module apb_uart_rx_order_formal.
+Removed 1 dead cases from process $proc$inputs/apb_uart_rx_order_formal.sv:89$1392 in module apb_uart_rx_order_formal.
+Marked 3 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:89$1392 in module apb_uart_rx_order_formal.
+Marked 1 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:64$1387 in module apb_uart_rx_order_formal.
+Marked 2 switch rules as full_case in process $proc$inputs/apb_uart_rx_order_formal.sv:14$1373 in module apb_uart_rx_order_formal.
+Removed a total of 1 dead cases.
+
+11.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 48 assignments to connections.
+
+11.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1686'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1369_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1684'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1368_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1682'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1367_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1680'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1366_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1678'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1365_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1676'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1364_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1674'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1363_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1672'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1362_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1670'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1361_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1668'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1360_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1666'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1359_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1664'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1358_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1662'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1357_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1660'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1356_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1658'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1355_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1656'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:84$1354_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1654'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:128$1353_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1652'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:100$1352_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1650'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:98$1351_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1648'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:96$1350_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1646'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:95$1349_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1644'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:94$1348_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1642'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:93$1347_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1640'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:92$1346_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1638'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:91$1345_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1636'.
+  Set init value: $formal$inputs/apb_uart_rx_order_formal.sv:90$1344_EN = 1'0
+Found init rule in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:3$1635'.
+  Set init value: \reset_n = 1'0
+
+11.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+11.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~59 debug messages>
+
+11.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1686'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1684'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1682'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1680'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1678'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1676'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1674'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1672'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1670'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1668'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1666'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1664'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1662'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1660'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1658'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1656'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1654'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1652'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1650'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1648'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1646'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1644'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1642'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1640'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1638'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1636'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:3$1635'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1599'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1369_EN[0:0]$1600
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1369_CHECK[0:0]$1601
+     3/3: $0\accepted_frames[15][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1589'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1368_EN[0:0]$1590
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1368_CHECK[0:0]$1591
+     3/3: $0\accepted_frames[14][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1579'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1367_EN[0:0]$1580
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1367_CHECK[0:0]$1581
+     3/3: $0\accepted_frames[13][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1569'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1366_EN[0:0]$1570
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1366_CHECK[0:0]$1571
+     3/3: $0\accepted_frames[12][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1559'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1365_EN[0:0]$1560
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1365_CHECK[0:0]$1561
+     3/3: $0\accepted_frames[11][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1549'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1364_EN[0:0]$1550
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1364_CHECK[0:0]$1551
+     3/3: $0\accepted_frames[10][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1539'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1363_EN[0:0]$1540
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1363_CHECK[0:0]$1541
+     3/3: $0\accepted_frames[9][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1529'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1362_EN[0:0]$1530
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1362_CHECK[0:0]$1531
+     3/3: $0\accepted_frames[8][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1519'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1361_EN[0:0]$1520
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1361_CHECK[0:0]$1521
+     3/3: $0\accepted_frames[7][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1509'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1360_EN[0:0]$1510
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1360_CHECK[0:0]$1511
+     3/3: $0\accepted_frames[6][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1499'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1359_EN[0:0]$1500
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1359_CHECK[0:0]$1501
+     3/3: $0\accepted_frames[5][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1489'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1358_EN[0:0]$1490
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1358_CHECK[0:0]$1491
+     3/3: $0\accepted_frames[4][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1479'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1357_EN[0:0]$1480
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1357_CHECK[0:0]$1481
+     3/3: $0\accepted_frames[3][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1469'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1356_EN[0:0]$1470
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1356_CHECK[0:0]$1471
+     3/3: $0\accepted_frames[2][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1459'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1355_EN[0:0]$1460
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1355_CHECK[0:0]$1461
+     3/3: $0\accepted_frames[1][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1449'.
+     1/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1354_EN[0:0]$1450
+     2/3: $0$formal$inputs/apb_uart_rx_order_formal.sv:84$1354_CHECK[0:0]$1451
+     3/3: $0\accepted_frames[0][9:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:121$1437'.
+     1/2: $0\first_read[7:0]
+     2/2: $0\overlap_retired[0:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+     1/23: $3$mem2reg_rd$\accepted_frames$inputs/apb_uart_rx_order_formal.sv:101$1343_DATA[9:0]$1435
+     2/23: $2$mem2reg_rd$\accepted_frames$inputs/apb_uart_rx_order_formal.sv:101$1343_DATA[9:0]$1433
+     3/23: $2$mem2reg_rd$\accepted_frames$inputs/apb_uart_rx_order_formal.sv:101$1343_ADDR[3:0]$1434
+     4/23: $1$mem2reg_rd$\accepted_frames$inputs/apb_uart_rx_order_formal.sv:101$1343_ADDR[3:0]$1414
+     5/23: $1$mem2reg_rd$\accepted_frames$inputs/apb_uart_rx_order_formal.sv:101$1343_DATA[9:0]$1413
+     6/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:90$1344_EN[0:0]$1409
+     7/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:90$1344_CHECK[0:0]$1410
+     8/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:91$1345_EN[0:0]$1407
+     9/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:91$1345_CHECK[0:0]$1408
+    10/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:92$1346_EN[0:0]$1405
+    11/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:92$1346_CHECK[0:0]$1406
+    12/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:93$1347_EN[0:0]$1403
+    13/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:93$1347_CHECK[0:0]$1404
+    14/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:94$1348_EN[0:0]$1401
+    15/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:94$1348_CHECK[0:0]$1402
+    16/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:95$1349_EN[0:0]$1399
+    17/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:95$1349_CHECK[0:0]$1400
+    18/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:96$1350_EN[0:0]$1397
+    19/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:96$1350_CHECK[0:0]$1398
+    20/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:98$1351_EN[0:0]$1395
+    21/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:98$1351_CHECK[0:0]$1396
+    22/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:100$1352_EN[0:0]$1393
+    23/23: $0$formal$inputs/apb_uart_rx_order_formal.sv:100$1352_CHECK[0:0]$1394
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:64$1387'.
+     1/2: $0\outstanding[4:0]
+     2/2: $0\retired_index[3:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:14$1373'.
+     1/3: $0\psel[0:0]
+     2/3: $0\penable[0:0]
+     3/3: $0\paddr[11:0]
+Creating decoders for process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:4$1370'.
+
+11.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[15]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[14]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[13]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[12]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[11]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[10]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[9]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[8]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[7]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[6]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[5]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[4]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[3]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[2]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[1]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+No latch inferred for signal `\apb_uart_rx_order_formal.\real_slot[0]' from process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+
+11.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1369_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1599'.
+  created $dff cell `$procdff$1975' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1369_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1599'.
+  created $dff cell `$procdff$1976' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[15]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1599'.
+  created $dff cell `$procdff$1977' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1368_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1589'.
+  created $dff cell `$procdff$1978' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1368_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1589'.
+  created $dff cell `$procdff$1979' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[14]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1589'.
+  created $dff cell `$procdff$1980' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1367_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1579'.
+  created $dff cell `$procdff$1981' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1367_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1579'.
+  created $dff cell `$procdff$1982' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[13]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1579'.
+  created $dff cell `$procdff$1983' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1366_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1569'.
+  created $dff cell `$procdff$1984' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1366_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1569'.
+  created $dff cell `$procdff$1985' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[12]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1569'.
+  created $dff cell `$procdff$1986' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1365_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1559'.
+  created $dff cell `$procdff$1987' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1365_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1559'.
+  created $dff cell `$procdff$1988' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[11]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1559'.
+  created $dff cell `$procdff$1989' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1364_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1549'.
+  created $dff cell `$procdff$1990' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1364_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1549'.
+  created $dff cell `$procdff$1991' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[10]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1549'.
+  created $dff cell `$procdff$1992' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1363_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1539'.
+  created $dff cell `$procdff$1993' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1363_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1539'.
+  created $dff cell `$procdff$1994' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[9]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1539'.
+  created $dff cell `$procdff$1995' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1362_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1529'.
+  created $dff cell `$procdff$1996' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1362_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1529'.
+  created $dff cell `$procdff$1997' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[8]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1529'.
+  created $dff cell `$procdff$1998' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1361_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1519'.
+  created $dff cell `$procdff$1999' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1361_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1519'.
+  created $dff cell `$procdff$2000' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[7]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1519'.
+  created $dff cell `$procdff$2001' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1360_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1509'.
+  created $dff cell `$procdff$2002' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1360_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1509'.
+  created $dff cell `$procdff$2003' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[6]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1509'.
+  created $dff cell `$procdff$2004' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1359_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1499'.
+  created $dff cell `$procdff$2005' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1359_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1499'.
+  created $dff cell `$procdff$2006' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[5]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1499'.
+  created $dff cell `$procdff$2007' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1358_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1489'.
+  created $dff cell `$procdff$2008' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1358_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1489'.
+  created $dff cell `$procdff$2009' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[4]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1489'.
+  created $dff cell `$procdff$2010' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1357_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1479'.
+  created $dff cell `$procdff$2011' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1357_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1479'.
+  created $dff cell `$procdff$2012' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[3]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1479'.
+  created $dff cell `$procdff$2013' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1356_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1469'.
+  created $dff cell `$procdff$2014' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1356_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1469'.
+  created $dff cell `$procdff$2015' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[2]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1469'.
+  created $dff cell `$procdff$2016' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1355_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1459'.
+  created $dff cell `$procdff$2017' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1355_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1459'.
+  created $dff cell `$procdff$2018' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[1]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1459'.
+  created $dff cell `$procdff$2019' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1354_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1449'.
+  created $dff cell `$procdff$2020' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:84$1354_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1449'.
+  created $dff cell `$procdff$2021' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\accepted_frames[0]' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1449'.
+  created $dff cell `$procdff$2022' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\overlap_retired' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:121$1437'.
+  created $dff cell `$procdff$2023' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:128$1353_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:121$1437'.
+  created $dff cell `$procdff$2024' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:128$1353_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:121$1437'.
+  created $dff cell `$procdff$2025' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\first_read' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:121$1437'.
+  created $dff cell `$procdff$2026' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:100$1352_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2027' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:100$1352_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2028' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:98$1351_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2029' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:98$1351_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2030' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:96$1350_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2031' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:96$1350_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2032' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:95$1349_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2033' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:95$1349_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2034' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:94$1348_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2035' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:94$1348_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2036' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:93$1347_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2037' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:93$1347_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2038' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:92$1346_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2039' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:92$1346_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2040' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:91$1345_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2041' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:91$1345_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2042' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:90$1344_EN' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2043' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$formal$inputs/apb_uart_rx_order_formal.sv:90$1344_CHECK' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2044' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$mem2reg_rd$\accepted_frames$inputs/apb_uart_rx_order_formal.sv:101$1343_DATA' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2045' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.$mem2reg_rd$\accepted_frames$inputs/apb_uart_rx_order_formal.sv:101$1343_ADDR' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+  created $dff cell `$procdff$2046' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\retired_index' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:64$1387'.
+  created $dff cell `$procdff$2047' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\outstanding' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:64$1387'.
+  created $dff cell `$procdff$2048' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\paddr' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:14$1373'.
+  created $dff cell `$procdff$2049' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\penable' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:14$1373'.
+  created $dff cell `$procdff$2050' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\psel' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:14$1373'.
+  created $dff cell `$procdff$2051' with positive edge clock.
+Creating register for signal `\apb_uart_rx_order_formal.\reset_n' using process `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:4$1370'.
+  created $dff cell `$procdff$2052' with positive edge clock.
+
+11.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+11.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1686'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1684'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1682'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1680'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1678'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1676'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1674'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1672'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1670'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1668'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1666'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1664'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1662'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1660'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1658'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1656'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1654'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1652'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1650'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1648'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1646'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1644'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1642'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1640'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1638'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1636'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:3$1635'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:0$1608'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1599'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1599'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1589'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1589'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1579'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1579'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1569'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1569'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1559'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1559'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1549'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1549'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1539'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1539'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1529'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1529'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1519'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1519'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1509'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1509'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1499'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1499'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1489'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1489'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1479'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1479'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1469'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1469'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1459'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1459'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1449'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:78$1449'.
+Found and cleaned up 2 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:121$1437'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:121$1437'.
+Found and cleaned up 4 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:89$1392'.
+Found and cleaned up 2 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:64$1387'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:64$1387'.
+Found and cleaned up 3 empty switches in `\apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:14$1373'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:14$1373'.
+Removing empty process `apb_uart_rx_order_formal.$proc$inputs/apb_uart_rx_order_formal.sv:4$1370'.
+Cleaned up 59 empty switches.
+
+11.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_uart_rx_order_formal.
+<suppressed ~30 debug messages>
+Optimizing module apb_uart_rx_formal_dut.
+<suppressed ~3 debug messages>
+
+11.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module apb_uart_rx_formal_dut.
+<suppressed ~1 debug messages>
+
+11.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_uart_rx_order_formal.
+<suppressed ~59 debug messages>
+
+11.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_uart_rx_order_formal..
+Removed 196 unused cells and 881 unused wires.
+<suppressed ~232 debug messages>
+
+11.6. Executing CHECK pass (checking for obvious problems).
+Checking module apb_uart_rx_order_formal...
+Found and reported 0 problems.
+
+11.7. Executing OPT pass (performing simple optimizations).
+
+11.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_uart_rx_order_formal.
+
+11.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_uart_rx_order_formal'.
+<suppressed ~123 debug messages>
+Removed a total of 41 cells.
+
+11.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_uart_rx_order_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$1961: \penable -> 1'1
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\dut.$procmux$289.
+    dead port 2/2 on $mux $flatten\dut.$procmux$291.
+    dead port 2/2 on $mux $flatten\dut.$procmux$302.
+    dead port 2/2 on $mux $flatten\dut.$procmux$304.
+    dead port 2/2 on $mux $flatten\dut.$procmux$315.
+    dead port 2/2 on $mux $flatten\dut.$procmux$317.
+    dead port 2/2 on $mux $flatten\dut.$procmux$328.
+    dead port 2/2 on $mux $flatten\dut.$procmux$330.
+    dead port 2/2 on $mux $flatten\dut.$procmux$340.
+    dead port 2/2 on $mux $flatten\dut.$procmux$348.
+    dead port 2/2 on $mux $flatten\dut.$procmux$358.
+    dead port 1/2 on $mux $flatten\dut.\uart_interrupt_i.$procmux$254.
+    dead port 1/2 on $mux $flatten\dut.\uart_interrupt_i.$procmux$257.
+    dead port 1/2 on $mux $flatten\dut.\uart_interrupt_i.$procmux$263.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$542.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$550.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$552.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$559.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$567.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$578.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$580.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$582.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$592.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$594.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$604.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$606.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$636.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$645.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$655.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$688.
+    dead port 2/2 on $mux $flatten\dut.\uart_tx_i.$procmux$699.
+Removed 31 multiplexer ports.
+<suppressed ~111 debug messages>
+
+11.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_uart_rx_order_formal.
+    New ctrl vector for $pmux cell $flatten\dut.\uart_tx_i.$procmux$733: $auto$opt_reduce.cc:134:opt_pmux$2054
+  Optimizing cells in module \apb_uart_rx_order_formal.
+Performed a total of 2 changes.
+
+11.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_uart_rx_order_formal'.
+<suppressed ~36 debug messages>
+Removed a total of 12 cells.
+
+11.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_uart_rx_order_formal..
+Removed 0 unused cells and 85 unused wires.
+<suppressed ~1 debug messages>
+
+11.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_uart_rx_order_formal.
+
+11.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_uart_rx_order_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~105 debug messages>
+
+11.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_uart_rx_order_formal.
+Performed a total of 0 changes.
+
+11.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_uart_rx_order_formal'.
+Removed a total of 0 cells.
+
+11.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_uart_rx_order_formal..
+
+11.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_uart_rx_order_formal.
+
+11.7.14. Finished OPT passes. (There is nothing left to do.)
+
+11.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 4) from port A of cell apb_uart_rx_order_formal.$sub$inputs/apb_uart_rx_order_formal.sv:77$1488 ($sub).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1575 ($lt).
+Removed top 4 bits (of 5) from port B of cell apb_uart_rx_order_formal.$add$inputs/apb_uart_rx_order_formal.sv:69$1389 ($add).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1565 ($lt).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1555 ($lt).
+Removed top 4 bits (of 5) from port B of cell apb_uart_rx_order_formal.$sub$inputs/apb_uart_rx_order_formal.sv:69$1390 ($sub).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1485 ($lt).
+Removed top 2 bits (of 4) from port B of cell apb_uart_rx_order_formal.$eq$inputs/apb_uart_rx_order_formal.sv:81$1483 ($eq).
+Removed top 2 bits (of 4) from port A of cell apb_uart_rx_order_formal.$sub$inputs/apb_uart_rx_order_formal.sv:77$1478 ($sub).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1475 ($lt).
+Removed top 2 bits (of 4) from port B of cell apb_uart_rx_order_formal.$eq$inputs/apb_uart_rx_order_formal.sv:81$1473 ($eq).
+Removed top 2 bits (of 10) from mux cell apb_uart_rx_order_formal.$procmux$1863 ($mux).
+Removed top 2 bits (of 10) from mux cell apb_uart_rx_order_formal.$procmux$1861 ($mux).
+Removed top 3 bits (of 4) from port B of cell apb_uart_rx_order_formal.$procmux$1859_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell apb_uart_rx_order_formal.$procmux$1858_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell apb_uart_rx_order_formal.$procmux$1857_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$procmux$1856_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$procmux$1855_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$procmux$1854_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$procmux$1853_CMP0 ($eq).
+Removed top 2 bits (of 10) from mux cell apb_uart_rx_order_formal.$procmux$1844 ($pmux).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1545 ($lt).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1535 ($lt).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1525 ($lt).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$eq$inputs/apb_uart_rx_order_formal.sv:81$1523 ($eq).
+Removed top 1 bits (of 4) from port A of cell apb_uart_rx_order_formal.$sub$inputs/apb_uart_rx_order_formal.sv:77$1518 ($sub).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1515 ($lt).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$eq$inputs/apb_uart_rx_order_formal.sv:81$1513 ($eq).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1605 ($lt).
+Removed top 1 bits (of 4) from port A of cell apb_uart_rx_order_formal.$sub$inputs/apb_uart_rx_order_formal.sv:77$1508 ($sub).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1505 ($lt).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$eq$inputs/apb_uart_rx_order_formal.sv:81$1503 ($eq).
+Removed top 1 bits (of 4) from port A of cell apb_uart_rx_order_formal.$sub$inputs/apb_uart_rx_order_formal.sv:77$1498 ($sub).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1595 ($lt).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1495 ($lt).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$eq$inputs/apb_uart_rx_order_formal.sv:81$1493 ($eq).
+Removed top 2 bits (of 4) from port A of cell apb_uart_rx_order_formal.$sub$inputs/apb_uart_rx_order_formal.sv:77$1468 ($sub).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1465 ($lt).
+Removed top 3 bits (of 4) from port B of cell apb_uart_rx_order_formal.$eq$inputs/apb_uart_rx_order_formal.sv:81$1463 ($eq).
+Removed top 3 bits (of 4) from port A of cell apb_uart_rx_order_formal.$sub$inputs/apb_uart_rx_order_formal.sv:77$1458 ($sub).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1455 ($lt).
+Removed top 3 bits (of 4) from port A of cell apb_uart_rx_order_formal.$sub$inputs/apb_uart_rx_order_formal.sv:77$1448 ($sub).
+Removed top 4 bits (of 5) from port B of cell apb_uart_rx_order_formal.$eq$inputs/apb_uart_rx_order_formal.sv:129$1443 ($eq).
+Removed top 3 bits (of 5) from port B of cell apb_uart_rx_order_formal.$eq$inputs/apb_uart_rx_order_formal.sv:126$1441 ($eq).
+Removed top 1 bits (of 5) from port A of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:84$1585 ($lt).
+Removed top 27 bits (of 32) from port B of cell apb_uart_rx_order_formal.$lt$inputs/apb_uart_rx_order_formal.sv:96$1426 ($lt).
+Removed top 27 bits (of 32) from port B of cell apb_uart_rx_order_formal.$le$inputs/apb_uart_rx_order_formal.sv:94$1420 ($le).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_interrupt_i.$eq$inputs/uart_interrupt.sv:55$118 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_interrupt_i.$eq$inputs/uart_interrupt.sv:55$119 ($eq).
+Removed top 1 bits (of 4) from mux cell apb_uart_rx_order_formal.$flatten\dut.\uart_interrupt_i.$procmux$251 ($mux).
+Removed top 1 bits (of 2) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_interrupt_i.$procmux$281_CMP0 ($eq).
+Removed top 31 bits (of 32) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_tx_fifo_i.$sub$inputs/io_generic_fifo.sv:64$149 ($sub).
+Removed top 27 bits (of 32) from port Y of cell apb_uart_rx_order_formal.$flatten\dut.\uart_tx_fifo_i.$sub$inputs/io_generic_fifo.sv:64$149 ($sub).
+Removed top 31 bits (of 32) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$sub$inputs/io_generic_fifo.sv:64$190 ($sub).
+Removed top 27 bits (of 32) from port Y of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$sub$inputs/io_generic_fifo.sv:64$190 ($sub).
+Removed top 31 bits (of 32) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$add$inputs/io_generic_fifo.sv:67$197 ($add).
+Removed top 27 bits (of 32) from port Y of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$add$inputs/io_generic_fifo.sv:67$197 ($add).
+Removed top 31 bits (of 32) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$add$inputs/io_generic_fifo.sv:113$213 ($add).
+Removed top 28 bits (of 32) from port Y of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$add$inputs/io_generic_fifo.sv:113$213 ($add).
+Removed top 31 bits (of 32) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$add$inputs/io_generic_fifo.sv:126$216 ($add).
+Removed top 28 bits (of 32) from port Y of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$add$inputs/io_generic_fifo.sv:126$216 ($add).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procmux$1020_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procmux$1021_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procmux$1022_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procmux$1023_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procmux$1024_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procmux$1025_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procmux$1026_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procmux$1128_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procmux$1142_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procmux$1157_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procmux$1173_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procmux$1190_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procmux$1208_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procmux$1227_CMP0 ($eq).
+Removed top 31 bits (of 32) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_tx_i.$add$inputs/uart_tx.sv:115$77 ($add).
+Removed top 29 bits (of 32) from port Y of cell apb_uart_rx_order_formal.$flatten\dut.\uart_tx_i.$add$inputs/uart_tx.sv:115$77 ($add).
+Removed top 31 bits (of 32) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_tx_i.$add$inputs/uart_tx.sv:201$83 ($add).
+Removed top 16 bits (of 32) from port Y of cell apb_uart_rx_order_formal.$flatten\dut.\uart_tx_i.$add$inputs/uart_tx.sv:201$83 ($add).
+Removed top 1 bits (of 3) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_tx_i.$procmux$568_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_tx_i.$procmux$583_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_tx_i.$procmux$656_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell apb_uart_rx_order_formal.$flatten\dut.\uart_tx_i.$procmux$762_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell apb_uart_rx_order_formal.$flatten\dut.$procmux$355_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell apb_uart_rx_order_formal.$flatten\dut.$procmux$345_CMP0 ($eq).
+Removed top 24 bits (of 32) from mux cell apb_uart_rx_order_formal.$flatten\dut.$procmux$300 ($mux).
+Removed top 2 bits (of 3) from port B of cell apb_uart_rx_order_formal.$flatten\dut.$procmux$290_CMP0 ($eq).
+Removed top 24 bits (of 32) from mux cell apb_uart_rx_order_formal.$flatten\dut.$procmux$287 ($mux).
+Removed top 2 bits (of 10) from wire apb_uart_rx_order_formal.$3$mem2reg_rd$\accepted_frames$inputs/apb_uart_rx_order_formal.sv:101$1343_DATA[9:0]$1435.
+Removed top 24 bits (of 32) from wire apb_uart_rx_order_formal.$flatten\dut.$3\PRDATA[31:0].
+Removed top 2 bits (of 4) from wire apb_uart_rx_order_formal.$flatten\dut.$3\clr_int[3:0].
+Removed top 25 bits (of 32) from wire apb_uart_rx_order_formal.$flatten\dut.$4\PRDATA[31:0].
+Removed top 1 bits (of 4) from wire apb_uart_rx_order_formal.$flatten\dut.\uart_interrupt_i.$3\IIR_o[3:0].
+Removed top 28 bits (of 32) from wire apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$add$inputs/io_generic_fifo.sv:113$213_Y.
+Removed top 28 bits (of 32) from wire apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$add$inputs/io_generic_fifo.sv:126$216_Y.
+Removed top 29 bits (of 32) from wire apb_uart_rx_order_formal.$flatten\dut.\uart_tx_i.$add$inputs/uart_tx.sv:115$77_Y.
+
+11.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_uart_rx_order_formal..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+11.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+11.11. Executing OPT pass (performing simple optimizations).
+
+11.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_uart_rx_order_formal.
+
+11.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_uart_rx_order_formal'.
+Removed a total of 0 cells.
+
+11.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_uart_rx_order_formal..
+
+11.11.4. Finished fast OPT passes.
+
+11.12. Printing statistics.
+
+=== apb_uart_rx_order_formal ===
+
+   Number of wires:                636
+   Number of wire bits:           2761
+   Number of public wires:         202
+   Number of public wire bits:    1248
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                563
+     $add                            8
+     $adff                          32
+     $and                            1
+     $anyseq                         4
+     $assert                        25
+     $cover                          1
+     $dff                           69
+     $eq                           107
+     $ge                             1
+     $le                             1
+     $logic_and                     59
+     $logic_not                     22
+     $logic_or                       9
+     $lt                            17
+     $mux                          173
+     $ne                             1
+     $not                            2
+     $pmux                           7
+     $reduce_bool                    3
+     $reduce_or                      2
+     $sub                           19
+
+11.13. Executing CHECK pass (checking for obvious problems).
+Checking module apb_uart_rx_order_formal...
+Found and reported 0 problems.
+
+12. Executing ASYNC2SYNC pass.
+Replacing apb_uart_rx_order_formal.$flatten\dut.$procdff$1264 ($adff): ARST=\reset_n, D={ \dut.proof_registers [71:39] \dut.regs_n [38:37] \dut.proof_registers [36] \dut.regs_n [35:34] \dut.proof_registers [33] \dut.proof_fifo_valid \dut.proof_registers [31:0] }, Q=\dut.proof_registers
+Replacing apb_uart_rx_order_formal.$flatten\dut.$procdff$1265 ($adff): ARST=\reset_n, D=\dut.trigger_level_q, Q=\dut.trigger_level_q
+Replacing apb_uart_rx_order_formal.$flatten\dut.$procdff$1266 ($adff): ARST=\reset_n, D=1'0, Q=\dut.tx_fifo_clr_q
+Replacing apb_uart_rx_order_formal.$flatten\dut.$procdff$1267 ($adff): ARST=\reset_n, D=1'0, Q=\dut.rx_fifo_clr_q
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_interrupt_i.$procdff$1262 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_interrupt_i.$0\tx_acknowledged[0:0], Q=\dut.uart_interrupt_i.tx_acknowledged
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_interrupt_i.$procdff$1263 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_interrupt_i.$0\line_acknowledged[0:0], Q=\dut.uart_interrupt_i.line_acknowledged
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1296 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\pointer_in[3:0], Q=\dut.proof_tail
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1297 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\pointer_out[3:0], Q=\dut.proof_head
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1299 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[0][9:0], Q=\dut.proof_slot_0
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1300 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[1][9:0], Q=\dut.proof_slot_1
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1301 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[2][9:0], Q=\dut.proof_slot_2
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1302 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[3][9:0], Q=\dut.proof_slot_3
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1303 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[4][9:0], Q=\dut.proof_slot_4
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1304 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[5][9:0], Q=\dut.proof_slot_5
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1305 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[6][9:0], Q=\dut.proof_slot_6
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1306 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[7][9:0], Q=\dut.proof_slot_7
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1307 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[8][9:0], Q=\dut.proof_slot_8
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1308 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[9][9:0], Q=\dut.proof_slot_9
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1309 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[10][9:0], Q=\dut.proof_slot_10
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1310 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[11][9:0], Q=\dut.proof_slot_11
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1311 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[12][9:0], Q=\dut.proof_slot_12
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1312 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[13][9:0], Q=\dut.proof_slot_13
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1313 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[14][9:0], Q=\dut.proof_slot_14
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1314 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\buffer[15][9:0], Q=\dut.proof_slot_15
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_fifo_i.$procdff$1317 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_fifo_i.$0\elements[4:0], Q=\dut.uart_rx_fifo_i.elements
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_i.$procdff$1318 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_i.$0\rx_valid_o[0:0], Q=\dut.uart_rx_i.rx_valid_o
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_rx_i.$procdff$1319 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_rx_i.$0\frame[9:0], Q=\dut.uart_rx_i.frame
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_tx_fifo_i.$procdff$1295 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_tx_fifo_i.$0\elements[4:0], Q=\dut.uart_tx_fifo_i.elements
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_tx_i.$procdff$1268 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_tx_i.$0\baud_cnt[15:0], Q=\dut.uart_tx_i.baud_cnt
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_tx_i.$procdff$1269 ($adff): ARST=\reset_n, D=$flatten\dut.\uart_tx_i.$0\bit_done[0:0], Q=\dut.uart_tx_i.bit_done
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_tx_i.$procdff$1270 ($adff): ARST=\reset_n, D=\dut.uart_tx_i.NS, Q=\dut.uart_tx_i.CS
+Replacing apb_uart_rx_order_formal.$flatten\dut.\uart_tx_i.$procdff$1272 ($adff): ARST=\reset_n, D=\dut.uart_tx_i.reg_bit_count_next, Q=\dut.uart_tx_i.reg_bit_count
+
+13. Executing OPT pass (performing simple optimizations).
+
+13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_uart_rx_order_formal.
+
+13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_uart_rx_order_formal'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_uart_rx_order_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~137 debug messages>
+
+13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_uart_rx_order_formal.
+Performed a total of 0 changes.
+
+13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_uart_rx_order_formal'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+13.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$2051 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1956_Y, Q = \psel, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$2127 ($sdff) from module apb_uart_rx_order_formal (D = \start_read, Q = \psel).
+Adding SRST signal on $procdff$2050 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1964_Y, Q = \penable, rval = 1'0).
+Adding SRST signal on $procdff$2049 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1970_Y, Q = \paddr, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2130 ($sdff) from module apb_uart_rx_order_formal (D = \next_address, Q = \paddr).
+Adding SRST signal on $procdff$2048 ($dff) from module apb_uart_rx_order_formal (D = $sub$inputs/apb_uart_rx_order_formal.sv:69$1390_Y, Q = \outstanding, rval = 5'00000).
+Adding SRST signal on $procdff$2047 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1950_Y, Q = \retired_index, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$2133 ($sdff) from module apb_uart_rx_order_formal (D = $add$inputs/apb_uart_rx_order_formal.sv:71$1391_Y, Q = \retired_index).
+Adding SRST signal on $procdff$2044 ($dff) from module apb_uart_rx_order_formal (D = 1'x, Q = $formal$inputs/apb_uart_rx_order_formal.sv:90$1344_CHECK, rval = 1'1).
+Adding SRST signal on $procdff$2029 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1926_Y, Q = $formal$inputs/apb_uart_rx_order_formal.sv:98$1351_EN, rval = 1'0).
+Adding SRST signal on $procdff$2027 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1937_Y, Q = $formal$inputs/apb_uart_rx_order_formal.sv:100$1352_EN, rval = 1'0).
+Adding SRST signal on $procdff$2026 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1832_Y, Q = \first_read, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$2138 ($sdff) from module apb_uart_rx_order_formal (D = \prdata [7:0], Q = \first_read).
+Adding SRST signal on $procdff$2023 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1837_Y, Q = \overlap_retired, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$2140 ($sdff) from module apb_uart_rx_order_formal (D = $eq$inputs/apb_uart_rx_order_formal.sv:126$1441_Y, Q = \overlap_retired).
+Adding SRST signal on $procdff$2022 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1827_Y, Q = \accepted_frames[0], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2142 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[0]).
+Adding SRST signal on $procdff$2019 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1818_Y, Q = \accepted_frames[1], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2144 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[1]).
+Adding SRST signal on $procdff$2016 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1809_Y, Q = \accepted_frames[2], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2146 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[2]).
+Adding SRST signal on $procdff$2013 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1800_Y, Q = \accepted_frames[3], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2148 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[3]).
+Adding SRST signal on $procdff$2010 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1791_Y, Q = \accepted_frames[4], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2150 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[4]).
+Adding SRST signal on $procdff$2007 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1782_Y, Q = \accepted_frames[5], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2152 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[5]).
+Adding SRST signal on $procdff$2004 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1773_Y, Q = \accepted_frames[6], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2154 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[6]).
+Adding SRST signal on $procdff$2001 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1764_Y, Q = \accepted_frames[7], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2156 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[7]).
+Adding SRST signal on $procdff$1998 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1755_Y, Q = \accepted_frames[8], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2158 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[8]).
+Adding SRST signal on $procdff$1995 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1746_Y, Q = \accepted_frames[9], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2160 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[9]).
+Adding SRST signal on $procdff$1992 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1737_Y, Q = \accepted_frames[10], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2162 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[10]).
+Adding SRST signal on $procdff$1989 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1728_Y, Q = \accepted_frames[11], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2164 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[11]).
+Adding SRST signal on $procdff$1986 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1719_Y, Q = \accepted_frames[12], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2166 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[12]).
+Adding SRST signal on $procdff$1983 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1710_Y, Q = \accepted_frames[13], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2168 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[13]).
+Adding SRST signal on $procdff$1980 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1701_Y, Q = \accepted_frames[14], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2170 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[14]).
+Adding SRST signal on $procdff$1977 ($dff) from module apb_uart_rx_order_formal (D = $procmux$1692_Y, Q = \accepted_frames[15], rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:266:slice$2172 ($sdff) from module apb_uart_rx_order_formal (D = \dut.uart_rx_i.frame, Q = \accepted_frames[15]).
+Adding EN signal on $flatten\dut.$procdff$1264 ($sdff) from module apb_uart_rx_order_formal (D = 1, Q = { $auto$async2sync.cc:171:execute$2063 [55:40] $auto$async2sync.cc:171:execute$2063 [31:24] $auto$async2sync.cc:171:execute$2063 [15:8] }).
+Adding SRST signal on $flatten\dut.\uart_interrupt_i.$procdff$1262 ($sdff) from module apb_uart_rx_order_formal (D = $flatten\dut.\uart_interrupt_i.$procmux$273_Y, Q = $auto$async2sync.cc:171:execute$2071, rval = 1'0).
+Adding SRST signal on $flatten\dut.\uart_interrupt_i.$procdff$1263 ($sdff) from module apb_uart_rx_order_formal (D = $flatten\dut.\uart_interrupt_i.$procmux$268_Y, Q = $auto$async2sync.cc:171:execute$2073, rval = 1'0).
+Adding SRST signal on $flatten\dut.\uart_rx_fifo_i.$procdff$1296 ($sdff) from module apb_uart_rx_order_formal (D = $flatten\dut.\uart_rx_fifo_i.$procmux$1039_Y, Q = $auto$async2sync.cc:171:execute$2075, rval = 4'0000).
+Adding SRST signal on $flatten\dut.\uart_rx_fifo_i.$procdff$1297 ($sdff) from module apb_uart_rx_order_formal (D = $flatten\dut.\uart_rx_fifo_i.$procmux$1031_Y, Q = $auto$async2sync.cc:171:execute$2077, rval = 4'0000).
+Adding SRST signal on $flatten\dut.\uart_rx_fifo_i.$procdff$1317 ($sdff) from module apb_uart_rx_order_formal (D = $flatten\dut.\uart_rx_fifo_i.$procmux$1253_Y, Q = $auto$async2sync.cc:171:execute$2111, rval = 5'00000).
+Adding SRST signal on $flatten\dut.\uart_tx_fifo_i.$procdff$1295 ($sdff) from module apb_uart_rx_order_formal (D = $flatten\dut.\uart_tx_fifo_i.$procmux$1006_Y, Q = $auto$async2sync.cc:171:execute$2117, rval = 5'00000).
+Adding SRST signal on $flatten\dut.\uart_tx_i.$procdff$1268 ($sdff) from module apb_uart_rx_order_formal (D = $flatten\dut.\uart_tx_i.$add$inputs/uart_tx.sv:201$83_Y [15:0], Q = $auto$async2sync.cc:171:execute$2119, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\dut.\uart_tx_i.$procdff$1269 ($sdff) from module apb_uart_rx_order_formal (D = $flatten\dut.\uart_tx_i.$procmux$521_Y, Q = $auto$async2sync.cc:171:execute$2121, rval = 1'0).
+Setting constant 0-bit at position 0 on $flatten\dut.$procdff$1267 ($sdff) from module apb_uart_rx_order_formal.
+Setting constant 1-bit at position 0 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 2 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 3 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 4 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 5 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 6 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 7 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 8 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 9 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 10 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 11 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 12 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 13 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 14 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 15 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 16 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 17 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 18 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 19 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 20 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 21 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 22 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 23 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 24 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 25 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 26 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 27 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 28 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 29 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 30 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 0-bit at position 31 on $auto$ff.cc:266:slice$2174 ($sdffe) from module apb_uart_rx_order_formal.
+Setting constant 1-bit at position 0 on $auto$ff.cc:266:slice$2135 ($sdff) from module apb_uart_rx_order_formal.
+
+13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_uart_rx_order_formal..
+Removed 56 unused cells and 59 unused wires.
+<suppressed ~57 debug messages>
+
+13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_uart_rx_order_formal.
+<suppressed ~9 debug messages>
+
+13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_uart_rx_order_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~111 debug messages>
+
+13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_uart_rx_order_formal.
+Performed a total of 0 changes.
+
+13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_uart_rx_order_formal'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_uart_rx_order_formal..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_uart_rx_order_formal.
+
+13.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+13.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \apb_uart_rx_order_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~111 debug messages>
+
+13.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \apb_uart_rx_order_formal.
+Performed a total of 0 changes.
+
+13.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\apb_uart_rx_order_formal'.
+Removed a total of 0 cells.
+
+13.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+13.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \apb_uart_rx_order_formal..
+
+13.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module apb_uart_rx_order_formal.
+
+13.23. Finished OPT passes. (There is nothing left to do.)
+
+14. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+15. Executing CHECK pass (checking for obvious problems).
+Checking module apb_uart_rx_order_formal...
+Found and reported 0 problems.
+
+16. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+17. Executing SMT2 backend.
+
+17.1. Executing BMUXMAP pass.
+
+17.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module apb_uart_rx_order_formal.

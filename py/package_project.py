@@ -33,11 +33,12 @@ SOURCE_DOCUMENTS = (
     "docs/verification_plan.md", "docs/rtl_findings.md", "docs/rtl_fixes.md",
     "docs/coverage_analysis.md", "docs/checker_sensitivity.md", "docs/validation.md",
     "docs/apb_protocol.md", "docs/dashboard.md", "docs/subsystem.md", "docs/apb_cdc.md",
-    "docs/rx_robustness.md", "docs/rx_stress.md",
+    "docs/rx_robustness.md", "docs/rx_stress.md", "docs/rx_tolerance.md",
 )
 EVIDENCE_DIRECTORIES = (
     "docs/release", "docs/features", "docs/ci", "docs/protocol", "docs/reproductions",
-    "docs/subsystem", "docs/cdc", "docs/rx_augmentation", "docs/rx_stress", "docs/frontend", "docs/frontend_hold",
+    "docs/subsystem", "docs/cdc", "docs/rx_augmentation", "docs/rx_stress", "docs/rx_tolerance", "docs/rx_formal",
+    "docs/frontend", "docs/frontend_hold",
     "docs/assets", "docs/data"
 )
 EVIDENCE_FILES = ("docs/index.html", "docs/.nojekyll", "LICENSE", "NOTICE", "NOTICE.md", "third_party/apb_uart_sv/LICENSE")

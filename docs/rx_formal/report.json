@@ -1,0 +1,298 @@
+{
+  "name": "APB UART RX accepted-byte ordering",
+  "scope": "Every completed nonempty RBR read retires exactly one accepted byte in order, with no underflow, overwrite, duplication or loss.",
+  "assumptions": [
+    "One initializing common reset; properties apply after reset release.",
+    "Legal read-only APB traffic may be idle or back-to-back. All address aliases are allowed. DLAB remains zero; no FIFO clears.",
+    "The UART decoder is abstracted as an arbitrary byte/flags producer obeying ready/valid hold. The APB decoder and depth-16 RX FIFO are actual RTL.",
+    "Ordering covers only accepted bytes. Exactly once is conditional on enough completed software reads; no fairness or eventual read is assumed.",
+    "The low byte of an empty RBR read is unspecified; it consumes no accepted byte."
+  ],
+  "tools": {
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+    "z3": "Z3 version 4.8.12 - 64 bit",
+    "yosys-smtbmc": {
+      "path": "/usr/bin/yosys-smtbmc",
+      "sha256": "f80da935829097fa2ecd77d9b90fc3cb49da148be6f70e1af40bf4c4370d5c2d"
+    }
+  },
+  "sources": [
+    {
+      "path": "rtl_fixed/apb_uart.sv",
+      "archive_url": "inputs/apb_uart.sv",
+      "sha256": "a708e1c59b172c12ed2613ec5796bc008fca6a61c2536f8f8b9519934015498e"
+    },
+    {
+      "path": "rtl_fixed/io_generic_fifo.sv",
+      "archive_url": "inputs/io_generic_fifo.sv",
+      "sha256": "9d05f38b5144cf328207c25de5e603f1a069f0a4a75779135032fb0a1625b554"
+    },
+    {
+      "path": "rtl_fixed/uart_tx.sv",
+      "archive_url": "inputs/uart_tx.sv",
+      "sha256": "3a41c83239ada87024d8321be1f6097caf6b1c36c4b9761a4e7c56f7a18cc306"
+    },
+    {
+      "path": "rtl_fixed/uart_interrupt.sv",
+      "archive_url": "inputs/uart_interrupt.sv",
+      "sha256": "5821d41e14ab33704138b2e59bc06e113aeb969b808841e672bf7b7e385c6375"
+    },
+    {
+      "path": "flow/formal/rx_source_abstract.sv",
+      "archive_url": "inputs/rx_source_abstract.sv",
+      "sha256": "f2a6bd1aebd5444a9270ba9141e56c5eb93efb8f028e9af565fc433759f7cf68"
+    },
+    {
+      "path": "flow/formal/apb_uart_rx_order_formal.sv",
+      "archive_url": "inputs/apb_uart_rx_order_formal.sv",
+      "sha256": "579004a8a0a32dc785862358836cf8f8ef3122667de221c8104b4d843c2b8e1c"
+    },
+    {
+      "path": "flow/formal/run_rx_fifo.py",
+      "archive_url": "inputs/run_rx_fifo.py",
+      "sha256": "7f4c5996d28358a656b97cf040a972eecadaa3ba7c90202e20a65af8ae62ac18"
+    }
+  ],
+  "lowered_source": {
+    "url": "inputs/apb_uart_yosys.sv",
+    "sha256": "b4b958e58f80377cbec1ad4a9255548142e26bfd58eaf4c474fc79b41b98ec65",
+    "method": "Flatten the 10 x 8 packed register vector into indexed byte slices and remove its inaccessible byte zero. RBR still reads the actual FIFO."
+  },
+  "unbounded_proof": {
+    "passed": true,
+    "base_run_id": "base",
+    "induction_run_id": "induction"
+  },
+  "runs": [
+    {
+      "id": "base",
+      "mode": "bmc",
+      "depth": 8,
+      "property": "Every completed nonempty RBR read retires exactly one accepted byte in order, with no underflow, overwrite, duplication or loss.",
+      "status": "PASS",
+      "command": [
+        "yosys-smtbmc",
+        "-s",
+        "z3",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "-t",
+        "8",
+        "--dump-vcd",
+        "base.vcd",
+        "rx_order.smt2"
+      ],
+      "log_url": "base.log",
+      "returncode": 0,
+      "preparation": {
+        "command": [
+          "yosys",
+          "-Q",
+          "-T",
+          "-s",
+          "rx_order.ys"
+        ],
+        "script_url": "rx_order.ys",
+        "log_url": "rx_order.yosys.log",
+        "returncode": 0,
+        "model_url": "rx_order.smt2",
+        "model_sha256": "ed2ea76a093b9450117a067585499d0f812aabe598165de9367a9fa4478fa34e"
+      }
+    },
+    {
+      "id": "induction",
+      "mode": "induction",
+      "depth": 4,
+      "property": "Every completed nonempty RBR read retires exactly one accepted byte in order, with no underflow, overwrite, duplication or loss.",
+      "status": "PASS",
+      "command": [
+        "yosys-smtbmc",
+        "-s",
+        "z3",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "-i",
+        "-t",
+        "4",
+        "--dump-vcd",
+        "induction.vcd",
+        "rx_order.smt2"
+      ],
+      "log_url": "induction.log",
+      "returncode": 0,
+      "preparation": {
+        "command": [
+          "yosys",
+          "-Q",
+          "-T",
+          "-s",
+          "rx_order.ys"
+        ],
+        "script_url": "rx_order.ys",
+        "log_url": "rx_order.yosys.log",
+        "returncode": 0,
+        "model_url": "rx_order.smt2",
+        "model_sha256": "ed2ea76a093b9450117a067585499d0f812aabe598165de9367a9fa4478fa34e"
+      },
+      "base_run_id": "base"
+    },
+    {
+      "id": "concurrent",
+      "mode": "cover",
+      "depth": 24,
+      "property": "At least two pending bytes and a real new byte accepted on the same cycle as a nonempty RBR read; the new byte differs from the retired byte.",
+      "status": "PASS",
+      "command": [
+        "yosys-smtbmc",
+        "-s",
+        "z3",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "-c",
+        "-t",
+        "24",
+        "--dump-vcd",
+        "concurrent.vcd",
+        "concurrent.smt2"
+      ],
+      "log_url": "concurrent.log",
+      "returncode": 0,
+      "preparation": {
+        "command": [
+          "yosys",
+          "-Q",
+          "-T",
+          "-s",
+          "concurrent.ys"
+        ],
+        "script_url": "concurrent.ys",
+        "log_url": "concurrent.yosys.log",
+        "returncode": 0,
+        "model_url": "concurrent.smt2",
+        "model_sha256": "d81317a4d4b41c4b16bd89bb2c39ac4a2bb854776115d31e36393c50ffeeab25"
+      },
+      "witness_url": "concurrent.vcd",
+      "witness_step": 5
+    },
+    {
+      "id": "full_recovery",
+      "mode": "cover",
+      "depth": 24,
+      "property": "A pending RX offer is blocked at full while software pops, then accepted after the slot opens.",
+      "status": "PASS",
+      "command": [
+        "yosys-smtbmc",
+        "-s",
+        "z3",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "-c",
+        "-t",
+        "24",
+        "--dump-vcd",
+        "full_recovery.vcd",
+        "full_recovery.smt2"
+      ],
+      "log_url": "full_recovery.log",
+      "returncode": 0,
+      "preparation": {
+        "command": [
+          "yosys",
+          "-Q",
+          "-T",
+          "-s",
+          "full_recovery.ys"
+        ],
+        "script_url": "full_recovery.ys",
+        "log_url": "full_recovery.yosys.log",
+        "returncode": 0,
+        "model_url": "full_recovery.smt2",
+        "model_sha256": "90262de1bbe2e128d2839e0ce2ab6c9bdb5ff34abd4a429d96e5b7bfee99916e"
+      },
+      "witness_url": "full_recovery.vcd",
+      "witness_step": 20
+    },
+    {
+      "id": "distinct_order",
+      "mode": "cover",
+      "depth": 24,
+      "property": "RBR reads two different bytes, first at occupancy two and then at occupancy one.",
+      "status": "PASS",
+      "command": [
+        "yosys-smtbmc",
+        "-s",
+        "z3",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "-c",
+        "-t",
+        "24",
+        "--dump-vcd",
+        "distinct_order.vcd",
+        "distinct_order.smt2"
+      ],
+      "log_url": "distinct_order.log",
+      "returncode": 0,
+      "preparation": {
+        "command": [
+          "yosys",
+          "-Q",
+          "-T",
+          "-s",
+          "distinct_order.ys"
+        ],
+        "script_url": "distinct_order.ys",
+        "log_url": "distinct_order.yosys.log",
+        "returncode": 0,
+        "model_url": "distinct_order.smt2",
+        "model_sha256": "5412c375d6102568aa8068685f4ca31f52263cebfeeabc41e1589c0610521b9c"
+      },
+      "witness_url": "distinct_order.vcd",
+      "witness_step": 7
+    },
+    {
+      "id": "empty_read",
+      "mode": "cover",
+      "depth": 24,
+      "property": "A simultaneous empty RBR read and RX acceptance does not retire the new byte; a later nonempty RBR read retires it.",
+      "status": "PASS",
+      "command": [
+        "yosys-smtbmc",
+        "-s",
+        "z3",
+        "--unroll",
+        "--presat",
+        "--noprogress",
+        "-c",
+        "-t",
+        "24",
+        "--dump-vcd",
+        "empty_read.vcd",
+        "empty_read.smt2"
+      ],
+      "log_url": "empty_read.log",
+      "returncode": 0,
+      "preparation": {
+        "command": [
+          "yosys",
+          "-Q",
+          "-T",
+          "-s",
+          "empty_read.ys"
+        ],
+        "script_url": "empty_read.ys",
+        "log_url": "empty_read.yosys.log",
+        "returncode": 0,
+        "model_url": "empty_read.smt2",
+        "model_sha256": "4a2b4c499ebff13d82b2602cd9eebf4568743c15dcb62a5fa883ad7121cb83f1"
+      },
+      "witness_url": "empty_read.vcd",
+      "witness_step": 6
+    }
+  ]
+}

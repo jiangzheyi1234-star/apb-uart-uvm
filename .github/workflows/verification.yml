@@ -132,13 +132,20 @@ jobs:
       - name: Verify source archives and build the pinned real simulator
         run: bash scripts/bootstrap_verilator.sh
       - name: Run all 45 fixed-RTL test and seed combinations
-        run: bash scripts/run_full_regression.sh --out results/ci_fixed
+        run: |
+          bash scripts/run_full_regression.sh --out results/ci_fixed \
+            --verilator-arg=--output-groups --verilator-arg=96 \
+            --verilator-arg=--output-groups-size --verilator-arg=8388608 \
+            --verilator-arg=-CFLAGS --verilator-arg=-O0
       - name: Verify RX phase, baud-rate tolerance and FIFO overload at three seeds
         run: |
           python3 py/run_linux_regression.py --rtl fixed --test uart_rx_glitch_test \
             --test uart_rx_overload_test --test uart_rx_phase_sweep_test \
             --test uart_rx_concurrent_overload_test --test uart_rx_baud_tolerance_test \
             --seeds 1 2 3 --coverage --trace --jobs 2 \
+            --verilator-arg=--output-groups --verilator-arg=96 \
+            --verilator-arg=--output-groups-size --verilator-arg=8388608 \
+            --verilator-arg=-CFLAGS --verilator-arg=-O0 \
             --build-timeout 1800 --out results/ci_rx_robustness
       - name: Prove checker sensitivity with four real runtime faults
         run: |
@@ -146,7 +153,10 @@ jobs:
       - name: Exercise the UVM register model at three seeds
         run: |
           python3 py/run_linux_regression.py --rtl fixed --test uart_ral_test --seeds 1 2 3 \
-            --coverage --trace --jobs 2 --build-timeout 1800 --out results/ci_ral
+            --coverage --trace --jobs 2 --build-timeout 1800 --out results/ci_ral \
+            --verilator-arg=--output-groups --verilator-arg=96 \
+            --verilator-arg=--output-groups-size --verilator-arg=8388608 \
+            --verilator-arg=-CFLAGS --verilator-arg=-O0
       - name: Qualify the reusable APB agent independently
         run: |
           python3 py/run_protocol_checks.py --out results/ci_protocol --trace --jobs 2 --build-timeout 1800
@@ -154,7 +164,10 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.full_regression
         run: |
           upstream_exit=0
-          RTL_VARIANT=upstream bash scripts/run_full_regression.sh --out results/ci_upstream || upstream_exit=$?
+          RTL_VARIANT=upstream bash scripts/run_full_regression.sh --out results/ci_upstream \
+            --verilator-arg=--output-groups --verilator-arg=96 \
+            --verilator-arg=--output-groups-size --verilator-arg=8388608 \
+            --verilator-arg=-CFLAGS --verilator-arg=-O0 || upstream_exit=$?
           if [ "$upstream_exit" -ne 1 ]; then
             echo "Expected the actual upstream regression to exit 1 with its functional failures; got $upstream_exit"
             exit 1

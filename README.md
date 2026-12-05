@@ -17,7 +17,7 @@
 - 离线交互工作台：筛选回归、查看覆盖缺口、缩放真实 VCD、定位 APB 事件，并链接原始日志与源码。
 - 固定工具版本、seed、源码快照及原生覆盖数据库；GitHub Actions 执行真实 UVM 仿真。
 
-RX 验证扩展至 **57/57 PASS**。起始位宽度与相位扫描共执行 120 次判定，短脉冲拒绝分支由 9 次增加到 69 次命中。并发过载用例使用被动监视器核对真实帧内的 APB 读取，以及保留顺序和排空后的恢复。工作台可从每个相位点或并发读回跳到同次波形。[验证说明](docs/rx_stress.md) · [覆盖对照与波形](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-coverage)
+RX 扩展回归 **60/60 PASS**。独立发端在两档分频下累计测量 816 个点，四个起始相位和三个 seed 在 −5% 到 +5% 的已测波特率偏差网格内均正确读回。RTL 分支覆盖从 78.82% 升到 80.24%。形式化检查证明合法 APB 只读访问时，已接受的字节被按序读出，每次非空 RBR 读取恰好退队一个字节。[复跑与证据说明](docs/rx_tolerance.md) · [实测容限、覆盖和波形](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-coverage) · [证明与见证波形](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-formal)
 
 ### RAM / MBIST 子系统
 
@@ -158,6 +158,6 @@ Release 分别提供源码、验证证据及 CI 原始产物，附 `SHA256SUMS`�
 
 RTL 来源为 [pulp-platform/apb_uart_sv](https://github.com/pulp-platform/apb_uart_sv)，固定提交 `dfad6e04d19cc9481d3cd2750b45b970dc61271b`。`rtl/` 保持原始字节；`rtl_fixed/` 的本地修改未声称已被上游接收。接口使用字节偏移 0–7，位周期为 divisor + 1 个时钟。
 
-范围不包含完整 16550 兼容性、任意波特率失配、活跃传输时清 TX FIFO、持续 RX 超载、传输中配置热切换及四态签核。
+验证范围限于本文档列出的 UART 功能子集。波特率偏差采用离散扫点。活跃传输时清 TX FIFO、传输中配置热切换与四态签核仍在扩展范围内。
 
 RTL 及其派生修改保留 Solderpad Hardware License 0.51。新增验证代码、工具和文档使用 MIT，见 [LICENSE](LICENSE)、[NOTICE](NOTICE.md) 和 [第三方来源](third_party/apb_uart_sv/manifest.json)。

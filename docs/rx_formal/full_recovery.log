@@ -1,0 +1,25 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:00  Checking cover reachability in step 3..
+##   0:00:00  Checking cover reachability in step 4..
+##   0:00:00  Checking cover reachability in step 5..
+##   0:00:00  Checking cover reachability in step 6..
+##   0:00:00  Checking cover reachability in step 7..
+##   0:00:00  Checking cover reachability in step 8..
+##   0:00:00  Checking cover reachability in step 9..
+##   0:00:01  Checking cover reachability in step 10..
+##   0:00:01  Checking cover reachability in step 11..
+##   0:00:01  Checking cover reachability in step 12..
+##   0:00:01  Checking cover reachability in step 13..
+##   0:00:01  Checking cover reachability in step 14..
+##   0:00:01  Checking cover reachability in step 15..
+##   0:00:01  Checking cover reachability in step 16..
+##   0:00:02  Checking cover reachability in step 17..
+##   0:00:02  Checking cover reachability in step 18..
+##   0:00:02  Checking cover reachability in step 19..
+##   0:00:02  Checking cover reachability in step 20..
+##   0:00:03  Reached cover statement at inputs/apb_uart_rx_order_formal.sv:115.80-116.69 ($cover$inputs/apb_uart_rx_order_formal.sv:115$1620) in step 20.
+##   0:00:03  Writing trace to VCD file: full_recovery.vcd
+##   0:00:04  Status: PASSED

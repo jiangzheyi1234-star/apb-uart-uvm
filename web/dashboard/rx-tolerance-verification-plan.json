@@ -1,0 +1,16 @@
+{
+  "groups": [
+    {
+      "id": "rx_tolerance",
+      "title": "UART RX · 独立波特率扫点",
+      "items": [
+        {
+          "id": "rx_independent_baud_sweep",
+          "title": "发送波特率偏差 × 起始相位",
+          "summary": "以独立计时的发送端扫描两种标称位周期、正负波特率偏差、起始相位和两种载荷。记录正确接收、错字节、帧错误或未接收，并核对标称点与每组恢复。",
+          "checks": [{"suite_id": "uart_rx_tolerance", "tests": ["uart_rx_baud_tolerance_test"], "variants": ["fixed"]}]
+        }
+      ]
+    }
+  ]
+}

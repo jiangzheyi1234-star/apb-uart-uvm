@@ -137,6 +137,13 @@
   const cdcDemo = !portable && runsById.get("apb_cdc:close_rates");
   const rxComparison = !portable ? data.rx_coverage_comparison : null;
   const rxStressComparison = !portable ? data.rx_stress_comparison : null;
+  const rxToleranceComparison = !portable ? data.rx_tolerance_comparison : null;
+  const rxFormal = !portable ? data.rx_formal : null;
+  const rxCampaigns = [
+    {type:"tolerance", label:"波特率扫点", route:"rx-coverage", data:rxToleranceComparison},
+    {type:"stress", label:"相位与并发", route:rxToleranceComparison ? "rx-coverage-stress" : "rx-coverage", data:rxStressComparison},
+    {type:"augmentation", label:"短脉冲与过载", route:rxStressComparison ? "rx-coverage-history" : "rx-coverage", data:rxComparison}
+  ].filter(campaign=>campaign.data);
   const runCase = run => run.clock_case && run.suite_id === "apb_cdc"
     ? `${number(run.clock_case.source_period_ns)} / ${number(run.clock_case.target_period_ns)} ns · 外设偏移 ${number(run.clock_case.target_start_offset_ns)} ns`
     : `seed ${text(run.seed)}`;
@@ -144,7 +151,8 @@
     reg:{runId:"",suite:"",variant:"",test:"",seed:"",status:"",phase:"",query:"",page:1,size:25,sort:"recorded"},
     failureBuckets:{open:false,opened:new Set(),runIds:new Map()},
     coverageId:coverage[0]?.id,coverageMode:"source",coverageFile:"",waveId:waves[0]?.id,waveState:new Map(),waveReturn:null,
-    timingPathsOpen:new Set(),rxEvidenceOpen:new Set(),rxHistory:false,rxSeed:1,rxBitCycles:32,rxOverlapOpen:false};
+    timingPathsOpen:new Set(),rxEvidenceOpen:new Set(),rxCampaign:rxCampaigns[0]?.route,rxSeed:1,rxBitCycles:32,rxOverlapOpen:false,
+    rxToleranceSeed:1,rxToleranceCycles:32,rxTolerancePayload:0};
   let cleanupView=()=>{};
 
   function isReproductionWave(wave) {
@@ -216,7 +224,7 @@
   }
   function showWave(id, eventId = null, inspection = null) {
     const route = location.hash.slice(1);
-    state.waveReturn = {view:state.tab, anchor:["cdc","rx-coverage","rx-coverage-history"].includes(route) ? route : null,
+    state.waveReturn = {view:state.tab, anchor:route === "cdc" || rxCampaigns.some(campaign=>campaign.route === route) ? route : null,
       filters:state.tab === "regressions" ? {...state.reg} : null};
     state.waveId = id;
     state.waveFocusEventId = eventId;
@@ -451,6 +459,7 @@
       failures ? button(`原始 FAIL · ${number(failures)} 次`, showFailures, {className:"link-button"}) : null,
       timeoutWave ? button("APB 超时波形", () => showWave(timeoutWave.id), {className:"link-button"}) : null,
       rxComparison ? link("RX 覆盖对照", "#rx-coverage") : null,
+      rxFormal ? link("RX 形式检查", "#rx-formal") : null,
       core ? button("覆盖缺口", () => {
         state.coverageId = core.id;
         state.coverageMode = "functional";
@@ -1137,7 +1146,59 @@
       el("div", {className:"toolbar rx-stress-selectors"}, makeField("Seed", selectSeed), makeField("位周期", selectCycles)), body);
   }
 
-  function renderRxCoverageComparison(comparison, isStress) {
+  function renderRxToleranceChecks(addedRuns) {
+    const experiments = addedRuns.filter(run => list(run.rx_tolerance_points).length);
+    if (!experiments.length) return null;
+    const payloadPicker = el("select", {"aria-label":"发送字节", onChange:event=>{
+      state.rxTolerancePayload = Number(event.target.value);
+      update();
+    }});
+    const content = el("div", {});
+    const cycleOptions = [...new Set(experiments[0].rx_tolerance_points.map(point => point.bit_cycles))].sort((a,b)=>a-b);
+    const legend = {CORRECT:"正确", DATA_MISMATCH:"错字节", FRAME_ERROR:"帧错误", NO_RX:"未接收"};
+    const signedPercent = offset => `${offset > 0 ? "+" : offset < 0 ? "−" : ""}${number(Math.abs(offset))}%`;
+    const seedPicker = makeSelect(experiments.map(run=>({value:run.seed,label:number(run.seed)})),state.rxToleranceSeed,
+      value=>{state.rxToleranceSeed=Number(value);update();});
+    const ratePicker = makeSelect(cycleOptions.map(value=>({value,label:`${number(value)} PCLK`})),state.rxToleranceCycles,
+      value=>{state.rxToleranceCycles=Number(value);update();});
+    function update() {
+      const run = experiments.find(item=>item.seed===state.rxToleranceSeed) || experiments[0];
+      const wave = originalWaveFor(run);
+      const payloads = [...new Set(run.rx_tolerance_points.map(point=>point.payload))].sort();
+      payloadPicker.replaceChildren(...payloads.map((payload,index)=>el("option",{value:index},`0x${payload}`)));
+      payloadPicker.value = String(state.rxTolerancePayload);
+      const selected = run.rx_tolerance_points.filter(point=>point.bit_cycles===state.rxToleranceCycles && point.payload===payloads[state.rxTolerancePayload]);
+      const offsets = [...new Set(selected.map(point=>point.offset_pct))].sort((a,b)=>a-b);
+      const phases = [...new Set(selected.map(point=>point.phase_ps))].sort((a,b)=>a-b);
+      const phaseLabel = phase => `${number(phase / 1000)} ns`;
+      const rows = offsets.map(offset=>el("tr", {"data-baud-offset":offset}, el("th", {scope:"row"}, signedPercent(offset)),
+        phases.map(phase=>{
+          const point = selected.find(item=>item.offset_pct===offset && item.phase_ps===phase);
+          if (!point || !wave) return el("td", {}, missing);
+          const rbr = point.rbr ? `RBR 0x${point.rbr}` : "无 RBR 读回";
+          const caption = `${signedPercent(offset)} · 相位 ${phaseLabel(phase)} · TX ${phaseLabel(point.tx_ps)}/bit · ${legend[point.outcome]} · ${rbr} · LSR 0x${point.lsr}`;
+          return el("td", {}, button(legend[point.outcome],()=>showWave(wave.id, null, {
+            start:point.start_ps / 1000 - 100, end:(point.rbr_complete_ps ?? point.lsr_complete_ps) / 1000 + 200,
+            cursor:point.start_ps / 1000, eventId:point.event_id
+          }), {className:"rx-phase-cell", "data-outcome":point.outcome, title:caption, "aria-label":caption}));
+        })));
+      const brief = Object.entries(legend).map(([key,label]) => `${label} ${number(selected.filter(point=>point.outcome===key).length)}`);
+      content.replaceChildren(el("p", {className:"count-label", role:"status"}, brief.join(" · ")),
+        table(["波特率偏差", ...phases.map(phaseLabel)], rows, {className:"table-scroll compact rx-phase-matrix rx-baud-matrix", tabIndex:0,
+          "aria-label":"实测发送波特率偏差与开始相位"}));
+    }
+    update();
+    return el("section", {className:"rx-stress-checks", "aria-labelledby":"rx-baud-title"},
+      el("h3", {id:"rx-baud-title"}, "发送波特率偏差 × 起始相位"),
+      el("p", {className:"secondary"}, "正偏差表示发送端更快。各格记录接收现象。用例状态另行检查标称点与恢复。"),
+      el("div", {className:"toolbar rx-stress-selectors"}, makeField("Seed", seedPicker), makeField("标称位周期", ratePicker), makeField("发送字节", payloadPicker)),
+      content);
+  }
+
+  function renderRxCoverageComparison(campaign) {
+    const {data:comparison, type, route} = campaign;
+    const isStress = type === "stress";
+    const isTolerance = type === "tolerance";
     const baseline = coverage.find(item => item.id === comparison.baseline.profile_id);
     const expanded = coverage.find(item => item.id === comparison.expanded.profile_id);
     if (!baseline || !expanded) return null;
@@ -1168,16 +1229,16 @@
       table(["用例 / seed","原始结果与证据"],runRows,{className:"table-scroll compact rx-coverage-runs"}));
     evidence.open = state.rxEvidenceOpen.has(expanded.id);
     evidence.addEventListener("toggle", () => evidence.open ? state.rxEvidenceOpen.add(expanded.id) : state.rxEvidenceOpen.delete(expanded.id));
-    const route = state.rxHistory ? "rx-coverage-history" : "rx-coverage";
     return el("section", {id:"rx-coverage", className:"panel rx-coverage", "aria-labelledby":"rx-coverage-title"},
       el("h2", {id:"rx-coverage-title"}, "UART RX 覆盖对照"),
-      rxStressComparison ? el("nav", {className:"rx-campaign-links", "aria-label":"RX 覆盖报告"},
-        link(`相位与并发 ${rxStressComparison.baseline.runs} → ${rxStressComparison.expanded.runs}`, "#rx-coverage", {"aria-current":isStress ? "page" : null}),
-        link(`短脉冲与过载 ${rxComparison.baseline.runs} → ${rxComparison.expanded.runs}`, "#rx-coverage-history", {"aria-current":isStress ? null : "page"})) : null,
-      el("p", {className:"secondary"}, isStress ? "相同的修复版 RTL，在前一轮矩阵上增加脉冲相位扫点与并发 APB 读。" :
+      rxCampaigns.length > 1 ? el("nav", {className:"rx-campaign-links", "aria-label":"RX 覆盖报告"},
+        rxCampaigns.map(item=>link(`${item.label} ${item.data.baseline.runs} → ${item.data.expanded.runs}`, `#${item.route}`,
+          {"aria-current":item.route === route ? "page" : null}))) : null,
+      el("p", {className:"secondary"}, isTolerance ? "相同的修复版 RTL，在前一轮矩阵上增加独立发送波特率扫点。" :
+        isStress ? "相同的修复版 RTL，在前一轮矩阵上增加脉冲相位扫点与并发 APB 读。" :
         "相同的修复版 RTL，分别使用历史核心矩阵与包含短低脉冲、持续过载的扩展矩阵。"),
-      table(["度量", `${isStress ? "前一轮" : "历史基线"} · ${number(comparison.baseline.runs)} 次 PASS`,
-        `${isStress ? "RX 压力" : "RX 扩展"} · ${number(comparison.expanded.runs)} 次 PASS`],
+      table(["度量", `${isStress || isTolerance ? "前一轮" : "历史基线"} · ${number(comparison.baseline.runs)} 次 PASS`,
+        `${isTolerance ? "波特率扫点" : isStress ? "RX 压力" : "RX 扩展"} · ${number(comparison.expanded.runs)} 次 PASS`],
         comparisonRows, {className:"table-scroll compact rx-coverage-metrics"}),
       el("div", {className:"evidence-links"},
         link("基线原始报告", comparison.baseline.report_url),
@@ -1189,7 +1250,39 @@
           const picker = document.querySelector('select[aria-label="选择覆盖报告"]');
           picker?.focus();
         }, {className:"link-button"})),
-      evidence, isStress ? renderRxStressChecks(addedRuns) : null);
+      evidence, isTolerance ? renderRxToleranceChecks(addedRuns) : isStress ? renderRxStressChecks(addedRuns) : null);
+  }
+
+  function renderRxFormal() {
+    const checks = list(rxFormal.runs);
+    const names = {base:"有界基例",induction:"顺序性质归纳",concurrent:"并发接收与 RBR 读",full_recovery:"满队列恢复",
+      distinct_order:"不同字节的读出顺序",empty_read:"空读与接收重叠"};
+    const rows = checks.map(check => {
+      const base = checks.find(item=>item.id===check.base_run_id);
+      const steps = `${number(check.depth)} 步`;
+      const range = check.mode === "bmc" ? `BMC · ${steps}` :
+        check.mode === "cover" ? finite(check.reached_step) ? `Cover · 第 ${number(check.reached_step)} 步到达` : `Cover · ${steps}` :
+        check.unbounded ? `无界 · 基例 ${number(base?.depth)} 步 + 归纳` : `归纳步 · ${steps}`;
+      const result = check.status !== "PASS" ? null : check.mode === "bmc" ? "界内未发现反例" :
+        check.mode === "cover" ? "目标可达" : check.unbounded ? "安全性质已证明" : "归纳步通过";
+      return el("tr", {"data-formal-check":check.id},
+        el("th", {scope:"row"}, names[check.id] || text(check.label),
+          check.property && check.property !== rxFormal.scope ? el("span", {className:"row-secondary"}, check.property) : null),
+        el("td", {}, range), el("td", {}, badge(check.status), result ? el("span", {className:"row-secondary"}, result) : null),
+        el("td", {}, el("div", {className:"evidence-links"}, link("求解日志", check.log_url),
+          check.witness_url ? link(check.mode === "cover" ? "见证 VCD" : "反例 VCD", check.witness_url) : null)));
+    });
+    const tools = Object.entries(rxFormal.tools || {}).map(([key,value])=>typeof value === "string" ? value : key);
+    const normalization = rxFormal.source_normalization;
+    return el("section", {id:"rx-formal", className:"panel rx-formal", tabIndex:-1,"aria-labelledby":"rx-formal-title"},
+      el("h2", {id:"rx-formal-title"}, "RX FIFO 与 APB 形式检查"), el("p", {className:"secondary"}, text(rxFormal.scope)),
+      table(["检查","分析范围","结果","证据"],rows,{className:"table-scroll compact rx-formal-table", tabIndex:0}),
+      el("details", {className:"rx-coverage-evidence"}, el("summary", {}, "模型假设与工具"),
+        el("ul", {}, list(rxFormal.assumptions).map(value=>el("li", {}, value))),
+        normalization ? el("p", {className:"secondary"}, normalization.method, " ", link("转换后 RTL", normalization.url)) : null,
+        el("p", {className:"secondary"}, tools.join(" · ")),
+        list(rxFormal.sources).length ? evidenceLinks(rxFormal.sources) : null),
+      el("div", {className:"evidence-links"}, link("形式检查原始报告", rxFormal.report_url)));
   }
 
   function renderCoverage() {
@@ -1200,10 +1293,10 @@
     const profileRuns=runs.filter(run=>run.suite_id===selected.suite_id&&run.variant===selected.variant);
     const passCount=profileRuns.filter(run=>run.raw_status==="PASS").length;
     const scope=finite(selected.recorded_pass_runs) ? text(selected.scope) : profileRuns.length?`仅合并 ${number(passCount)} 次 PASS${profileRuns.length>passCount?`；其余 ${number(profileRuns.length-passCount)} 次未合并`:""}${selected.suite_id==="uart_ral"?"；RAL 专项与核心分开":""}`:text(selected.scope);
-    const isStress = !!rxStressComparison && !state.rxHistory;
-    const rxReport = isStress ? rxStressComparison : rxComparison;
-    const comparison = rxReport ? renderRxCoverageComparison(rxReport, isStress) : null;
+    const campaign = rxCampaigns.find(item=>item.route === state.rxCampaign) || rxCampaigns[0];
+    const comparison = campaign ? renderRxCoverageComparison(campaign) : null;
     if (comparison) root.append(comparison);
+    if (rxFormal) root.append(renderRxFormal());
     root.append(el("div",{className:"toolbar coverage-scope"},makeField("统计范围",picker),el("p",{className:"inline-note"},scope)));
     const definitions=[
       ["功能 bins · 未加权",selected.metrics?.functional_bins,"","按原生计数和 at_least 阈值；非加权 covergroup 百分比。"],
@@ -1717,8 +1810,15 @@
   nav.addEventListener("keydown",event=>{const buttons=[...nav.querySelectorAll("button[data-tab]")],index=buttons.indexOf(document.activeElement);if(index<0)return;let next=null;if(["ArrowDown","ArrowRight"].includes(event.key))next=(index+1)%buttons.length;if(["ArrowUp","ArrowLeft"].includes(event.key))next=(index-1+buttons.length)%buttons.length;if(event.key==="Home")next=0;if(event.key==="End")next=buttons.length-1;if(next!==null){event.preventDefault();buttons[next].focus();}});
   function openLocation(initial=false) {
     const requested = location.hash.slice(1);
-    if (rxComparison && (requested === "rx-coverage" || rxStressComparison && requested === "rx-coverage-history")) {
-      state.rxHistory = requested === "rx-coverage-history";
+    if (rxFormal && requested === "rx-formal") {
+      setView("coverage", false, requested);
+      const formal = document.getElementById("rx-formal");
+      formal?.focus({preventScroll:true});
+      formal?.scrollIntoView?.({block:"start"});
+      return;
+    }
+    if (rxCampaigns.some(campaign=>campaign.route === requested)) {
+      state.rxCampaign = requested;
       setView("coverage", false, requested);
       return;
     }

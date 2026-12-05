@@ -39,4 +39,4 @@ bash scripts/run_full_regression.sh \
   --out results/rx_stress
 ```
 
-工作台的「覆盖与缺口」保留原 45→51 次对照，并提供 51→57 次对照及新增的逐 seed 日志和波形。[RX 覆盖对照](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-coverage) · [原始回归证据](rx_stress/index.html)
+工作台保留 45→51 次对照及本轮 51→57 次对照，可从新增用例打开逐 seed 日志和波形。[51→57 次覆盖对照](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-coverage-stress) · [原始回归证据](rx_stress/index.html)

@@ -21,6 +21,8 @@ dist/
 !docs/cdc/*/waves.vcd
 !docs/rx_augmentation/inputs/*.vcd
 !docs/rx_stress/inputs/*.vcd
+!docs/rx_tolerance/inputs/*.vcd
+!docs/rx_formal/**/*.vcd
 !docs/frontend/inputs/gate_smoke.vcd
 !docs/frontend_hold/inputs/gate_smoke.vcd
 *.ucdb
