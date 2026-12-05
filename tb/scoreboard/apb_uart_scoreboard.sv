@@ -17,6 +17,10 @@ class apb_uart_scoreboard extends uvm_scoreboard;
   localparam int RX_RETAIN_LIMIT = 17;
   bit rx_overload_active;
   int unsigned rx_overload_pin_frames, rx_overload_drop_expected;
+  bit rx_baud_measurement_active;
+  int unsigned rx_baud_lsr_reads, rx_baud_rbr_reads;
+  logic [31:0] rx_baud_lsr, rx_baud_rbr;
+  longint unsigned rx_baud_rbr_time_ps;
   // External reference model: 16 FIFO entries plus one serializer. The model
   // uses APB transfers and the configured frame timing, never DUT hierarchy.
   int unsigned tx_fifo_count, tx_busy_cycles;
@@ -54,7 +58,10 @@ class apb_uart_scoreboard extends uvm_scoreboard;
   function void reset_model();
     if(rx_overload_active)
       `uvm_error("MODEL_SCOPE","Reset interrupted the isolated RX overload burst")
+    if(rx_baud_measurement_active)
+      `uvm_error("MODEL_SCOPE","Reset interrupted the isolated RX baud measurement")
     rx_overload_active=0;
+    rx_baud_measurement_active=0;
     expected_tx.delete(); expected_rx.delete();
     last_checked_rbr_time=0;
     lcr=0; ier=0; dll=0; dlm=0;
@@ -66,12 +73,32 @@ class apb_uart_scoreboard extends uvm_scoreboard;
   endfunction
   function void begin_rx_overload_burst(bit from_full=0);
     int initial_pending=from_full ? RX_RETAIN_LIMIT : 0;
-    if(rx_overload_active || expected_rx.size()!=initial_pending || cfg.data_bits!=8 ||
+    if(rx_overload_active || rx_baud_measurement_active || expected_rx.size()!=initial_pending || cfg.data_bits!=8 ||
        cfg.parity_en || cfg.stop_bits!=1 || vif.rst_n!==1'b1)
       `uvm_fatal("MODEL_SCOPE",$sformatf("RX overload requires 8N1 with %0d pending bytes",initial_pending))
     rx_overload_pin_frames=0;
     rx_overload_drop_expected=0;
     rx_overload_active=1;
+  endfunction
+  function void begin_rx_baud_measurement();
+    if(rx_overload_active || rx_baud_measurement_active || expected_rx.size()!=0 || cfg.data_bits!=8 ||
+       cfg.parity_en || cfg.stop_bits!=1 || vif.rst_n!==1'b1 || lcr[7] || ier!=0)
+      `uvm_fatal("MODEL_SCOPE","RX baud measurement requires empty 8N1 reception with DLAB and IRQ disabled")
+    rx_baud_lsr_reads=0;
+    rx_baud_rbr_reads=0;
+    rx_baud_lsr=0;
+    rx_baud_rbr=0;
+    rx_baud_rbr_time_ps=0;
+    rx_baud_measurement_active=1;
+  endfunction
+  function void end_rx_baud_measurement(logic [31:0] lsr_actual, logic [31:0] rbr_actual);
+    if(!rx_baud_measurement_active)
+      `uvm_fatal("MODEL_SCOPE","RX baud measurement was not active")
+    rx_baud_measurement_active=0;
+    if(rx_baud_lsr_reads!=1 || rx_baud_lsr!==lsr_actual || rx_baud_rbr_reads!=int'(lsr_actual[0]) ||
+       (lsr_actual[0] && rx_baud_rbr!==rbr_actual))
+      `uvm_error("RX_BAUD_APB",$sformatf("Passive APB evidence differs: LSR=%08h reads=%0d RBR=%08h reads=%0d",
+        rx_baud_lsr,rx_baud_lsr_reads,rx_baud_rbr,rx_baud_rbr_reads))
   endfunction
   function void end_rx_overload_burst();
     if(!rx_overload_active)
@@ -147,6 +174,20 @@ class apb_uart_scoreboard extends uvm_scoreboard;
     if(rx_overload_active)
       `uvm_error("MODEL_SCOPE","APB access during the isolated RX overload burst")
     if(t.slverr) `uvm_error("APB_ERROR", "Unexpected PSLVERR")
+    if(rx_baud_measurement_active) begin
+      if(t.write || $isunknown(t.rdata) || t.rdata[31:8]!==24'b0)
+        `uvm_error("RX_BAUD_APB", "Baud measurement permits only zero-extended LSR and RBR reads")
+      else if(t.addr==5) begin
+        rx_baud_lsr_reads++;
+        rx_baud_lsr=t.rdata;
+      end else if(t.addr==0) begin
+        rx_baud_rbr_reads++;
+        rx_baud_rbr=t.rdata;
+        rx_baud_rbr_time_ps=longint'($realtime / 1ps);
+      end else
+        `uvm_error("RX_BAUD_APB", "Unexpected APB register during a baud measurement")
+      return;
+    end
     if(t.write) begin
       case(t.addr[2:0])
         0: if(lcr[7]) dll=t.data[7:0]; else begin
@@ -209,6 +250,9 @@ class apb_uart_scoreboard extends uvm_scoreboard;
   endfunction
   function void write_rx(uart_seq_item t);
     if(t.aborted || t.epoch!=cfg.epoch || vif.rst_n!==1'b1) return;
+    // The nominal monitor decodes at cfg.bit_cycles. A separate raw-edge
+    // observer checks these off-rate inputs, and passive APB records outcomes.
+    if(rx_baud_measurement_active) return;
     if(rx_overload_active) begin
       rx_overload_pin_frames++;
       if(t.parity_error || t.framing_error)
@@ -232,6 +276,8 @@ class apb_uart_scoreboard extends uvm_scoreboard;
     super.check_phase(phase);
     if(rx_overload_active)
       `uvm_error("MODEL_SCOPE","RX overload burst was left active")
+    if(rx_baud_measurement_active)
+      `uvm_error("MODEL_SCOPE","RX baud measurement was left active")
     if(expected_tx.size()!=0 || expected_rx.size()!=0 || tx_fifo_count!=0 || pending_thr_write)
       `uvm_error("PENDING",$sformatf("Uncompared TX=%0d RX=%0d",expected_tx.size(),expected_rx.size()))
     if(tx_checked<min_tx_checks || rx_checked<min_rx_checks)

@@ -5,6 +5,7 @@ class uart_seq_item extends uvm_sequence_item;
   int unsigned start_glitch_cycles;
   int unsigned start_low_ps;
   int unsigned start_phase_ps;
+  int unsigned tx_bit_period_ps;
   logic sampled_parity;
   bit aborted;
   int unsigned epoch;
@@ -23,6 +24,7 @@ class uart_seq_item extends uvm_sequence_item;
     `uvm_field_int(start_glitch_cycles, UVM_DEFAULT)
     `uvm_field_int(start_low_ps, UVM_DEFAULT)
     `uvm_field_int(start_phase_ps, UVM_DEFAULT)
+    `uvm_field_int(tx_bit_period_ps, UVM_DEFAULT)
     `uvm_field_int(sampled_parity, UVM_DEFAULT)
     `uvm_field_int(aborted, UVM_DEFAULT)
     `uvm_field_int(epoch, UVM_DEFAULT)

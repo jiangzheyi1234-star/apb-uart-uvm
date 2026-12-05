@@ -15,10 +15,13 @@ class uart_driver extends uvm_driver #(uart_seq_item);
       `uvm_fatal("UART_CFG", "UART configuration was not configured")
   endfunction
 
-  task drive_bit(bit value, int unsigned cycles);
+  task drive_bit(bit value, int unsigned cycles, int unsigned tx_period_ps=0);
     // Nominal bit transitions occur at falling clock edges.
     vif.rx = value;
-    repeat (cycles) @(negedge vif.clk);
+    if (tx_period_ps != 0)
+      #(tx_period_ps * 1ps);
+    else
+      repeat (cycles) @(negedge vif.clk);
   endtask
 
   task drive_phased_start(uart_seq_item item, int unsigned cycles);
@@ -55,8 +58,10 @@ class uart_driver extends uvm_driver #(uart_seq_item);
     parity = 0;
     @(negedge vif.clk);
     item.start_time = $time;
-    if (item.start_phase_ps != 0 && item.start_low_ps == 0)
-      `uvm_fatal("UART_START_TIMING", "Start phase requires an explicit pulse duration")
+    if (item.start_phase_ps != 0 && item.start_low_ps == 0 && item.tx_bit_period_ps == 0)
+      `uvm_fatal("UART_START_TIMING", "Start phase requires a pulse duration or a transmitter period")
+    if (item.tx_bit_period_ps != 0 && (item.start_low_ps != 0 || item.start_glitch_cycles != 0))
+      `uvm_fatal("UART_START_TIMING", "A transmitter period applies to a whole frame, not a separate pulse")
     if (item.start_glitch_cycles != 0) begin
       if (item.start_glitch_cycles >= cycles / 2 || item.start_low_ps != 0)
         `uvm_fatal("UART_GLITCH_WIDTH", "Cycle-based glitch must be exclusive and shorter than half a bit period")
@@ -64,16 +69,20 @@ class uart_driver extends uvm_driver #(uart_seq_item);
     end else begin
       if (item.start_low_ps != 0)
         drive_phased_start(item, cycles);
-      else
-        drive_bit(0, cycles);
+      else begin
+        if (item.start_phase_ps != 0)
+          #(item.start_phase_ps * 1ps);
+        item.start_time = $time;
+        drive_bit(0, cycles, item.tx_bit_period_ps);
+      end
       for (int unsigned i = 0; i < bits; i++) begin
-        drive_bit(item.data[i], cycles);
+        drive_bit(item.data[i], cycles, item.tx_bit_period_ps);
         parity ^= item.data[i];
       end
       if (use_parity)
-        drive_bit(parity ^ item.parity_error, cycles);
+        drive_bit(parity ^ item.parity_error, cycles, item.tx_bit_period_ps);
       for (int unsigned i = 0; i < stops; i++)
-        drive_bit(!item.framing_error, cycles);
+        drive_bit(!item.framing_error, cycles, item.tx_bit_period_ps);
     end
     // Leave a full idle bit for the RTL synchronizer and next start detection.
     drive_bit(1, cycles);
