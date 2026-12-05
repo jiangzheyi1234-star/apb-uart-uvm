@@ -106,6 +106,11 @@ jobs:
         run: bash scripts/bootstrap_verilator.sh
       - name: Run all 45 fixed-RTL test and seed combinations
         run: bash scripts/run_full_regression.sh --out results/ci_fixed
+      - name: Verify RX glitch rejection and sustained overload at three seeds
+        run: |
+          python3 py/run_linux_regression.py --rtl fixed --test uart_rx_glitch_test \
+            --test uart_rx_overload_test --seeds 1 2 3 --coverage --trace --jobs 2 \
+            --build-timeout 1800 --out results/ci_rx_robustness
       - name: Prove checker sensitivity with four real runtime faults
         run: |
           python3 py/run_mutation.py --baseline-report results/ci_fixed/report.json --out results/ci_mutations
@@ -154,7 +159,8 @@ jobs:
           (result / 'ci_context.json').write_text(json.dumps(context, indent=2) + '\n')
           lines = ['## Actual UART verification results', '', '| Report | Stored status | Actual runs |', '| --- | --- | ---: |']
           for name, filename in (
-              ('Fixed RTL', 'ci_fixed/report.json'), ('Checker mutations', 'ci_mutations/mutation_report.json'),
+              ('Fixed RTL', 'ci_fixed/report.json'), ('RX robustness', 'ci_rx_robustness/report.json'),
+              ('Checker mutations', 'ci_mutations/mutation_report.json'),
               ('UVM register model', 'ci_ral/report.json'), ('Upstream RTL', 'ci_upstream/report.json'),
               ('APB agent qualification', 'ci_protocol/protocol_report.json'),
               ('Strict acceptance', 'ci_acceptance.json')):
@@ -191,4 +197,5 @@ jobs:
             results/**/coverage/coverage_summary.md
             results/**/coverage/coverage.info
             results/**/coverage/merged.dat
+            results/ci_rx_robustness/**/waves.vcd
             results/ci_dashboard/**

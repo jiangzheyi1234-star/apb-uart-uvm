@@ -33,15 +33,21 @@ class uart_driver extends uvm_driver #(uart_seq_item);
     parity = 0;
     @(negedge vif.clk);
     item.start_time = $time;
-    drive_bit(0, cycles);
-    for (int unsigned i = 0; i < bits; i++) begin
-      drive_bit(item.data[i], cycles);
-      parity ^= item.data[i];
+    if (item.start_glitch_cycles != 0) begin
+      if (item.start_glitch_cycles >= cycles / 2)
+        `uvm_fatal("UART_GLITCH_WIDTH", "Short start bit must be shorter than half a bit period")
+      drive_bit(0, item.start_glitch_cycles);
+    end else begin
+      drive_bit(0, cycles);
+      for (int unsigned i = 0; i < bits; i++) begin
+        drive_bit(item.data[i], cycles);
+        parity ^= item.data[i];
+      end
+      if (use_parity)
+        drive_bit(parity ^ item.parity_error, cycles);
+      for (int unsigned i = 0; i < stops; i++)
+        drive_bit(!item.framing_error, cycles);
     end
-    if (use_parity)
-      drive_bit(parity ^ item.parity_error, cycles);
-    for (int unsigned i = 0; i < stops; i++)
-      drive_bit(!item.framing_error, cycles);
     // Leave a full idle bit for the RTL synchronizer and next start detection.
     drive_bit(1, cycles);
     item.end_time = $time;

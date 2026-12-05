@@ -13,6 +13,9 @@ class apb_uart_scoreboard extends uvm_scoreboard;
   int unsigned min_tx_checks = 1, min_rx_checks = 1;
   int unsigned tx_accepted, tx_dropped, empty_rbr_reads;
   bit allow_empty_rbr_reads;
+  localparam int RX_RETAIN_LIMIT = 17;
+  bit rx_overload_active;
+  int unsigned rx_overload_pin_frames, rx_overload_drop_expected;
   // External reference model: 16 FIFO entries plus one serializer. The model
   // uses APB transfers and the configured frame timing, never DUT hierarchy.
   int unsigned tx_fifo_count, tx_busy_cycles;
@@ -48,6 +51,9 @@ class apb_uart_scoreboard extends uvm_scoreboard;
       `uvm_fatal("NO_CFG", "scoreboard requires shared uart_config")
   endfunction
   function void reset_model();
+    if(rx_overload_active)
+      `uvm_error("MODEL_SCOPE","Reset interrupted the isolated RX overload burst")
+    rx_overload_active=0;
     expected_tx.delete(); expected_rx.delete();
     lcr=0; ier=0; dll=0; dlm=0;
     tx_fifo_count=0; tx_busy_cycles=0;
@@ -55,6 +61,21 @@ class apb_uart_scoreboard extends uvm_scoreboard;
     cfg.epoch++; cfg.bit_cycles=1; cfg.data_bits=5;
     cfg.parity_en=0; cfg.stop_bits=1;
     resets_seen++;
+  endfunction
+  function void begin_rx_overload_burst();
+    if(rx_overload_active || expected_rx.size()!=0 || cfg.data_bits!=8 ||
+       cfg.parity_en || cfg.stop_bits!=1 || vif.rst_n!==1'b1)
+      `uvm_fatal("MODEL_SCOPE","RX overload requires a fresh, empty 8N1 receive queue")
+    rx_overload_pin_frames=0;
+    rx_overload_drop_expected=0;
+    rx_overload_active=1;
+  endfunction
+  function void end_rx_overload_burst();
+    if(!rx_overload_active)
+      `uvm_fatal("MODEL_SCOPE","RX overload burst was not active")
+    rx_overload_active=0;
+    `uvm_info("SB_RX_OVERLOAD",$sformatf("pin_frames=%0d retained_expected=%0d dropped_expected=%0d",
+      rx_overload_pin_frames,expected_rx.size(),rx_overload_drop_expected),UVM_LOW)
   endfunction
   task run_phase(uvm_phase phase);
     fork
@@ -120,6 +141,8 @@ class apb_uart_scoreboard extends uvm_scoreboard;
   function void write_apb(apb_seq_item t);
     byte unsigned expected;
     if(vif.rst_n !== 1'b1 || t.aborted) return;
+    if(rx_overload_active)
+      `uvm_error("MODEL_SCOPE","APB access during the isolated RX overload burst")
     if(t.slverr) `uvm_error("APB_ERROR", "Unexpected PSLVERR")
     if(t.write) begin
       case(t.addr[2:0])
@@ -182,8 +205,19 @@ class apb_uart_scoreboard extends uvm_scoreboard;
   endfunction
   function void write_rx(uart_seq_item t);
     if(t.aborted || t.epoch!=cfg.epoch || vif.rst_n!==1'b1) return;
+    if(rx_overload_active) begin
+      rx_overload_pin_frames++;
+      if(t.parity_error || t.framing_error)
+        `uvm_error("RX_OVERLOAD_FRAME","Expected a clean 8N1 frame during the overload burst")
+      // With no APB accesses, a full FIFO and one held word leave no space
+      // for later pin frames. RBR checks after the burst verify this prediction.
+      if(expected_rx.size()==RX_RETAIN_LIMIT) begin
+        rx_overload_drop_expected++;
+        return;
+      end
+    end
     expected_rx.push_back(t.data);
-    if(expected_rx.size()>17)
+    if(expected_rx.size()>RX_RETAIN_LIMIT)
       `uvm_error("MODEL_SCOPE","More than 17 unread RX frames requires an overrun model")
     if(t.parity_error) rx_parity_faults++;
     if(t.framing_error) rx_stop_faults++;
@@ -192,6 +226,8 @@ class apb_uart_scoreboard extends uvm_scoreboard;
   endfunction
   function void check_phase(uvm_phase phase);
     super.check_phase(phase);
+    if(rx_overload_active)
+      `uvm_error("MODEL_SCOPE","RX overload burst was left active")
     if(expected_tx.size()!=0 || expected_rx.size()!=0 || tx_fifo_count!=0 || pending_thr_write)
       `uvm_error("PENDING",$sformatf("Uncompared TX=%0d RX=%0d",expected_tx.size(),expected_rx.size()))
     if(tx_checked<min_tx_checks || rx_checked<min_rx_checks)
