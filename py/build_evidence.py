@@ -112,7 +112,8 @@ def validate_transcript(run: dict, transcript: str) -> dict:
 
 
 def load_regression(path: Path, expected: bool, project: Path, bundle: Bundle, include_waveforms: bool,
-                    include_databases: bool = False, waveform_tests: set[str] | None = None, waveform_seed: int = 1) -> dict:
+                    include_databases: bool = False, waveform_tests: set[str] | None = None,
+                    waveform_seeds: frozenset[int] = frozenset({1})) -> dict:
     raw = read_json(path)
     if raw.get("status") in (None, "DRY_RUN", "RUNNING", "INTERRUPTED"):
         raise ValueError(f"Only completed actual regression reports are evidence inputs: {path} ({raw.get('status')})")
@@ -201,7 +202,7 @@ def load_regression(path: Path, expected: bool, project: Path, bundle: Bundle, i
         waveform = run.get("waveform_file")
         if waveform:
             wave = reference(waveform, path, project)
-            selected = bool(waveform_tests and run.get("test") in waveform_tests and run.get("seed") == waveform_seed)
+            selected = bool(waveform_tests and run.get("test") in waveform_tests and run.get("seed") in waveform_seeds)
             artifact = bundle.add(wave, "vcd_waveform", copy=include_waveforms or selected)
             record["waveform"] = artifact["bundled_path"]
             record["waveform_original_path"] = str(wave)
@@ -343,14 +344,16 @@ def main() -> int:
     parser.add_argument("--include-waveforms", action="store_true", help="Copy VCDs into the portable evidence folder; otherwise record paths and hashes only")
     parser.add_argument("--include-databases", action="store_true", help="Copy merged native .dat coverage databases for independent bin-counter audits")
     parser.add_argument("--waveform-test", action="append", default=[], help="Copy VCDs only for this test at --waveform-seed; repeat to select several (--include-waveforms still copies all)")
-    parser.add_argument("--waveform-seed", type=int, default=1, help="Seed for selected --waveform-test VCDs (default: 1)")
+    parser.add_argument("--waveform-seed", type=int, action="append", default=[],
+                        help="Seed for selected --waveform-test VCDs; repeat for multiple seeds (default: 1)")
     args = parser.parse_args()
     reports = [path.resolve() for path in args.report]
     expected = {path.resolve() for path in args.expected_fail_report}
     output, project = args.out.resolve(), args.project_root.resolve()
     if len(set(reports)) != len(reports):
         parser.error("duplicate --report inputs")
-    if args.waveform_seed < 1:
+    waveform_seeds = frozenset(args.waveform_seed or [1])
+    if min(waveform_seeds) < 1:
         parser.error("--waveform-seed must be positive")
     if not expected.issubset(set(reports)):
         parser.error("every --expected-fail-report must also be supplied with --report")
@@ -362,7 +365,7 @@ def main() -> int:
     try:
         bundle = Bundle(output)
         actual = [load_regression(path, path in expected, project, bundle, args.include_waveforms,
-                                  args.include_databases, set(args.waveform_test), args.waveform_seed) for path in reports]
+                                  args.include_databases, set(args.waveform_test), waveform_seeds) for path in reports]
         identities = source_identity(manifest.resolve() if manifest.is_file() else None, project, bundle)
         status_counts = Counter(run["status"] for report in actual for run in report["runs"])
         passing = [run for report in actual for run in report["runs"] if run["status"] == "PASS"]
@@ -374,10 +377,10 @@ def main() -> int:
                               "pass_tx_compares": sum(run["scoreboard"]["tx"] for run in passing),
                               "pass_rx_compares": sum(run["scoreboard"]["rx"] for run in passing)}}
         chart = coverage_svg(actual)
-        (output / "coverage.svg").write_text(chart, encoding="utf-8")
-        (output / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        (output / "inputs.json").write_text(json.dumps(bundle.inputs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        (output / "index.html").write_text(render_html(summary, chart), encoding="utf-8")
+        (output / "coverage.svg").write_text(chart, encoding="utf-8", newline="\n")
+        (output / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        (output / "inputs.json").write_text(json.dumps(bundle.inputs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        (output / "index.html").write_text(render_html(summary, chart), encoding="utf-8", newline="\n")
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, f"EVIDENCE_ERROR: {error}\n")
     print(f"EVIDENCE_BUILT: {summary['totals']['pass_runs']} PASS / {summary['totals']['test_seed_runs']} actual runs; {output / 'index.html'}")

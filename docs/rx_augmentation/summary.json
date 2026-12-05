@@ -1,0 +1,2008 @@
+{
+  "generated_utc": "2026-12-05T12:46:41.538164+00:00",
+  "reports": [
+    {
+      "name": "rx-robustness-release",
+      "status": "PASS",
+      "expected_failure_demonstration": false,
+      "simulator": "verilator",
+      "tool_version": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261123",
+      "rtl_variant": "fixed",
+      "uvm_source": "/var/tmp/apb-uart-uvm-workspace/.tools/uvm-core-2020.3.1/src",
+      "started_utc": "2026-12-05T12:45:03.915145+00:00",
+      "report_input": "inputs/000_report.json",
+      "report_sha256": "e8d121497796c064a4f6766ea033c242a6efba601b2c530eb92c0ffde73f100a",
+      "runs": [
+        {
+          "test": "uart_smoke_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.78,
+          "transcript": "inputs/005_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 34,
+            "rx": 34,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 34,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_smoke_test_seed_1\\waves.vcd",
+          "waveform_sha256": "3513684dcaf56d2d9ab45da97374627f22984c32a61f519816284a9df79c5d66"
+        },
+        {
+          "test": "uart_smoke_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.779,
+          "transcript": "inputs/007_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 34,
+            "rx": 34,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 34,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_smoke_test_seed_2\\waves.vcd",
+          "waveform_sha256": "e655b7faf5695791252dc96552cbf2559613d83aaf8827d393ead9c183ba9b9c"
+        },
+        {
+          "test": "uart_smoke_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.778,
+          "transcript": "inputs/009_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 34,
+            "rx": 34,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 34,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_smoke_test_seed_3\\waves.vcd",
+          "waveform_sha256": "a6a0f6a499bb995878a6cabe5173c893da18717f20f5e5f68c0893b4dbef1c10"
+        },
+        {
+          "test": "uart_fifo_boundary_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 1.385,
+          "transcript": "inputs/011_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 35,
+            "rx": 19,
+            "resets": 1,
+            "max_tx": 17,
+            "max_rx": 16
+          },
+          "boundaries": {
+            "tx_accepted": 35,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_fifo_boundary_test_seed_1\\waves.vcd",
+          "waveform_sha256": "d0cec45dc0a9b1c069e93249e55a0b4b72e3985486c3543f293ab44fe1e7ba60"
+        },
+        {
+          "test": "uart_fifo_boundary_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 1.282,
+          "transcript": "inputs/013_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 35,
+            "rx": 19,
+            "resets": 1,
+            "max_tx": 17,
+            "max_rx": 16
+          },
+          "boundaries": {
+            "tx_accepted": 35,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_fifo_boundary_test_seed_2\\waves.vcd",
+          "waveform_sha256": "9709bb366ab9c671a129c3a80f3d392f69f364a489d3c1f07705a5e8fd2d80ef"
+        },
+        {
+          "test": "uart_fifo_boundary_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 1.381,
+          "transcript": "inputs/015_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 35,
+            "rx": 19,
+            "resets": 1,
+            "max_tx": 17,
+            "max_rx": 16
+          },
+          "boundaries": {
+            "tx_accepted": 35,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_fifo_boundary_test_seed_3\\waves.vcd",
+          "waveform_sha256": "40cfc4ef355ca099ec2dc31d21fc7acd6f30f44e9258de8506b38f42dd898300"
+        },
+        {
+          "test": "uart_error_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.523,
+          "transcript": "inputs/017_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 3,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_test_seed_1\\waves.vcd",
+          "waveform_sha256": "c7863a680e77cb3e08bb80a5147f3515c9ee0718509eff6f43d4125b9667f4a0"
+        },
+        {
+          "test": "uart_error_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.522,
+          "transcript": "inputs/019_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 3,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_test_seed_2\\waves.vcd",
+          "waveform_sha256": "fe0c8f25c66bc3ed3fd228bb3d18fe8077e9e406d9c597bce3754ff279995524"
+        },
+        {
+          "test": "uart_error_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.575,
+          "transcript": "inputs/021_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 3,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_test_seed_3\\waves.vcd",
+          "waveform_sha256": "bdb683db443d13f3e9b2c72a8232a81115b209b3e03114645b451d523340b169"
+        },
+        {
+          "test": "uart_reset_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.574,
+          "transcript": "inputs/023_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 1,
+            "resets": 2,
+            "max_tx": 3,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 4,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_reset_test_seed_1\\waves.vcd",
+          "waveform_sha256": "791038749bd2de5714fadcfe561414afd6a9a1a7f9bd1e933d65a5d8b9dc2275"
+        },
+        {
+          "test": "uart_reset_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.522,
+          "transcript": "inputs/025_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 1,
+            "resets": 2,
+            "max_tx": 3,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 4,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_reset_test_seed_2\\waves.vcd",
+          "waveform_sha256": "cdec9f378da5294a061435f6b1ad54bfd59021b341234af3fdb3db597038f246"
+        },
+        {
+          "test": "uart_reset_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.522,
+          "transcript": "inputs/027_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 1,
+            "resets": 2,
+            "max_tx": 3,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 4,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_reset_test_seed_3\\waves.vcd",
+          "waveform_sha256": "2999ec81a738e9ef222e0fa0ea2b72b576ef13e693cff482aaa976c2fdccaf54"
+        },
+        {
+          "test": "uart_tx_overflow_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 1.88,
+          "transcript": "inputs/029_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 18,
+            "rx": 1,
+            "resets": 1,
+            "max_tx": 17,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 18,
+            "tx_dropped": 4,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_tx_overflow_test_seed_1\\waves.vcd",
+          "waveform_sha256": "47ccde136dca536f07d6c160b9240f8e57cf1fc9f2c571427bb8cc7c3c409de0"
+        },
+        {
+          "test": "uart_tx_overflow_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 2.283,
+          "transcript": "inputs/031_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 18,
+            "rx": 1,
+            "resets": 1,
+            "max_tx": 17,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 18,
+            "tx_dropped": 4,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_tx_overflow_test_seed_2\\waves.vcd",
+          "waveform_sha256": "a90a7837f45153aa70e03951e718fba1d1cf3eae8ce8eae03b777f7b4d95120a"
+        },
+        {
+          "test": "uart_tx_overflow_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 1.727,
+          "transcript": "inputs/033_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 18,
+            "rx": 1,
+            "resets": 1,
+            "max_tx": 17,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 18,
+            "tx_dropped": 4,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_tx_overflow_test_seed_3\\waves.vcd",
+          "waveform_sha256": "e5c575888de38437a43cbbdd04130938b6c96ef917e0b7fa68b4ef554dd74e62"
+        },
+        {
+          "test": "uart_rx_retention_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.723,
+          "transcript": "inputs/035_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 21,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 17
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_retention_test_seed_1\\waves.vcd",
+          "waveform_sha256": "cea53927470369f8940801b77077e372cd51c3087daf9ebd5f1d254c3920ef20"
+        },
+        {
+          "test": "uart_rx_retention_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.621,
+          "transcript": "inputs/037_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 21,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 17
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_retention_test_seed_2\\waves.vcd",
+          "waveform_sha256": "140dbca165930f11e9886b27edecaea8bd19171f52c1895e04ee06abf76de96b"
+        },
+        {
+          "test": "uart_rx_retention_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.672,
+          "transcript": "inputs/039_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 21,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 17
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_retention_test_seed_3\\waves.vcd",
+          "waveform_sha256": "332fcef4cd1b6784a389d6f9484dbabd9dae51424850b1bc6650a999fdef8138"
+        },
+        {
+          "test": "uart_empty_read_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.521,
+          "transcript": "inputs/041_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 2,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 7
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_empty_read_test_seed_1\\waves.vcd",
+          "waveform_sha256": "8b38667fb3194276a2034c257db7709b6f6accbd7692d4a5ecd8d807f6ceb9c0"
+        },
+        {
+          "test": "uart_empty_read_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.52,
+          "transcript": "inputs/043_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 2,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 7
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_empty_read_test_seed_2\\waves.vcd",
+          "waveform_sha256": "3f9b7d3e790b4e577eacf7b03801f320ce681f706003cabff2e81e760f4d6292"
+        },
+        {
+          "test": "uart_empty_read_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.523,
+          "transcript": "inputs/045_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 2,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 7
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_empty_read_test_seed_3\\waves.vcd",
+          "waveform_sha256": "ceb4239806129b4b5f80009944482e1c9a450fc7ddbe069e76c99d12c0650d05"
+        },
+        {
+          "test": "uart_address_mirror_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.52,
+          "transcript": "inputs/047_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 1,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 2
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_address_mirror_test_seed_1\\waves.vcd",
+          "waveform_sha256": "d1b91af2a2d92a99b96e07ae72170931b30e585a5091bf1edb0e07dfeb87b69f"
+        },
+        {
+          "test": "uart_address_mirror_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.519,
+          "transcript": "inputs/049_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 1,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 2
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_address_mirror_test_seed_2\\waves.vcd",
+          "waveform_sha256": "21b3d9a3c8099ceca4be788f9dabf0a587319d4bf857228fea37d6774b294c0e"
+        },
+        {
+          "test": "uart_address_mirror_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.469,
+          "transcript": "inputs/051_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 1,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 2
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_address_mirror_test_seed_3\\waves.vcd",
+          "waveform_sha256": "5526cabc179c745bec6890f94297cca33ac3ca29a68f295d6277c09d41c0fab9"
+        },
+        {
+          "test": "uart_parity_requirement_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.469,
+          "transcript": "inputs/053_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 2,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_parity_requirement_test_seed_1\\waves.vcd",
+          "waveform_sha256": "249b9f3bc658884017028468372839b952178f3a68760cd4906891c43d34ba79"
+        },
+        {
+          "test": "uart_parity_requirement_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.469,
+          "transcript": "inputs/055_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 2,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_parity_requirement_test_seed_2\\waves.vcd",
+          "waveform_sha256": "ea50756e2b232061b7f7c831fb6a68d55a94ada0cc51365543d8ed1057f99c3c"
+        },
+        {
+          "test": "uart_parity_requirement_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.519,
+          "transcript": "inputs/057_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 2,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_parity_requirement_test_seed_3\\waves.vcd",
+          "waveform_sha256": "d1c47d45451caef2e7e4ccd30224b0d7aa7009ec72a87e74fa423c12d31daa75"
+        },
+        {
+          "test": "uart_framing_requirement_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.469,
+          "transcript": "inputs/059_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 2,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_framing_requirement_test_seed_1\\waves.vcd",
+          "waveform_sha256": "60a23782006dddfe458bac43e8a00e371d29b348faab5294870e257a8df152b9"
+        },
+        {
+          "test": "uart_framing_requirement_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.52,
+          "transcript": "inputs/061_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 2,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_framing_requirement_test_seed_2\\waves.vcd",
+          "waveform_sha256": "b7e3946f86612c1fd11cd69bb545a015cd63a6fab889bf4f784b336531db3532"
+        },
+        {
+          "test": "uart_framing_requirement_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 1.45,
+          "transcript": "inputs/063_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 2,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_framing_requirement_test_seed_3\\waves.vcd",
+          "waveform_sha256": "9d34bbd3a3a0abc311184d2d7fa163aa8edbb82c4f4156ca7137719f99f60468"
+        },
+        {
+          "test": "uart_error_association_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.794,
+          "transcript": "inputs/065_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 4,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 3
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_association_test_seed_1\\waves.vcd",
+          "waveform_sha256": "f5af75f38d722c87389c541661b4294955ddcd4e46b61bd743ad34640e5f6bae"
+        },
+        {
+          "test": "uart_error_association_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.786,
+          "transcript": "inputs/067_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 4,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 3
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_association_test_seed_2\\waves.vcd",
+          "waveform_sha256": "76fa8f233336f56e31b6d88adb7d5f481db242e9f2c3318c48fcb2b4592a35cc"
+        },
+        {
+          "test": "uart_error_association_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.679,
+          "transcript": "inputs/069_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 1,
+            "rx": 4,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 3
+          },
+          "boundaries": {
+            "tx_accepted": 1,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_association_test_seed_3\\waves.vcd",
+          "waveform_sha256": "0e7e0d5386961a1cae8a19352b5369c8bbe1c8d648850d9ad4aa4b211074b306"
+        },
+        {
+          "test": "uart_irq_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 1.028,
+          "transcript": "inputs/071_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 2,
+            "rx": 40,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 15
+          },
+          "boundaries": {
+            "tx_accepted": 2,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_test_seed_1\\waves.vcd",
+          "waveform_sha256": "15bc7aad6206c5bb5fe2a6cee60f87dc04d541e059133f6d942d7942999db671"
+        },
+        {
+          "test": "uart_irq_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 1.023,
+          "transcript": "inputs/073_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 2,
+            "rx": 40,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 15
+          },
+          "boundaries": {
+            "tx_accepted": 2,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_test_seed_2\\waves.vcd",
+          "waveform_sha256": "2b9f7de6771e810090148458443abe46e94d6941cc4ecebedab1e4caa2184fed"
+        },
+        {
+          "test": "uart_irq_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 1.123,
+          "transcript": "inputs/075_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 2,
+            "rx": 40,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 15
+          },
+          "boundaries": {
+            "tx_accepted": 2,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_test_seed_3\\waves.vcd",
+          "waveform_sha256": "05e6e65cb47ff025a25f292f21f280f81cfde450850010630bf9f90a604baf29"
+        },
+        {
+          "test": "uart_irq_requirement_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 1.024,
+          "transcript": "inputs/077_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 2,
+            "rx": 40,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 15
+          },
+          "boundaries": {
+            "tx_accepted": 2,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_requirement_test_seed_1\\waves.vcd",
+          "waveform_sha256": "15bc7aad6206c5bb5fe2a6cee60f87dc04d541e059133f6d942d7942999db671"
+        },
+        {
+          "test": "uart_irq_requirement_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.921,
+          "transcript": "inputs/079_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 2,
+            "rx": 40,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 15
+          },
+          "boundaries": {
+            "tx_accepted": 2,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_requirement_test_seed_2\\waves.vcd",
+          "waveform_sha256": "2b9f7de6771e810090148458443abe46e94d6941cc4ecebedab1e4caa2184fed"
+        },
+        {
+          "test": "uart_irq_requirement_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.874,
+          "transcript": "inputs/081_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 2,
+            "rx": 40,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 15
+          },
+          "boundaries": {
+            "tx_accepted": 2,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_requirement_test_seed_3\\waves.vcd",
+          "waveform_sha256": "05e6e65cb47ff025a25f292f21f280f81cfde450850010630bf9f90a604baf29"
+        },
+        {
+          "test": "uart_random_stress_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 3.246,
+          "transcript": "inputs/083_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 195,
+            "rx": 187,
+            "resets": 1,
+            "max_tx": 17,
+            "max_rx": 16
+          },
+          "boundaries": {
+            "tx_accepted": 195,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_random_stress_test_seed_1\\waves.vcd",
+          "waveform_sha256": "e97d08516b16d23a0d58aad9eb02b7523286740ba7d242945aba63333de5c3bd"
+        },
+        {
+          "test": "uart_random_stress_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 3.429,
+          "transcript": "inputs/085_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 217,
+            "rx": 198,
+            "resets": 1,
+            "max_tx": 17,
+            "max_rx": 16
+          },
+          "boundaries": {
+            "tx_accepted": 217,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_random_stress_test_seed_2\\waves.vcd",
+          "waveform_sha256": "2b30fc80d70782deaa0fc827a8a2aa19ed9046ed6a93ecf0fd012c0ed4aa8300"
+        },
+        {
+          "test": "uart_random_stress_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 2.784,
+          "transcript": "inputs/087_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 186,
+            "rx": 177,
+            "resets": 1,
+            "max_tx": 16,
+            "max_rx": 15
+          },
+          "boundaries": {
+            "tx_accepted": 186,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_random_stress_test_seed_3\\waves.vcd",
+          "waveform_sha256": "203ab9000a44124a4dc0e1ccdabdcef9d4657033c52cc598d6f75d8346e8e54e"
+        },
+        {
+          "test": "uart_baud_sweep_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.973,
+          "transcript": "inputs/089_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 48,
+            "rx": 48,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 48,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_baud_sweep_test_seed_1\\waves.vcd",
+          "waveform_sha256": "ee2cccc3e1d1ce4e567d72a38065b4eea953347de49ecc675895572c779299d4"
+        },
+        {
+          "test": "uart_baud_sweep_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.971,
+          "transcript": "inputs/091_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 48,
+            "rx": 48,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 48,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_baud_sweep_test_seed_2\\waves.vcd",
+          "waveform_sha256": "9bc64ef7e7ecf6c41d09c54795feb40582c8be5986848b98a096b26138deb48a"
+        },
+        {
+          "test": "uart_baud_sweep_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 1.021,
+          "transcript": "inputs/093_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 48,
+            "rx": 48,
+            "resets": 1,
+            "max_tx": 1,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 48,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": null,
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_baud_sweep_test_seed_3\\waves.vcd",
+          "waveform_sha256": "8b0ba708b169dcb8efd25e1431cd4594ce6cccae8f93d1730511ffc10ed46b74"
+        },
+        {
+          "test": "uart_rx_glitch_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.571,
+          "transcript": "inputs/095_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 0,
+            "rx": 1,
+            "resets": 1,
+            "max_tx": 0,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 0,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": "inputs/096_waves.vcd",
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_glitch_test_seed_1\\waves.vcd",
+          "waveform_sha256": "9f9771c3fe6be2e08c027259e64e5f453c0ac522fa500f3f64cbba7132b9660e"
+        },
+        {
+          "test": "uart_rx_glitch_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.52,
+          "transcript": "inputs/097_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 0,
+            "rx": 1,
+            "resets": 1,
+            "max_tx": 0,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 0,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": "inputs/098_waves.vcd",
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_glitch_test_seed_2\\waves.vcd",
+          "waveform_sha256": "16ac5f4314075e20b0f2a34ba69fbad95b671dbc48b7fbf72eb245b438871a31"
+        },
+        {
+          "test": "uart_rx_glitch_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.47,
+          "transcript": "inputs/099_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 0,
+            "rx": 1,
+            "resets": 1,
+            "max_tx": 0,
+            "max_rx": 1
+          },
+          "boundaries": {
+            "tx_accepted": 0,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": "inputs/100_waves.vcd",
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_glitch_test_seed_3\\waves.vcd",
+          "waveform_sha256": "7246d92703f3091de595e5deb47a5f7ae0c67da3a9c4a33945ba39e9f3816bef"
+        },
+        {
+          "test": "uart_rx_overload_test",
+          "seed": 1,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.62,
+          "transcript": "inputs/101_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 0,
+            "rx": 18,
+            "resets": 1,
+            "max_tx": 0,
+            "max_rx": 17
+          },
+          "boundaries": {
+            "tx_accepted": 0,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": "inputs/102_waves.vcd",
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_overload_test_seed_1\\waves.vcd",
+          "waveform_sha256": "d4f112dcf9894cd796b6c93bd05c27badb2df83b9006ea982e57867aeca6b26c"
+        },
+        {
+          "test": "uart_rx_overload_test",
+          "seed": 2,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.62,
+          "transcript": "inputs/103_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 0,
+            "rx": 18,
+            "resets": 1,
+            "max_tx": 0,
+            "max_rx": 17
+          },
+          "boundaries": {
+            "tx_accepted": 0,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": "inputs/104_waves.vcd",
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_overload_test_seed_2\\waves.vcd",
+          "waveform_sha256": "be53b17e0aa881a293c690c59dea34afafc9a29c67f11a44fa03b74c8a786ca4"
+        },
+        {
+          "test": "uart_rx_overload_test",
+          "seed": 3,
+          "status": "PASS",
+          "reason": "Completion marker observed; UVM error/fatal counts are zero",
+          "elapsed_seconds": 0.671,
+          "transcript": "inputs/105_simulation.log",
+          "clean_completion_validated": true,
+          "uvm": {
+            "error": 0,
+            "fatal": 0,
+            "warning": 2
+          },
+          "scoreboard": {
+            "tx": 0,
+            "rx": 18,
+            "resets": 1,
+            "max_tx": 0,
+            "max_rx": 17
+          },
+          "boundaries": {
+            "tx_accepted": 0,
+            "tx_dropped": 0,
+            "empty_rbr_reads": 0
+          },
+          "waveform": "inputs/106_waves.vcd",
+          "waveform_original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_overload_test_seed_3\\waves.vcd",
+          "waveform_sha256": "e64db3f35a9054b6f5b7d1cf841cd4d35dc66c54c2552badedc56900e9dde9d2"
+        }
+      ],
+      "coverage": {
+        "functional": {
+          "metric": "Unweighted eligible bin-hit ratio; not the weighted SystemVerilog covergroup API percentage",
+          "bins_hit": 272,
+          "bins_total": 277,
+          "bin_hit_percent": 98.19,
+          "status": "MEASURED",
+          "by_point": {
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:14 apb_uart_pkg::apb_uart_coverage::bus_cg.direction": {
+              "bins_hit": 2,
+              "bins_total": 2,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:15 apb_uart_pkg::apb_uart_coverage::bus_cg.address": {
+              "bins_hit": 8,
+              "bins_total": 8,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:16 apb_uart_pkg::apb_uart_coverage::bus_cg.bank": {
+              "bins_hit": 2,
+              "bins_total": 2,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:17 apb_uart_pkg::apb_uart_coverage::bus_cg.high_address_alias": {
+              "bins_hit": 2,
+              "bins_total": 2,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:18 apb_uart_pkg::apb_uart_coverage::bus_cg.access": {
+              "bins_hit": 32,
+              "bins_total": 32,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:19 apb_uart_pkg::apb_uart_coverage::bus_cg.aliases": {
+              "bins_hit": 32,
+              "bins_total": 32,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:27 apb_uart_pkg::apb_uart_coverage::interrupt_cg.source": {
+              "bins_hit": 3,
+              "bins_total": 3,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:28 apb_uart_pkg::apb_uart_coverage::interrupt_cg.source": {
+              "bins_hit": 1,
+              "bins_total": 2,
+              "bin_hit_percent": 50.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:30 apb_uart_pkg::apb_uart_coverage::interrupt_cg.enables": {
+              "bins_hit": 8,
+              "bins_total": 8,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:31 apb_uart_pkg::apb_uart_coverage::interrupt_cg.trigger_level": {
+              "bins_hit": 4,
+              "bins_total": 4,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:32 apb_uart_pkg::apb_uart_coverage::interrupt_cg.receive_threshold": {
+              "bins_hit": 16,
+              "bins_total": 20,
+              "bin_hit_percent": 80.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:37 apb_uart_pkg::apb_uart_coverage::frame_cg.direction": {
+              "bins_hit": 2,
+              "bins_total": 2,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:38 apb_uart_pkg::apb_uart_coverage::frame_cg.payload": {
+              "bins_hit": 3,
+              "bins_total": 3,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:39 apb_uart_pkg::apb_uart_coverage::frame_cg.width": {
+              "bins_hit": 4,
+              "bins_total": 4,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:40 apb_uart_pkg::apb_uart_coverage::frame_cg.parity_enabled": {
+              "bins_hit": 2,
+              "bins_total": 2,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:41 apb_uart_pkg::apb_uart_coverage::frame_cg.stop_count": {
+              "bins_hit": 2,
+              "bins_total": 2,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:42 apb_uart_pkg::apb_uart_coverage::frame_cg.parity_fault": {
+              "bins_hit": 2,
+              "bins_total": 2,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:43 apb_uart_pkg::apb_uart_coverage::frame_cg.stop_fault": {
+              "bins_hit": 2,
+              "bins_total": 2,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:45 apb_uart_pkg::apb_uart_coverage::frame_cg.bit_period": {
+              "bins_hit": 3,
+              "bins_total": 3,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:47 apb_uart_pkg::apb_uart_coverage::frame_cg.format": {
+              "bins_hit": 32,
+              "bins_total": 32,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:48 apb_uart_pkg::apb_uart_coverage::frame_cg.baud_format": {
+              "bins_hit": 96,
+              "bins_total": 96,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:55 apb_uart_pkg::apb_uart_coverage::reset_cg.reset_context": {
+              "bins_hit": 1,
+              "bins_total": 1,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv:56 apb_uart_pkg::apb_uart_coverage::reset_cg.reset_context": {
+              "bins_hit": 1,
+              "bins_total": 1,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/scoreboard/apb_uart_scoreboard.sv:29 apb_uart_pkg::apb_uart_scoreboard::capacity_cg.tx_occupancy": {
+              "bins_hit": 4,
+              "bins_total": 4,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/scoreboard/apb_uart_scoreboard.sv:33 apb_uart_pkg::apb_uart_scoreboard::capacity_cg.rx_outstanding": {
+              "bins_hit": 4,
+              "bins_total": 4,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/scoreboard/apb_uart_scoreboard.sv:35 apb_uart_pkg::apb_uart_scoreboard::capacity_cg.full_write_drop": {
+              "bins_hit": 2,
+              "bins_total": 2,
+              "bin_hit_percent": 100.0
+            },
+            "/var/tmp/apb-uart-uvm-workspace/tb/scoreboard/apb_uart_scoreboard.sv:36 apb_uart_pkg::apb_uart_scoreboard::capacity_cg.empty_read_observed": {
+              "bins_hit": 2,
+              "bins_total": 2,
+              "bin_hit_percent": 100.0
+            }
+          }
+        },
+        "code_scopes": {
+          "library_or_external": {
+            "lines_hit": 3682,
+            "lines_total": 20030,
+            "branches_hit": 11956,
+            "branches_total": 58792,
+            "line_percent": 18.38,
+            "branch_percent": 20.34
+          },
+          "testbench": {
+            "lines_hit": 898,
+            "lines_total": 1296,
+            "branches_hit": 910,
+            "branches_total": 2156,
+            "line_percent": 69.29,
+            "branch_percent": 42.21
+          },
+          "rtl": {
+            "lines_hit": 454,
+            "lines_total": 474,
+            "branches_hit": 1671,
+            "branches_total": 2120,
+            "line_percent": 95.78,
+            "branch_percent": 78.82
+          }
+        },
+        "uncovered_bins": [
+          {
+            "file": "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv",
+            "line": "28",
+            "hierarchy": "apb_uart_pkg::apb_uart_coverage::interrupt_cg.source.invalid_pending",
+            "name": "invalid_pending",
+            "point": "",
+            "cross": "",
+            "hits": 0,
+            "at_least": 1,
+            "covered": false
+          },
+          {
+            "file": "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv",
+            "line": "32",
+            "hierarchy": "apb_uart_pkg::apb_uart_coverage::interrupt_cg.receive_threshold.<invalid_pending,auto_0>",
+            "name": "<invalid_pending,auto_0>",
+            "point": "",
+            "cross": "1",
+            "hits": 0,
+            "at_least": 1,
+            "covered": false
+          },
+          {
+            "file": "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv",
+            "line": "32",
+            "hierarchy": "apb_uart_pkg::apb_uart_coverage::interrupt_cg.receive_threshold.<invalid_pending,auto_1>",
+            "name": "<invalid_pending,auto_1>",
+            "point": "",
+            "cross": "1",
+            "hits": 0,
+            "at_least": 1,
+            "covered": false
+          },
+          {
+            "file": "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv",
+            "line": "32",
+            "hierarchy": "apb_uart_pkg::apb_uart_coverage::interrupt_cg.receive_threshold.<invalid_pending,auto_2>",
+            "name": "<invalid_pending,auto_2>",
+            "point": "",
+            "cross": "1",
+            "hits": 0,
+            "at_least": 1,
+            "covered": false
+          },
+          {
+            "file": "/var/tmp/apb-uart-uvm-workspace/tb/coverage/apb_uart_coverage.sv",
+            "line": "32",
+            "hierarchy": "apb_uart_pkg::apb_uart_coverage::interrupt_cg.receive_threshold.<invalid_pending,auto_3>",
+            "name": "<invalid_pending,auto_3>",
+            "point": "",
+            "cross": "1",
+            "hits": 0,
+            "at_least": 1,
+            "covered": false
+          }
+        ],
+        "summary_input": "inputs/107_coverage_summary.json",
+        "merged_database_input": "inputs/108_merged.dat",
+        "merged_database_sha256": "97decf22bd25c7a9ee6958a91ed67c8c00d703eb2168cb681caf551cb3b9f910",
+        "lcov_input": "inputs/109_coverage.info",
+        "lcov_sha256": "476cda43fea3be385fb4e5647a398fe9e6cb36c1a633e06f7775e6985edd446d"
+      },
+      "build_logs": [
+        "inputs/003_build_0.log"
+      ],
+      "build_source_snapshot": {
+        "snapshot_sha256": "5fdd417589fc4c83b2ed962e0c695973566f10f1fcb5730d7bbbe44078add7a6",
+        "captured_utc": "2026-12-05T12:45:04.047233+00:00",
+        "manifest_input": "inputs/001_source_snapshot.json",
+        "uvm_version": "1800.2 2020.3.1",
+        "uvm_archives": [
+          {
+            "path": "/var/tmp/apb-uart-uvm-workspace/.tools/uvm-core-2020.3.1.tar.gz",
+            "sha256": "f55bdbc02cc500d4a2f41b31bad127653289eb2073f806ce156fb82662b362b8",
+            "bytes": 729501
+          }
+        ],
+        "project_files_count": 42,
+        "uvm_files_count": 170,
+        "current_project_sources_match": true,
+        "current_project_source_mismatches": []
+      },
+      "source_origin": {
+        "original_project_root": "/mnt/c/研究生/ic项目/数字前端验证/apb-uart-uvm/results/rx-robustness-source",
+        "staged_project_root": "/var/tmp/apb-uart-uvm-workspace",
+        "verified_files": 561,
+        "all_staged_files_byte_equal": true,
+        "map_input": "inputs/002_stage_origin.json"
+      },
+      "compiled_binary": {
+        "path": "/var/tmp/apb-uart-uvm-build-fixed/Vtb_top",
+        "sha256": "7e9d2457ca9e0a5b678796567760e485965acc7b25b8dbe7885a35a6e69b10d4",
+        "bytes": 31972208
+      }
+    }
+  ],
+  "source": {
+    "manifest": "inputs/110_manifest.json",
+    "repository": "https://github.com/pulp-platform/apb_uart_sv",
+    "upstream_commit": "dfad6e04d19cc9481d3cd2750b45b970dc61271b",
+    "current_source_files": [
+      {
+        "path": "rtl/apb_uart.sv",
+        "sha256": "0ab01830961e5eb5c85a25fbd5e830c15e1570ac08a6d1af592e24e5fdf6c83b",
+        "verified_git_blob_sha1": "3087b96eeea9099a830d44c5ba00e2227ceee2d0"
+      },
+      {
+        "path": "rtl/io_generic_fifo.sv",
+        "sha256": "9d05f38b5144cf328207c25de5e603f1a069f0a4a75779135032fb0a1625b554",
+        "verified_git_blob_sha1": "5a1ab425eab3e0dc619a7c97f092f5b2ccb31229"
+      },
+      {
+        "path": "rtl/uart_interrupt.sv",
+        "sha256": "c8f29a8856fc6f777686ae7bbbbe128078068573d3e5f3a7bacba3d678739d08",
+        "verified_git_blob_sha1": "7cbd6344485738c644fce40715b74a5d073fd565"
+      },
+      {
+        "path": "rtl/uart_rx.sv",
+        "sha256": "532a18a12cf4eb8f1cad9c98ca8dc12c0c2a3e360476a134fcaca2092908f193",
+        "verified_git_blob_sha1": "b6f24e70e53102e8aadaf523bd884fcc34eed51a"
+      },
+      {
+        "path": "rtl/uart_tx.sv",
+        "sha256": "3a41c83239ada87024d8321be1f6097caf6b1c36c4b9761a4e7c56f7a18cc306",
+        "verified_git_blob_sha1": "cd17340b9d29ad3ff94130f41ed67d4e3d025fce"
+      },
+      {
+        "path": "third_party/apb_uart_sv/LICENSE",
+        "sha256": "b41106a9d0de1cf6ab4ea56bedf677503085c0570248f37fe2cdf657a5e72601",
+        "verified_git_blob_sha1": "3a2b87e2d69e600999f1f648f751ea185e3ee06a"
+      },
+      {
+        "path": "third_party/apb_uart_sv/README.md",
+        "sha256": "83289f6a618565c119f4cc9c4a1c007c5f11a6a14c0a6cafb49955c491725d57",
+        "verified_git_blob_sha1": "266686071da0b61a975ce816f6702ff6c4883eab"
+      },
+      {
+        "path": "third_party/apb_uart_sv/src_files.yml",
+        "sha256": "79294647da8ef4821e3f97ab65e0c289f0ee7f645f21dfe535564635d2351810",
+        "verified_git_blob_sha1": "2c55405beaaa9ab6be8e96178e802085935e9f4d"
+      },
+      {
+        "path": "rtl_fixed/apb_uart.sv",
+        "sha256": "a708e1c59b172c12ed2613ec5796bc008fca6a61c2536f8f8b9519934015498e"
+      },
+      {
+        "path": "rtl_fixed/io_generic_fifo.sv",
+        "sha256": "9d05f38b5144cf328207c25de5e603f1a069f0a4a75779135032fb0a1625b554"
+      },
+      {
+        "path": "rtl_fixed/uart_interrupt.sv",
+        "sha256": "5821d41e14ab33704138b2e59bc06e113aeb969b808841e672bf7b7e385c6375"
+      },
+      {
+        "path": "rtl_fixed/uart_rx.sv",
+        "sha256": "e6e07da7333d0d1e5c56a87d43b730ebeaa4b46442adb0d79d2d695a8da2a3d1"
+      },
+      {
+        "path": "rtl_fixed/uart_tx.sv",
+        "sha256": "3a41c83239ada87024d8321be1f6097caf6b1c36c4b9761a4e7c56f7a18cc306"
+      },
+      {
+        "path": "tb/apb_agent/apb_agent.sv",
+        "sha256": "d24eb377e67e33b17049d6ad6367282bca21b7000ff59e696f8c3a007b7ccecd"
+      },
+      {
+        "path": "tb/apb_agent/apb_driver.sv",
+        "sha256": "852c5d024d875aeaf102c016239cdb48f1ba269e78fb6bc919dd0ef2634e3016"
+      },
+      {
+        "path": "tb/apb_agent/apb_monitor.sv",
+        "sha256": "22f413ae76af35a31d193f602d22039e5a00ba0d8bfee7d004d003ffc0aee30f"
+      },
+      {
+        "path": "tb/apb_agent/apb_seq_item.sv",
+        "sha256": "01ba9bdf79eb391d433a47dd83011a8dd3000877a5d5ea182bc5f8d1f0c478f0"
+      },
+      {
+        "path": "tb/apb_agent/apb_sequencer.sv",
+        "sha256": "dcd3c6663cd28cb1ecb90d24129df2a7e84ff490e4eea1234df12123b451369e"
+      },
+      {
+        "path": "tb/apb_if.sv",
+        "sha256": "c6330fafbd52fd3aadfbebce257b7bd61e0538bd600ce52f1b170bcdcc3439b8"
+      },
+      {
+        "path": "tb/apb_uart_pkg.sv",
+        "sha256": "e56aed74f24f5347562099f4f346f05bb4a45a785833ce8cabf8189b2b840925"
+      },
+      {
+        "path": "tb/cdc/tb_apb_peripheral_cdc.sv",
+        "sha256": "8e454c6437c8d3c06d52f51d1d2ae32f55d28f23b8230cd5fe9469fc3e8ce81e"
+      },
+      {
+        "path": "tb/coverage/apb_uart_coverage.sv",
+        "sha256": "c9195b205d15be7e83c3f566009b00fb0f471b16280db42d0c52b3416238c81a"
+      },
+      {
+        "path": "tb/env/apb_uart_env.sv",
+        "sha256": "9f99ac03143374b2d5b62810ec10ed428baf3683f6c7663edb7098387a9b87b6"
+      },
+      {
+        "path": "tb/protocol/apb_programmable_slave.sv",
+        "sha256": "ba02a79b3e5696ec713433f76b2b3caea9ae64c8f9549e9abc7f4730c354fae6"
+      },
+      {
+        "path": "tb/protocol/apb_protocol_checker.sv",
+        "sha256": "06c486d39977d7e1ef51a2e109299cf0a6387696a4c821c63aaf965071bbddd1"
+      },
+      {
+        "path": "tb/protocol/apb_protocol_control_if.sv",
+        "sha256": "49cea2af30cbb9c75dcba974d1b1202d345f9d57cd39480e57656673afc86059"
+      },
+      {
+        "path": "tb/protocol/apb_protocol_pkg.sv",
+        "sha256": "7c2537aa8293e7df9e1ee13d1ff9d4922b435b4ca87ce36772150abbea9f9115"
+      },
+      {
+        "path": "tb/protocol/apb_protocol_tests.sv",
+        "sha256": "c8d85df9ea5da1222c6c394b3dec536f0b237c1c8fd7a1f59510d286bd1a0bb2"
+      },
+      {
+        "path": "tb/protocol/tb_protocol_top.sv",
+        "sha256": "b83f23c23fbae2d7fa3a260710fef58bf4dce97ddcc6210daa5f4c62b1ee51a5"
+      },
+      {
+        "path": "tb/ral/uart_apb_reg_adapter.sv",
+        "sha256": "7d1ef14a7f74c6faf07885d419804a09b72ea7589167f16c6063f4954887df7d"
+      },
+      {
+        "path": "tb/ral/uart_bank_predictor.sv",
+        "sha256": "983aa6da11b4a5d6433e023d59272aeaed9975e3b0191319221f61eb1569f566"
+      },
+      {
+        "path": "tb/ral/uart_dlab_frontdoor.sv",
+        "sha256": "ec3a18322bd670c26127df2036c9b7f74c22328cbe749a3f96088853cd5f7cf9"
+      },
+      {
+        "path": "tb/ral/uart_reg_block.sv",
+        "sha256": "0922ae49d25ae951d5eacdee06168b37c36e49af933d1618ebe6c1d8fb079a88"
+      },
+      {
+        "path": "tb/scoreboard/apb_uart_scoreboard.sv",
+        "sha256": "78ea6a42ee506120f79999ff306961522f3ed555f7ec8866d8d42c9092ef8486"
+      },
+      {
+        "path": "tb/seq/base_seq.sv",
+        "sha256": "4dc31676c62370b6f29bcb9f546210dbb100ed807fc01501f9150269e4b9595b"
+      },
+      {
+        "path": "tb/subsystem/subsystem_checker.sv",
+        "sha256": "2db8b4c69f988da019c824229acb3b98d6a7984fe0e763f320acbadfed94d2ae"
+      },
+      {
+        "path": "tb/subsystem/subsystem_control_if.sv",
+        "sha256": "f41295786e4284067b68652be138ac461e25f591527159314984cfc7d336acf5"
+      },
+      {
+        "path": "tb/subsystem/subsystem_pkg.sv",
+        "sha256": "69555b29246cbcdece6cb82bc371208f21b995f04bc3c7addc2275265e5a67ba"
+      },
+      {
+        "path": "tb/subsystem/subsystem_tests.sv",
+        "sha256": "08dc776a4dc8a5987059d646add7353beff335b41fceb0a2698448b7deee8630"
+      },
+      {
+        "path": "tb/subsystem/tb_subsystem_top.sv",
+        "sha256": "ad0520db6397c24986d3572a77a8b27185b13a3cf15afe9d65c8eb588c0934b4"
+      },
+      {
+        "path": "tb/tb_top.sv",
+        "sha256": "79120f798f45ee97fc3220ddab882c25972a00cc23d2b01363ca2ebba2d38319"
+      },
+      {
+        "path": "tb/test/base_test.sv",
+        "sha256": "4072204077df65f260c1fbcabf8d436d3707bb465981e56483563a6ff29d5e62"
+      },
+      {
+        "path": "tb/test/uart_extended_tests.sv",
+        "sha256": "42099b539c976647ccae95aad5acde502a6858f9c77773265feff36e26fbd865"
+      },
+      {
+        "path": "tb/test/uart_ral_test.sv",
+        "sha256": "a2859e1145df5f2eafa453ddf123c3eacbf2f303c56a4931be95bbbbd72e7c97"
+      },
+      {
+        "path": "tb/test/uart_rx_glitch_test.sv",
+        "sha256": "4703f08705e837e06fba8a6aad7c697be3ac3e1cab6f5a7c2a423686514f3ed7"
+      },
+      {
+        "path": "tb/test/uart_rx_overload_test.sv",
+        "sha256": "12d6eeb1e11c4d7c5177c34cb20f1bbf3ce59757d223c07bffcf11c86a96c6b0"
+      },
+      {
+        "path": "tb/test/uart_tests.sv",
+        "sha256": "f2311847cbe3f69b4d4ac1b8295b737f3fae92083bb9002b1afc6dffc2c19def"
+      },
+      {
+        "path": "tb/uart_agent/uart_agent.sv",
+        "sha256": "e12635ed127acc31f2461534125e81d5fc2d4bc66766cd18b9210aeb3d576c5d"
+      },
+      {
+        "path": "tb/uart_agent/uart_config.sv",
+        "sha256": "e27eaca6f46f258a64a35049e43a09db487d65df24d5e3e1c410768569fb5e66"
+      },
+      {
+        "path": "tb/uart_agent/uart_driver.sv",
+        "sha256": "ff7131316f69f3081cf00b6fe5260e8dd504c77424592047756ded624696589b"
+      },
+      {
+        "path": "tb/uart_agent/uart_monitor.sv",
+        "sha256": "3ef090a1ef4cdd651eef8cf0e1ce76509a0c2c6f54effa5367dd616b2538dcbb"
+      },
+      {
+        "path": "tb/uart_agent/uart_seq_item.sv",
+        "sha256": "ac1db658790210375e96a1ce101bd4db90afe4e4a501bfe36f2f074cf8c5c5ca"
+      },
+      {
+        "path": "tb/uart_agent/uart_sequencer.sv",
+        "sha256": "968af566bb981c687b3c10ad074196d80c99560272f6b8151a03c8642191ec97"
+      },
+      {
+        "path": "tb/uart_if.sv",
+        "sha256": "21bf95b461c1b8605deba456fd4e8fa7bf182efdee6c0ed7cd588a2cd91f2aef"
+      }
+    ],
+    "hash_scope": "Current source files at evidence generation time; build-time identity requires the original build logs/report."
+  },
+  "totals": {
+    "report_count": 1,
+    "test_seed_runs": 51,
+    "pass_runs": 51,
+    "nonpass_runs": 0,
+    "status_counts": {
+      "PASS": 51
+    },
+    "expected_failure_runs": 0,
+    "pass_tx_compares": 1039,
+    "pass_rx_compares": 1273
+  }
+}

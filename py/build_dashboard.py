@@ -34,6 +34,8 @@ REQUIREMENTS = {
     "uart_parity_requirement_test", "uart_framing_requirement_test",
     "uart_error_association_test", "uart_irq_requirement_test",
 }
+RX_AUGMENTATION_TESTS = frozenset({"uart_rx_glitch_test", "uart_rx_overload_test"})
+RX_AUGMENTATION_SUITE = "uart_rx_augmentation"
 ERROR_IDS = re.compile(r"^\s*(?:#\s*)?UVM_ERROR\b(?!\s*:)[^\r\n]*?\[([^]\r\n]+)\]", re.MULTILINE)
 FAILURE_RECORD = re.compile(r"^\s*(?:#\s*)?UVM_(?:ERROR|FATAL)\b(?!\s*:)")
 
@@ -122,7 +124,8 @@ def coverage_code_files(base: Path, report: dict, lcov_path: Path, summary: dict
     return sorted(selected, key=lambda item: item["source_path"])
 
 
-def core_data(base: Path, root: Path) -> tuple[list[dict], list[dict], list[dict], list[str]]:
+def core_data(base: Path, root: Path, *, suite_override: str | None = None,
+              trace_tests: frozenset[str] = frozenset()) -> tuple[list[dict], list[dict], list[dict], list[str]]:
     summary = read_json(base / "summary.json")
     rows, coverage, waves, tools = [], [], [], []
     for report in summary["reports"]:
@@ -132,7 +135,7 @@ def core_data(base: Path, root: Path) -> tuple[list[dict], list[dict], list[dict
         require(len(raw_rows) == len(raw["runs"]) == len(report["runs"]), "Duplicate or missing regression rows")
         variant = report["rtl_variant"]
         require(variant in ("fixed", "upstream"), "Unknown UART variant")
-        suite = "uart_ral" if all(r["test"] == "uart_ral_test" for r in report["runs"]) else "uart_core"
+        suite = suite_override or ("uart_ral" if all(r["test"] == "uart_ral_test" for r in report["runs"]) else "uart_core")
         uvm_version = report.get("build_source_snapshot", {}).get("uvm_version")
         tools.extend([report.get("tool_version"), "Accellera UVM " + uvm_version if uvm_version else None])
         for row in report["runs"]:
@@ -153,13 +156,13 @@ def core_data(base: Path, root: Path) -> tuple[list[dict], list[dict], list[dict
                                   "duration_s": row.get("elapsed_seconds")},
                       "log_url": href(log, root), "report_url": href(inside(base, report["report_input"]), root)}
             rows.append(record)
-            if row.get("waveform") and row["seed"] == 1 and (
+            historical_trace = not suite_override and row["seed"] == 1 and (
                 row["test"] in ("uart_error_test", "uart_error_association_test")
-                or variant == "fixed" and row["test"] == "uart_reset_test"
-            ):
+                or variant == "fixed" and row["test"] == "uart_reset_test")
+            if row.get("waveform") and (historical_trace or row["test"] in trace_tests):
                 path = inside(base, row["waveform"])
                 require(digest(path) == row["waveform_sha256"], "Waveform digest mismatch")
-                waves.append(waveform(path, id=run_id, title=f"{variant} / {row['test']} / seed 1", run_id=run_id, url=href(path, root)))
+                waves.append(waveform(path, id=run_id, title=f"{variant} / {row['test']} / seed {row['seed']}", run_id=run_id, url=href(path, root)))
         measured = report.get("coverage")
         if not measured:
             continue
@@ -197,6 +200,93 @@ def core_data(base: Path, root: Path) -> tuple[list[dict], list[dict], list[dict
         if code_files is not None:
             coverage[-1]["code_files"] = code_files
     return rows, coverage, waves, [tool for tool in dict.fromkeys(tools) if tool]
+
+
+def annotate_rx_trace(row: dict, wave: dict, root: Path) -> None:
+    """Confirm the logged case and identify its actual APB readback in the VCD."""
+    transcript = inside(root, row["log_url"]).read_text(encoding="utf-8")
+    case = row["test"]
+    require(f"[UART_UVM_TEST_PASS] {case} completed with scoreboard checks" in transcript,
+            f"RX PASS transcript names a different test: {row['id']}")
+    if case == "uart_rx_glitch_test":
+        marker = "[RX_GLITCH_CHECKS]"
+        diagnostic = r"Pulse cycles: 1, [0-9]+, [0-9]+\. Recovery byte: a6"
+        expected = [0xA6]
+    else:
+        marker = "[SB_RX_OVERLOAD]"
+        diagnostic = r"pin_frames=24 retained_expected=17 dropped_expected=7"
+        expected = [*range(0x40, 0x51), 0xD3]
+    markers = [line for line in transcript.splitlines() if marker in line and re.search(diagnostic, line, re.IGNORECASE)]
+    require(len(markers) == 1,
+            f"RX coverage evidence lacks its named diagnostic: {row['id']}")
+    reads = [event for event in wave["apb_events"] if event["register"] == "RBR" and event["write"] is False]
+    require(len(reads) == len(expected) and all(event["status"] == "OK" and
+            int(event["read_data"], 16) == value for event, value in zip(reads, expected)),
+            f"RX waveform disagrees with expected RBR order: {row['id']}")
+    row["diagnostic_excerpt"] = markers
+    wave["rx_focus_event_id"] = reads[0]["id"]
+    if case == "uart_rx_overload_test":
+        # See the retained reads and recovery sentinel together when opening the trace.
+        wave["default_window"] = [max(0, reads[0]["start"] - 250), min(wave["range"][1], reads[-1]["end"] + 250)]
+    else:
+        wave["default_window"] = wave["range"]
+
+
+def rx_augmentation_data(base: Path, root: Path, rows: list[dict], coverage: list[dict]) -> tuple[list[dict], dict, list[dict], list[dict], dict]:
+    """Open a measured 51-run archive and expose the six new trace identities."""
+    inputs = verify_bundle(base, root)
+    archived = {entry["path"] for entry in inputs}
+    baseline_rows = [row for row in rows if row["suite_id"] == "uart_core" and row["variant"] == "fixed"]
+    require(len(baseline_rows) == 45 and all(row["raw_status"] == "PASS" for row in baseline_rows),
+            "RX comparison requires the 45 PASS archived fixed UART runs")
+    baseline_identities = {(row["test"], row["seed"]) for row in baseline_rows}
+    added_identities = {(test, seed) for test in RX_AUGMENTATION_TESTS for seed in (1, 2, 3)}
+    full_rows, profiles, waves, _ = core_data(base, root, suite_override=RX_AUGMENTATION_SUITE,
+                                             trace_tests=RX_AUGMENTATION_TESTS)
+    identities = {(row["test"], row["seed"]) for row in full_rows}
+    require(len(full_rows) == len(identities) == 51 and identities == baseline_identities | added_identities and
+            all(row["raw_status"] == "PASS" and row["variant"] == "fixed" for row in full_rows),
+            "RX expanded coverage requires all 51 fixed-RTL test/seed pairs to PASS")
+    require(len(profiles) == 1, "RX expanded coverage requires one native coverage profile")
+    for row in full_rows:
+        require(row["log_url"] in archived and row["report_url"] in archived, "RX report or transcript is missing from the evidence manifest")
+    new_rows = [row for row in full_rows if (row["test"], row["seed"]) in added_identities]
+    require(len(waves) == len(new_rows) and {wave["run_id"] for wave in waves} == {row["id"] for row in new_rows} and
+            all(wave["source"]["url"] in archived for wave in waves), "Every added RX run needs its same-run hashed VCD")
+    waves_by_run = {wave["run_id"]: wave for wave in waves}
+    for row in new_rows:
+        annotate_rx_trace(row, waves_by_run[row["id"]], root)
+    baseline = next((item for item in coverage if item["id"] == "uart_core:fixed"), None)
+    require(baseline is not None, "RX comparison requires archived native coverage for the fixed baseline")
+    expanded = profiles[0]
+    require(all(item["url"] in archived for item in expanded["evidence_urls"]), "RX coverage input is missing from the evidence manifest")
+    baseline_report_url = baseline_rows[0]["report_url"]
+    expanded_report_url = full_rows[0]["report_url"]
+    require(all(row["report_url"] == expanded_report_url for row in full_rows), "RX comparison expects a single expanded regression report")
+    baseline_report = read_json(inside(root, baseline_report_url))
+    expanded_report = read_json(inside(root, expanded_report_url))
+
+    def rtl_identity(report):
+        return {item["path"]: item["sha256"] for item in report["source_manifest"]["project_files"]
+                if item["path"].startswith("rtl_fixed/")}
+
+    expanded_coverage = expanded_report["coverage"]
+    native_inputs = {run.get("coverage_file") for run in expanded_report["runs"]}
+    require(expanded_coverage["status"] == "EXPORTED" and len(native_inputs) == 51 and None not in native_inputs and
+            len(expanded_coverage["inputs"]) == 51 and set(expanded_coverage["inputs"]) == native_inputs,
+            "RX expanded native coverage must merge exactly the 51 passing runs")
+    baseline_rtl = rtl_identity(baseline_report)
+    require(bool(baseline_rtl) and rtl_identity(expanded_report) == baseline_rtl,
+            "RX comparison needs byte-identical fixed RTL snapshots")
+    expanded.update(scope="仅合并扩展报告中的 51 次 PASS，包含 45 个原核心测试/seed 组合与 6 次新增 RX 运行。",
+                    note="覆盖分母按本次原生数据库记录。新增 RX 运行在回归表中单独列出，原核心归档保持可查。",
+                    recorded_pass_runs=len(full_rows))
+    comparison = {
+        "baseline": {"profile_id": baseline["id"], "report_url": baseline_report_url, "runs": len(baseline_rows)},
+        "expanded": {"profile_id": expanded["id"], "report_url": expanded_report_url, "runs": len(full_rows)},
+        "added_run_ids": [row["id"] for row in new_rows],
+    }
+    return new_rows, expanded, waves, inputs, comparison
 
 
 def control_data(base: Path, root: Path) -> list[dict]:
@@ -563,13 +653,13 @@ def subsystem_data(report_path: Path, output: Path, *, published: bool = False) 
 
 
 def build(root: Path, output: Path, template: Path, version: str, repository: str, commit: str | None = None,
-          subsystem_report: Path | None = None, cdc_report: Path | None = None) -> dict:
+          subsystem_report: Path | None = None, cdc_report: Path | None = None, *, rx_augmentation_commit: str | None = None) -> dict:
     root, output = root.resolve(), output.resolve()
     ref = commit or "main"
     # Preserve legacy repository/ref handling. New drilldown links must name a
     # repository and immutable commit; named/omitted refs still retain metrics.
-    code_anchor = (bool(re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*", repository))
-                   and bool(re.fullmatch(r"[a-fA-F0-9]{40}", commit or "")))
+    valid_repository = bool(re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*", repository))
+    code_anchor = valid_repository and bool(re.fullmatch(r"[a-fA-F0-9]{40}", commit or ""))
     inputs = []
     for folder in ("release", "features", "protocol"):
         inputs.extend(verify_bundle(root / folder, root))
@@ -630,6 +720,34 @@ def build(root: Path, output: Path, template: Path, version: str, repository: st
         data["suites"].append({"id": "apb_cdc", "title": "双时钟 APB", "kind": "protocol",
                                "scope": "Icarus Verilog · 4 组时钟配置", "note": "覆盖传输、从端错误响应与停钟复位恢复。"})
         extra_plan.extend(read_json(template / "cdc-verification-plan.json")["groups"])
+    augmentation_base = root / "rx_augmentation"
+    bundled_augmentation = (augmentation_base / "inputs.json").is_file()
+    if bundled_augmentation:
+        added_rows, added_coverage, added_waves, added_inputs, comparison = rx_augmentation_data(augmentation_base, root, rows, coverage)
+        if rx_augmentation_commit is not None:
+            require(valid_repository and re.fullmatch(r"[a-fA-F0-9]{40}", rx_augmentation_commit) is not None,
+                    "RX augmentation source links require a repository and a full commit SHA")
+            rx_repo = f"https://github.com/{repository}"
+            rx_source = f"{rx_repo}/blob/{rx_augmentation_commit}"
+            comparison["expanded"]["source_url"] = f"{rx_repo}/commit/{rx_augmentation_commit}"
+            for row in added_rows:
+                row["source_url"] = f"{rx_source}/tb/test/{row['test']}.sv"
+            for file in added_coverage.get("code_files", []):
+                file["source_url"] = f"{rx_source}/{file['source_path']}"
+            for gap in added_coverage["gaps"]:
+                if gap.get("source_path"):
+                    line = f"#L{gap['source_line']}" if gap.get("source_line") else ""
+                    gap["source_url"] = f"{rx_source}/{gap['source_path']}{line}"
+        rows.extend(added_rows)
+        coverage.append(added_coverage)
+        waves.extend(added_waves)
+        inputs.extend(added_inputs)
+        data["rx_coverage_comparison"] = comparison
+        data["suites"].append({"id": RX_AUGMENTATION_SUITE, "title": "UART RX 扩展", "kind": "uart",
+                               "scope": "短低脉冲与持续过载 · 两类场景各三个 seed", "note": "回归表列出六次新增执行；覆盖报告包含完整扩展矩阵。"})
+        extra_plan.extend(read_json(template / "rx-augmentation-verification-plan.json")["groups"])
+        if output != root:
+            shutil.copytree(augmentation_base, output / "rx_augmentation", dirs_exist_ok=True)
     frontend_base = root / "frontend"
     if (frontend_base / "inputs.json").is_file():
         checks, frontend_waves, frontend_inputs = frontend_data(frontend_base, root)
@@ -648,7 +766,7 @@ def build(root: Path, output: Path, template: Path, version: str, repository: st
         if output != root:
             shutil.copytree(hold_base, output / "frontend_hold", dirs_exist_ok=True)
     if output != root and (subsystem_report is not None or bundled_subsystem or cdc_report is not None
-                           or bundled_cdc or "frontend_checks" in data):
+                           or bundled_cdc or bundled_augmentation or "frontend_checks" in data):
         # Supply every historical artifact referenced by the combined view.
         for directory in ("release", "features", "protocol", "reproductions", "ci"):
             if (root / directory).is_dir():
@@ -703,12 +821,13 @@ def main() -> int:
     parser.add_argument("--commit", help="Optional source commit associated with this report")
     parser.add_argument("--subsystem-report", type=Path, help="Optional real subsystem report.json for the combined local workbench")
     parser.add_argument("--cdc-report", type=Path, help="Optional real dual-clock report.json with four raw VCDs")
+    parser.add_argument("--rx-augmentation-commit", help="Full source commit SHA for the expanded RX evidence")
     args = parser.parse_args()
     try:
         output = args.out or (ROOT / "results" / "subsystem_workbench" if args.subsystem_report else
                               ROOT / "results" / "cdc_workbench" if args.cdc_report else ROOT / "docs")
         data = build(args.evidence_root, output, args.template, args.version, args.repository, args.commit,
-                     args.subsystem_report, args.cdc_report)
+                     args.subsystem_report, args.cdc_report, rx_augmentation_commit=args.rx_augmentation_commit)
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(f"DASHBOARD_ERROR: {error}", file=sys.stderr)
         return 1

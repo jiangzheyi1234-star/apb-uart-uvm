@@ -1,0 +1,779 @@
+[
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\report.json",
+    "role": "regression_report",
+    "sha256": "e8d121497796c064a4f6766ea033c242a6efba601b2c530eb92c0ffde73f100a",
+    "bytes": 293552,
+    "bundled_path": "inputs/000_report.json"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\source_snapshot.json",
+    "role": "build_time_source_manifest",
+    "sha256": "a2796de1ab765ec8587c3246351680270d493c45352363a2856893ee0b60d73e",
+    "bytes": 34822,
+    "bundled_path": "inputs/001_source_snapshot.json"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\stage_origin.json",
+    "role": "verified_ascii_stage_origin_map",
+    "sha256": "c1488ac41e966e9be322274c1d6e074f66c187a25a711c68f36efab59b332bf8",
+    "bytes": 161527,
+    "bundled_path": "inputs/002_stage_origin.json"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\build\\build_0.log",
+    "role": "build_log",
+    "sha256": "8a7eceb7438757cea8eef1bd8e1aad9b160cc1cabe87e834b5f402f920724192",
+    "bytes": 1477,
+    "bundled_path": "inputs/003_build_0.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\build\\version.log",
+    "role": "simulator_version_log",
+    "sha256": "e4625df101052a2f71783d582dfda52a149e0d3e01464f5b5dd24a82bb53cc98",
+    "bytes": 142,
+    "bundled_path": "inputs/004_version.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_smoke_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "728e45ca42df74a988bbf69f680c30f9557e436ce33b987d847e4200d5846429",
+    "bytes": 3271,
+    "bundled_path": "inputs/005_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_smoke_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "3513684dcaf56d2d9ab45da97374627f22984c32a61f519816284a9df79c5d66",
+    "bytes": 899493,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_smoke_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "453be74096c18be9aa0342ccf5d37623753089daca3248105944955d5a2f3b7c",
+    "bytes": 3271,
+    "bundled_path": "inputs/007_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_smoke_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "e655b7faf5695791252dc96552cbf2559613d83aaf8827d393ead9c183ba9b9c",
+    "bytes": 900348,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_smoke_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "0de5f555e18ce422252d2580b1c036b70cd91390628b02fdaf280ec540b01d10",
+    "bytes": 3271,
+    "bundled_path": "inputs/009_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_smoke_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "a6a0f6a499bb995878a6cabe5173c893da18717f20f5e5f68c0893b4dbef1c10",
+    "bytes": 899977,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_fifo_boundary_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "9e7a5e4f345d4ff17aa1d5abe6ddd16bb912812ef435f293542cc74b2d77bbd6",
+    "bytes": 3314,
+    "bundled_path": "inputs/011_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_fifo_boundary_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "d0cec45dc0a9b1c069e93249e55a0b4b72e3985486c3543f293ab44fe1e7ba60",
+    "bytes": 1428505,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_fifo_boundary_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "c76482557eb82b6542f988f512b9d258810d5a16499421be3cb7ed6c7a470553",
+    "bytes": 3314,
+    "bundled_path": "inputs/013_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_fifo_boundary_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "9709bb366ab9c671a129c3a80f3d392f69f364a489d3c1f07705a5e8fd2d80ef",
+    "bytes": 1428634,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_fifo_boundary_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "dd168547d36d7508e369729f3a2aa5464d7f0091624503051b4c864807234aed",
+    "bytes": 3314,
+    "bundled_path": "inputs/015_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_fifo_boundary_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "40cfc4ef355ca099ec2dc31d21fc7acd6f30f44e9258de8506b38f42dd898300",
+    "bytes": 1428675,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "54d8331d109665c7b7c5686b4b8beeb424b5638c4767cef3350cae4c9f0fb481",
+    "bytes": 3262,
+    "bundled_path": "inputs/017_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "c7863a680e77cb3e08bb80a5147f3515c9ee0718509eff6f43d4125b9667f4a0",
+    "bytes": 91324,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "e5166ef229fccd5c99d4793a6d6573f1616a1f0528d120d8529e90e596402834",
+    "bytes": 3262,
+    "bundled_path": "inputs/019_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "fe0c8f25c66bc3ed3fd228bb3d18fe8077e9e406d9c597bce3754ff279995524",
+    "bytes": 91324,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "9b95c493077daf9ee2677f9c068a316acc0359ad8273fd32bb3d17fdb7d3b718",
+    "bytes": 3262,
+    "bundled_path": "inputs/021_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "bdb683db443d13f3e9b2c72a8232a81115b209b3e03114645b451d523340b169",
+    "bytes": 91324,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_reset_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "bc9c88c50e22fcda054b1b34bb526f78b46e8b56454e18587ffcdce9220cecd7",
+    "bytes": 3257,
+    "bundled_path": "inputs/023_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_reset_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "791038749bd2de5714fadcfe561414afd6a9a1a7f9bd1e933d65a5d8b9dc2275",
+    "bytes": 55831,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_reset_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "b3443d32da88ac4a32c44966a0797906cc293671e0a871f87b1f7dc2f30b4232",
+    "bytes": 3257,
+    "bundled_path": "inputs/025_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_reset_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "cdec9f378da5294a061435f6b1ad54bfd59021b341234af3fdb3db597038f246",
+    "bytes": 55831,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_reset_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "674b83ac20812340a1c27e857ddaf0bb78501a4482c244d689e5cf8d74cc24cf",
+    "bytes": 3257,
+    "bundled_path": "inputs/027_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_reset_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "2999ec81a738e9ef222e0fa0ea2b72b576ef13e693cff482aaa976c2fdccaf54",
+    "bytes": 55831,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_tx_overflow_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "392b6edffc39fa0d94649f8f39f61fbe71aaf5380f9b004d726f01aa3bdd4fa0",
+    "bytes": 3302,
+    "bundled_path": "inputs/029_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_tx_overflow_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "47ccde136dca536f07d6c160b9240f8e57cf1fc9f2c571427bb8cc7c3c409de0",
+    "bytes": 1980762,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_tx_overflow_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "5d26fc8a54734756b0b9184cdbbc428566d69b7a6e39ce37e7952782237c1dfc",
+    "bytes": 3302,
+    "bundled_path": "inputs/031_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_tx_overflow_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "a90a7837f45153aa70e03951e718fba1d1cf3eae8ce8eae03b777f7b4d95120a",
+    "bytes": 1980762,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_tx_overflow_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "cbd11f7beec63e8cb36009155eddba4f147639451a9c6a66eb798dc0e651c523",
+    "bytes": 3302,
+    "bundled_path": "inputs/033_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_tx_overflow_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "e5c575888de38437a43cbbdd04130938b6c96ef917e0b7fa68b4ef554dd74e62",
+    "bytes": 1980762,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_retention_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "9e100907cdd7cb3274c3caa12a69a7c1462352f6652eb306dd33bdcb6006b3b0",
+    "bytes": 3300,
+    "bundled_path": "inputs/035_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_retention_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "cea53927470369f8940801b77077e372cd51c3087daf9ebd5f1d254c3920ef20",
+    "bytes": 423471,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_retention_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "2bb2cfecef9fca8d2cda46f3d36f823ebb44454fe36a189e8c1919843c446cba",
+    "bytes": 3300,
+    "bundled_path": "inputs/037_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_retention_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "140dbca165930f11e9886b27edecaea8bd19171f52c1895e04ee06abf76de96b",
+    "bytes": 423471,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_retention_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "ade9f18268d76cc18f70ea5c84285342ec3e0d72dad46222bc627a70b122710d",
+    "bytes": 3300,
+    "bundled_path": "inputs/039_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_retention_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "332fcef4cd1b6784a389d6f9484dbabd9dae51424850b1bc6650a999fdef8138",
+    "bytes": 423471,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_empty_read_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "ea885afaa1f17a382e440e57439acef6b07b6512a3e5204b394fd7e598ad8ee4",
+    "bytes": 3287,
+    "bundled_path": "inputs/041_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_empty_read_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "8b38667fb3194276a2034c257db7709b6f6accbd7692d4a5ecd8d807f6ceb9c0",
+    "bytes": 85804,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_empty_read_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "857da835fe2c168ff26665f32d7c6fac5f061b7bd28ccc7ccb4f961009b1ff9e",
+    "bytes": 3287,
+    "bundled_path": "inputs/043_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_empty_read_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "3f9b7d3e790b4e577eacf7b03801f320ce681f706003cabff2e81e760f4d6292",
+    "bytes": 85804,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_empty_read_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "b12fe051f354e2c4f80aaa6f750b7319ca8010fe5b70421e7dda328a9c304a67",
+    "bytes": 3287,
+    "bundled_path": "inputs/045_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_empty_read_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "ceb4239806129b4b5f80009944482e1c9a450fc7ddbe069e76c99d12c0650d05",
+    "bytes": 85804,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_address_mirror_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "c8aa2b91cd40d2f8ca079e1cf0559651f335a4eaa73a3809b2492afcaef7ba2e",
+    "bytes": 3302,
+    "bundled_path": "inputs/047_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_address_mirror_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "d1b91af2a2d92a99b96e07ae72170931b30e585a5091bf1edb0e07dfeb87b69f",
+    "bytes": 71507,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_address_mirror_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "8604235ae41209eff19f75c7ed4eae8f8dd49efb44edce08fb7f8cf104e99c41",
+    "bytes": 3302,
+    "bundled_path": "inputs/049_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_address_mirror_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "21b3d9a3c8099ceca4be788f9dabf0a587319d4bf857228fea37d6774b294c0e",
+    "bytes": 71507,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_address_mirror_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "806a66313057d1a8c9cfe445af1c058963e729b84165db16d451e47496958265",
+    "bytes": 3302,
+    "bundled_path": "inputs/051_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_address_mirror_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "5526cabc179c745bec6890f94297cca33ac3ca29a68f295d6277c09d41c0fab9",
+    "bytes": 71507,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_parity_requirement_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "c36b59fb488f4ea16418da1b7eb9ecf43914b70e03296cc1542240e28191f2e0",
+    "bytes": 3323,
+    "bundled_path": "inputs/053_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_parity_requirement_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "249b9f3bc658884017028468372839b952178f3a68760cd4906891c43d34ba79",
+    "bytes": 70057,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_parity_requirement_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "b4c5758a1cb8f1fa8cf71e80a56f1a6398dce9af725496c6d7e1d3e6926a9841",
+    "bytes": 3323,
+    "bundled_path": "inputs/055_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_parity_requirement_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "ea50756e2b232061b7f7c831fb6a68d55a94ada0cc51365543d8ed1057f99c3c",
+    "bytes": 70057,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_parity_requirement_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "5d9de2b1c20435418cecf6e5bd8ab81ae82482a06c22e72945f4f6b63fe11d84",
+    "bytes": 3323,
+    "bundled_path": "inputs/057_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_parity_requirement_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "d1c47d45451caef2e7e4ccd30224b0d7aa7009ec72a87e74fa423c12d31daa75",
+    "bytes": 70057,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_framing_requirement_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "d7f91d7b5e8cc0af1aa69c3efa7dd8eba96f6e863258908fac850db9f33df2b0",
+    "bytes": 3327,
+    "bundled_path": "inputs/059_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_framing_requirement_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "60a23782006dddfe458bac43e8a00e371d29b348faab5294870e257a8df152b9",
+    "bytes": 64015,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_framing_requirement_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "0f74c6f700943e37fd04985380a52c0d6baed690590233b9e9bea7b181810aad",
+    "bytes": 3327,
+    "bundled_path": "inputs/061_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_framing_requirement_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "b7e3946f86612c1fd11cd69bb545a015cd63a6fab889bf4f784b336531db3532",
+    "bytes": 64015,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_framing_requirement_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "79ac79af8531cb8fcffddd75a82e8b08fc06f861bf31dbd470c474de14ca9464",
+    "bytes": 3326,
+    "bundled_path": "inputs/063_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_framing_requirement_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "9d34bbd3a3a0abc311184d2d7fa163aa8edbb82c4f4156ca7137719f99f60468",
+    "bytes": 64015,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_association_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "960dc599375d9aff8ac766cf3b93a224039bdfeca1cf4f6acb87e74366baef1c",
+    "bytes": 3322,
+    "bundled_path": "inputs/065_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_association_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "f5af75f38d722c87389c541661b4294955ddcd4e46b61bd743ad34640e5f6bae",
+    "bytes": 111410,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_association_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "d5ea1a6465195167d4e8b4a7873132d7dceba0010abb5a2d133d49c0667133fd",
+    "bytes": 3322,
+    "bundled_path": "inputs/067_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_association_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "76fa8f233336f56e31b6d88adb7d5f481db242e9f2c3318c48fcb2b4592a35cc",
+    "bytes": 111410,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_association_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "d573326987c5344479dee559035cdc5e88742a3b257ba8c80cf813338e971d39",
+    "bytes": 3322,
+    "bundled_path": "inputs/069_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_error_association_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "0e7e0d5386961a1cae8a19352b5369c8bbe1c8d648850d9ad4aa4b211074b306",
+    "bytes": 111410,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "b51153523cfe0fbfc5e6504ae41f860b28058e33f54a1ebb1b8901ffe122f67c",
+    "bytes": 3260,
+    "bundled_path": "inputs/071_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "15bc7aad6206c5bb5fe2a6cee60f87dc04d541e059133f6d942d7942999db671",
+    "bytes": 892458,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "2d33465391e88d88e79b302f7f814dd44a3af468bad8e852a735902ad95b1c20",
+    "bytes": 3260,
+    "bundled_path": "inputs/073_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "2b9f7de6771e810090148458443abe46e94d6941cc4ecebedab1e4caa2184fed",
+    "bytes": 892458,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "5ecde2773c777db9acd15eeb2139c0dea6ed6e36121a4d29cf3b69efdbe0d888",
+    "bytes": 3260,
+    "bundled_path": "inputs/075_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "05e6e65cb47ff025a25f292f21f280f81cfde450850010630bf9f90a604baf29",
+    "bytes": 892458,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_requirement_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "9eca28d4d91bfbfd1e29ace1fba1226b58c4aacb74ec1a66e4c80544dcdb7363",
+    "bytes": 3320,
+    "bundled_path": "inputs/077_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_requirement_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "15bc7aad6206c5bb5fe2a6cee60f87dc04d541e059133f6d942d7942999db671",
+    "bytes": 892458,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_requirement_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "215c3d28d1e71a1dfe51dc9e458ccac6f948e04c7aab2587850ffe1db451dea2",
+    "bytes": 3320,
+    "bundled_path": "inputs/079_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_requirement_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "2b9f7de6771e810090148458443abe46e94d6941cc4ecebedab1e4caa2184fed",
+    "bytes": 892458,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_requirement_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "3c367dc135a843efd4f9e498f19818cf774442e134ec5e0bab1b65a3cc583613",
+    "bytes": 3320,
+    "bundled_path": "inputs/081_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_irq_requirement_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "05e6e65cb47ff025a25f292f21f280f81cfde450850010630bf9f90a604baf29",
+    "bytes": 892458,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_random_stress_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "9abaf616decd9ee636c3cc20e8de002c0b3bcf6dde8db343ca3c3776d923863b",
+    "bytes": 6324,
+    "bundled_path": "inputs/083_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_random_stress_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "e97d08516b16d23a0d58aad9eb02b7523286740ba7d242945aba63333de5c3bd",
+    "bytes": 6892183,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_random_stress_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "51b9bc6ea3b23c343178d66f096af5743202cdb638b9c990487abf8f6cb6c41e",
+    "bytes": 6332,
+    "bundled_path": "inputs/085_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_random_stress_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "2b30fc80d70782deaa0fc827a8a2aa19ed9046ed6a93ecf0fd012c0ed4aa8300",
+    "bytes": 7905047,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_random_stress_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "ccdd6f296fba12cf1fc99d32e916fb53a026b16449eb92cb4d8f0c0a97a49836",
+    "bytes": 6324,
+    "bundled_path": "inputs/087_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_random_stress_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "203ab9000a44124a4dc0e1ccdabdcef9d4657033c52cc598d6f75d8346e8e54e",
+    "bytes": 6411661,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_baud_sweep_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "8a0aaf2dfade0cfedb41347459fbab21948bd32f3e743ab9c0e35119302d4d3e",
+    "bytes": 3296,
+    "bundled_path": "inputs/089_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_baud_sweep_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "ee2cccc3e1d1ce4e567d72a38065b4eea953347de49ecc675895572c779299d4",
+    "bytes": 1881237,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_baud_sweep_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "2015f2cd18bc932d571ed9a28f97b510c9907067707dd1750e19f3fa0f969abc",
+    "bytes": 3296,
+    "bundled_path": "inputs/091_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_baud_sweep_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "9bc64ef7e7ecf6c41d09c54795feb40582c8be5986848b98a096b26138deb48a",
+    "bytes": 1881237,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_baud_sweep_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "6f8d18c52d4a9852be1284714341476e86c2a9a2f11c21adba1d8fce8187a5b1",
+    "bytes": 3296,
+    "bundled_path": "inputs/093_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_baud_sweep_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "8b0ba708b169dcb8efd25e1431cd4594ce6cccae8f93d1730511ffc10ed46b74",
+    "bytes": 1881237,
+    "bundled_path": null
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_glitch_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "3bce656712be1472bb1500f1353f17bde106d49e66b4fcd54f595063c80a49a1",
+    "bytes": 3469,
+    "bundled_path": "inputs/095_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_glitch_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "9f9771c3fe6be2e08c027259e64e5f453c0ac522fa500f3f64cbba7132b9660e",
+    "bytes": 89702,
+    "bundled_path": "inputs/096_waves.vcd"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_glitch_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "676cb72220a1ed836f34eb00c88ba32cc4444209e7d969a906534bcccf01d130",
+    "bytes": 3469,
+    "bundled_path": "inputs/097_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_glitch_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "16ac5f4314075e20b0f2a34ba69fbad95b671dbc48b7fbf72eb245b438871a31",
+    "bytes": 89702,
+    "bundled_path": "inputs/098_waves.vcd"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_glitch_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "8ee86a3aff8d3f4d881fa101e0c8e4ab02507c299913155a5b272f7f46df7efb",
+    "bytes": 3469,
+    "bundled_path": "inputs/099_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_glitch_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "7246d92703f3091de595e5deb47a5f7ae0c67da3a9c4a33945ba39e9f3816bef",
+    "bytes": 89702,
+    "bundled_path": "inputs/100_waves.vcd"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_overload_test_seed_1\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "594ed0726c237d725937ef9658d1633fe7c951c4b1dd27b6413e482e80f31264",
+    "bytes": 3503,
+    "bundled_path": "inputs/101_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_overload_test_seed_1\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "d4f112dcf9894cd796b6c93bd05c27badb2df83b9006ea982e57867aeca6b26c",
+    "bytes": 473020,
+    "bundled_path": "inputs/102_waves.vcd"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_overload_test_seed_2\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "929962272c4fab2a98f8006a68fe406b81aa00e5434cbf312bb36999bfa8b1ef",
+    "bytes": 3503,
+    "bundled_path": "inputs/103_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_overload_test_seed_2\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "be53b17e0aa881a293c690c59dea34afafc9a29c67f11a44fa03b74c8a786ca4",
+    "bytes": 473020,
+    "bundled_path": "inputs/104_waves.vcd"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_overload_test_seed_3\\simulation.log",
+    "role": "simulation_log",
+    "sha256": "3e062cf0643742c8aa822281fb8146b1a709e490a4bccc63482931584952a9d1",
+    "bytes": 3503,
+    "bundled_path": "inputs/105_simulation.log"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\uart_rx_overload_test_seed_3\\waves.vcd",
+    "role": "vcd_waveform",
+    "sha256": "e64db3f35a9054b6f5b7d1cf841cd4d35dc66c54c2552badedc56900e9dde9d2",
+    "bytes": 473020,
+    "bundled_path": "inputs/106_waves.vcd"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\coverage\\coverage_summary.json",
+    "role": "measured_coverage_summary",
+    "sha256": "7206fa081e4fe6492bf6f6bbb2550af3f98af9cdad32dae6125ffd8dce2bbe52",
+    "bytes": 154593,
+    "bundled_path": "inputs/107_coverage_summary.json"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\coverage\\merged.dat",
+    "role": "coverage_merged_database",
+    "sha256": "97decf22bd25c7a9ee6958a91ed67c8c00d703eb2168cb681caf551cb3b9f910",
+    "bytes": 7726526,
+    "bundled_path": "inputs/108_merged.dat"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-release\\coverage\\coverage.info",
+    "role": "coverage_lcov",
+    "sha256": "476cda43fea3be385fb4e5647a398fe9e6cb36c1a633e06f7775e6985edd446d",
+    "bytes": 1496614,
+    "bundled_path": "inputs/109_coverage.info"
+  },
+  {
+    "original_path": "C:\\研究生\\ic项目\\数字前端验证\\apb-uart-uvm\\results\\rx-robustness-source\\third_party\\apb_uart_sv\\manifest.json",
+    "role": "source_manifest",
+    "sha256": "a6771562d41ee3b30fca8b7970b65022061dc0d2845176d045eb85e3170cc709",
+    "bytes": 1519,
+    "bundled_path": "inputs/110_manifest.json"
+  }
+]

@@ -135,6 +135,7 @@
   const runsById=new Map(runs.filter(run=>hasId(run.id)).map(run=>[run.id,run]));
   const suiteTitle = id => text(suitesById.get(id)?.title || id);
   const cdcDemo = !portable && runsById.get("apb_cdc:close_rates");
+  const rxComparison = !portable ? data.rx_coverage_comparison : null;
   const runCase = run => run.clock_case && run.suite_id === "apb_cdc"
     ? `${number(run.clock_case.source_period_ns)} / ${number(run.clock_case.target_period_ns)} ns · 外设偏移 ${number(run.clock_case.target_start_offset_ns)} ns`
     : `seed ${text(run.seed)}`;
@@ -142,7 +143,7 @@
     reg:{runId:"",suite:"",variant:"",test:"",seed:"",status:"",phase:"",query:"",page:1,size:25,sort:"recorded"},
     failureBuckets:{open:false,opened:new Set(),runIds:new Map()},
     coverageId:coverage[0]?.id,coverageMode:"source",coverageFile:"",waveId:waves[0]?.id,waveState:new Map(),waveReturn:null,
-    timingPathsOpen:new Set()};
+    timingPathsOpen:new Set(),rxEvidenceOpen:false};
   let cleanupView=()=>{};
 
   function isReproductionWave(wave) {
@@ -213,7 +214,8 @@
     showRuns({runId:run.id,suite:String(run.suite_id??"__missing__"),variant:String(run.variant??"__missing__"),test:String(run.test??"__missing__"),seed:String(run.seed??"__missing__"),phase:run.phase?String(run.phase):""});
   }
   function showWave(id, eventId = null) {
-    state.waveReturn = {view:state.tab, anchor:location.hash === "#cdc" ? "cdc" : null,
+    const route = location.hash.slice(1);
+    state.waveReturn = {view:state.tab, anchor:["cdc","rx-coverage"].includes(route) ? route : null,
       filters:state.tab === "regressions" ? {...state.reg} : null};
     state.waveId = id;
     state.waveFocusEventId = eventId;
@@ -446,6 +448,7 @@
     const debugEntries = [
       failures ? button(`原始 FAIL · ${number(failures)} 次`, showFailures, {className:"link-button"}) : null,
       timeoutWave ? button("APB 超时波形", () => showWave(timeoutWave.id), {className:"link-button"}) : null,
+      rxComparison ? link("RX 覆盖对照", "#rx-coverage") : null,
       core ? button("覆盖缺口", () => {
         state.coverageId = core.id;
         state.coverageMode = "functional";
@@ -782,7 +785,8 @@
         run.log_url ? link("原始日志", run.log_url, {target:"_blank", rel:"noopener"}) : null,
         waveform ? button(cdc ? "查看复位波形" : "查看同次波形", () => showWave(waveform.id), {className:"link-button"}) : null,
         cdc && waveform?.source?.url ? link("原始 VCD", waveform.source.url) : null,
-        run.report_url ? link("原始报告", run.report_url, {target:"_blank", rel:"noopener"}) : null]),
+        run.report_url ? link("原始报告", run.report_url, {target:"_blank", rel:"noopener"}) : null,
+        run.source_url ? link("受测用例源码", run.source_url) : null]),
       cdc ? countersFor(run) : null,
       waveform || (portable && run.vcd_url) ? null : el("p", {className:"plan-wave-status secondary"}, run.waveform_unavailable || "本次运行未归档波形。"),
       diagnostics.length ? el("pre", {className:"plan-log-excerpt", tabIndex:0, "aria-label":"原始日志摘录"}, diagnostics.join("\n")) : null,
@@ -1079,6 +1083,55 @@
     return section;
   }
 
+  function renderRxCoverageComparison() {
+    const baseline = coverage.find(item => item.id === rxComparison.baseline.profile_id);
+    const expanded = coverage.find(item => item.id === rxComparison.expanded.profile_id);
+    if (!baseline || !expanded) return null;
+    const ratioCell = metric => el("td", {},
+      el("strong", {className:"mono"}, metricText(metric)), el("span", {className:"row-secondary"}, percent(metric)));
+    const metrics = [["功能 bins","functional_bins"],["RTL 行 · LCOV","rtl_lines"],["RTL 分支 · LCOV","rtl_branches"]];
+    const comparisonRows = metrics.map(([label, key]) => el("tr", {}, el("th", {scope:"row"}, label),
+      ratioCell(baseline.metrics?.[key]), ratioCell(expanded.metrics?.[key])));
+    const addedRuns = list(rxComparison.added_run_ids).map(id => runsById.get(id)).filter(Boolean);
+    const runRows = addedRuns.map(run => {
+      const wave = originalWaveFor(run);
+      const plan = planByRun.get(run.id);
+      return el("tr", {"data-run-id":run.id},
+        el("td", {}, el("code", {className:"wrap-anywhere"}, run.test), el("span", {className:"row-secondary"}, runCase(run))),
+        el("td", {}, plan ? button(run.raw_status, () => {
+          Object.assign(state.plan, plan, {runId:run.id, failures:false});
+          setView("plan", true);
+        }, {className:"badge badge--pass plan-status-button", "aria-label":`查看 ${run.test} · ${runCase(run)} 的验证项`}) : badge(run.raw_status),
+        el("div", {className:"row-actions"},
+          run.log_url ? link("原始日志", run.log_url, {target:"_blank", rel:"noopener"}) : null,
+          wave ? button("查看同次波形", () => {
+            state.rxEvidenceOpen = true;
+            showWave(wave.id);
+          }, {className:"link-button"}) : null)));
+    });
+    const evidence = el("details", {className:"rx-coverage-evidence"},
+      el("summary", {}, `${number(addedRuns.length)} 次新增执行的日志与波形`),
+      table(["用例 / seed","原始结果与证据"],runRows,{className:"table-scroll compact rx-coverage-runs"}));
+    evidence.open = state.rxEvidenceOpen;
+    evidence.addEventListener("toggle", () => { state.rxEvidenceOpen = evidence.open; });
+    return el("section", {id:"rx-coverage", className:"panel rx-coverage", "aria-labelledby":"rx-coverage-title"},
+      el("h2", {id:"rx-coverage-title"}, "UART RX 覆盖对照"),
+      el("p", {className:"secondary"}, "相同的修复版 RTL，分别使用历史核心矩阵与包含短低脉冲、持续过载的扩展矩阵。"),
+      table(["度量", `历史基线 · ${number(rxComparison.baseline.runs)} 次 PASS`, `RX 扩展 · ${number(rxComparison.expanded.runs)} 次 PASS`],
+        comparisonRows, {className:"table-scroll compact rx-coverage-metrics"}),
+      el("div", {className:"evidence-links"},
+        link("基线原始报告", rxComparison.baseline.report_url),
+        link("扩展原始报告", rxComparison.expanded.report_url),
+        rxComparison.expanded.source_url ? link("扩展受测提交", rxComparison.expanded.source_url) : null,
+        button("查看扩展覆盖明细", () => {
+          state.coverageId = expanded.id;
+          setView("coverage", true, "rx-coverage");
+          const picker = document.querySelector('select[aria-label="选择覆盖报告"]');
+          picker?.focus();
+        }, {className:"link-button"})),
+      evidence);
+  }
+
   function renderCoverage() {
     const profiles=coverage.filter(item=>item&&typeof item==="object");
     if(!profiles.length){root.append(empty("没有覆盖率数据","尚未提供可复核的覆盖率记录。"));return;}
@@ -1086,7 +1139,9 @@
     const picker=makeSelect(profiles.map(item=>({value:String(item.id),label:item.suite_id?`${suiteTitle(item.suite_id)} · ${variantName(item.variant)}`:text(item.title||item.id)})),String(selected.id),value=>{state.coverageId=value;setView("coverage");},{"aria-label":"选择覆盖报告"});
     const profileRuns=runs.filter(run=>run.suite_id===selected.suite_id&&run.variant===selected.variant);
     const passCount=profileRuns.filter(run=>run.raw_status==="PASS").length;
-    const scope=profileRuns.length?`仅合并 ${number(passCount)} 次 PASS${profileRuns.length>passCount?`；其余 ${number(profileRuns.length-passCount)} 次未合并`:""}${selected.suite_id==="uart_ral"?"；RAL 专项与核心分开":""}`:text(selected.scope);
+    const scope=finite(selected.recorded_pass_runs) ? text(selected.scope) : profileRuns.length?`仅合并 ${number(passCount)} 次 PASS${profileRuns.length>passCount?`；其余 ${number(profileRuns.length-passCount)} 次未合并`:""}${selected.suite_id==="uart_ral"?"；RAL 专项与核心分开":""}`:text(selected.scope);
+    const comparison = rxComparison ? renderRxCoverageComparison() : null;
+    if (comparison) root.append(comparison);
     root.append(el("div",{className:"toolbar coverage-scope"},makeField("统计范围",picker),el("p",{className:"inline-note"},scope)));
     const definitions=[
       ["功能 bins · 未加权",selected.metrics?.functional_bins,"","按原生计数和 at_least 阈值；非加权 covergroup 百分比。"],
@@ -1204,7 +1259,14 @@
     const firstSignals=priority.map(name=>wave.signals.find(signal=>signalMatches(signal,name))).filter(Boolean);
     const orderedSignals=firstSignals.concat(wave.signals.filter(signal=>!firstSignals.includes(signal)));
     let ws=state.waveState.get(wave.id);
-    if(!ws){const initial=validRange(wave.default_window)?[Math.max(domain[0],wave.default_window[0]),Math.min(domain[1],wave.default_window[1])]:domain.slice();const window=validRange(initial)?initial:domain.slice();ws={start:window[0],end:window[1],cursor:(window[0]+window[1])/2,selected:new Set(defaults.map(signal=>signal.id)),eventId:null,eventPage:1,eventsInView:true,eventKind:"all",eventQuery:"",density:"compact"};state.waveState.set(wave.id,ws);}
+    if (!ws) {
+      const initial = validRange(wave.default_window) ? [Math.max(domain[0],wave.default_window[0]),Math.min(domain[1],wave.default_window[1])] : domain.slice();
+      const window = validRange(initial) ? initial : domain.slice();
+      const focus = hasId(wave.rx_focus_event_id) ? list(wave.apb_events).find(event => event.id === wave.rx_focus_event_id) : null;
+      ws = {start:window[0],end:window[1],cursor:focus?.end ?? (window[0]+window[1])/2,
+        selected:new Set(defaults.map(signal=>signal.id)),eventId:focus?.id ?? null,eventPage:1,eventsInView:true,eventKind:"all",eventQuery:"",density:"compact"};
+      state.waveState.set(wave.id,ws);
+    }
     if(!["compact","comfortable"].includes(ws.density))ws.density="compact";
     const waveformPanel=el("section",{className:"panel waveform-panel"});
     const picker=makeSelect(waves.map(item=>{
@@ -1360,7 +1422,7 @@
       issueEvents.some(locatable)?button("下一个异常", () => jumpEvent("issue"), {className:"button small"}):null);
     if (!generic) quickActions.append(jumpControls);
     const origin = state.waveReturn;
-    const returnLabel = {overview:"返回总览", plan:"返回验证计划", frontend:"返回实现与 DFT", defects:"返回缺陷对照", regressions:"返回筛选结果"}[origin?.view];
+    const returnLabel = {overview:"返回总览", plan:"返回验证计划", frontend:"返回实现与 DFT", defects:"返回缺陷对照", regressions:"返回筛选结果", coverage:"返回覆盖对照"}[origin?.view];
     if (returnLabel) quickActions.append(button(returnLabel, () => {
       if (origin.filters) Object.assign(state.reg, origin.filters);
       setView(origin.view, true, origin.anchor);
@@ -1587,6 +1649,10 @@
   nav.addEventListener("keydown",event=>{const buttons=[...nav.querySelectorAll("button[data-tab]")],index=buttons.indexOf(document.activeElement);if(index<0)return;let next=null;if(["ArrowDown","ArrowRight"].includes(event.key))next=(index+1)%buttons.length;if(["ArrowUp","ArrowLeft"].includes(event.key))next=(index-1+buttons.length)%buttons.length;if(event.key==="Home")next=0;if(event.key==="End")next=buttons.length-1;if(next!==null){event.preventDefault();buttons[next].focus();}});
   function openLocation(initial=false) {
     const requested = location.hash.slice(1);
+    if (rxComparison && requested === "rx-coverage") {
+      setView("coverage", false, requested);
+      return;
+    }
     if (cdcDemo && (requested === "cdc" || requested === "cdc-reset")) {
       const point = planByRun.get(cdcDemo.id);
       if (point) {

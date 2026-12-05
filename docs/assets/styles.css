@@ -487,6 +487,22 @@
   .coverage-file-metric { grid-template-columns: minmax(0, 1fr); }
   .coverage-file-button { min-height: 32px; }
 }
+.rx-coverage > .secondary { margin: 6px 0 14px; }
+.rx-coverage-metrics table { table-layout: fixed; }
+.rx-coverage-metrics tbody th { text-align: left; }
+.rx-coverage-metrics tbody tr:last-child > * { border-bottom: 0; }
+.rx-coverage-metrics td strong { font-variant-numeric: tabular-nums; }
+.rx-coverage > .evidence-links { align-items: center; }
+.rx-coverage-evidence { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 4px; }
+.rx-coverage-runs .row-actions { min-width: 0; margin-top: 6px; }
+
+@media (max-width: 480px) {
+  .rx-coverage-metrics td, .rx-coverage-metrics th { padding: 8px 6px; font-size: .8125rem; }
+  .rx-coverage-runs table { table-layout: fixed; }
+  .rx-coverage-runs td, .rx-coverage-runs th { padding: 8px; }
+  .rx-coverage-runs .row-actions a, .rx-coverage-runs .link-button { font-size: .8125rem; }
+}
+
 .coverage-measures.coverage-metrics {
   display: block;
   padding: 4px 17px;

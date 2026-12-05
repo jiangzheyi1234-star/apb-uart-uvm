@@ -14,6 +14,8 @@
 | TX 21写接受17、丢弃4及恢复 | tx_overflow | PASS |
 | RX16填满/排空、指针回绕 | fifo_boundary | PASS |
 | RX第17帧在接收器等待、按顺序排出 | rx_retention | PASS |
+| 24 帧持续 RX 过载，保留前 17 帧且排空后恢复 | rx_overload | 3/3 PASS |
+| 短起始位毛刺拒绝、不产生伪中断、合法帧恢复 | rx_glitch | 3/3 PASS |
 | RX非空清空、TX空闲清空 | fifo_boundary | PASS |
 | 空RBR读取、不下溢、后续恢复 | empty_read | PASS |
 | 高位地址镜像、两bank组合 | address_mirror | PASS |
@@ -30,11 +32,11 @@
 
 功能 covergroups 的277个有效统计 bin中，272个命中，剩余5个是无效中断编码的诊断项。只有实际观察到的事件计入；没有创建覆盖率截图来代替数据库。
 
-范围边界：活跃 TX 清FIFO、RX持续超载、热切换配置、波特率误差扫描、短毛刺路径、四态验证、完整16550功能。它们未计入已完成需求。
+RX 新增验收的具体时序和负载边界见 [UART 接收补测](rx_robustness.md)。活跃 TX 清 FIFO、与 APB 读并行的任意 RX 超载、热切换配置、波特率误差扫描、四态验证及完整 16550 功能仍在扩展范围内。
 
 ## 计划与归档运行映射
 
-工作台使用 [`web/dashboard/verification-plan.json`](../web/dashboard/verification-plan.json) 维护机器可读映射，以 `suite_id`、`tests`、`variants` 和 `phases` 关联实际运行。当前 6 组、15 个验证项关联核心两版 90 次、RAL 3 次、独立 APB 15 次及检查器对照 10 次，共 118 个独立 UVM 运行身份，每个身份在计划中关联一次。映射保留各套件和阶段，验证项的运行统计与功能覆盖率分别展示。
+工作台使用 [`web/dashboard/verification-plan.json`](../web/dashboard/verification-plan.json) 维护基础映射，以 `suite_id`、`tests`、`variants` 和 `phases` 关联实际运行。基础计划关联核心两版 90 次、RAL 3 次、独立 APB 15 次及检查器对照 10 次，共 118 个独立 UVM 运行身份。两项 RX 补测由 [RX 计划](../web/dashboard/rx-augmentation-verification-plan.json) 关联六个新增运行身份。映射保留各套件和阶段，验证项的运行统计与功能覆盖率分别展示。
 
 其中 19 条原始 FAIL 包含 12 条上游严格需求、4 条指定边界故障和 3 条 APB 超时负向记录；后两类由独立审计判定 `DETECTED`，原始状态保留。13 条失败运行已有经校验的同次 VCD，含按原 CI SHA-256/字节数补回的 11 份 UART 文件；其余 6 条明确显示未生成或未保留波形的原因。原封存输入、报告和结果不变。
 

@@ -1,0 +1,22 @@
+{
+  "groups": [
+    {
+      "id": "rx_augmentation",
+      "title": "UART RX · 抗干扰与过载",
+      "items": [
+        {
+          "id": "rx_short_glitch",
+          "title": "短低脉冲过滤与恢复",
+          "summary": "在空闲 RX 线上注入短低脉冲，检查不产生可读帧，再发送正常帧并核对接收结果。",
+          "checks": [{"suite_id": "uart_rx_augmentation", "tests": ["uart_rx_glitch_test"], "variants": ["fixed"]}]
+        },
+        {
+          "id": "rx_overload_recovery",
+          "title": "RX 持续过载、排空与恢复",
+          "summary": "接收 FIFO 满后继续送帧，检查保留与丢弃边界、数据顺序和排空后的再次接收。",
+          "checks": [{"suite_id": "uart_rx_augmentation", "tests": ["uart_rx_overload_test"], "variants": ["fixed"]}]
+        }
+      ]
+    }
+  ]
+}

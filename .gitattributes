@@ -8,6 +8,7 @@ docs/protocol/** -text linguist-generated=true
 docs/reproductions/** -text linguist-generated=true
 docs/subsystem/** -text linguist-generated=true
 docs/cdc/** -text linguist-generated=true
+docs/rx_augmentation/** -text linguist-generated=true
 docs/frontend/** -text linguist-generated=true
 docs/frontend_hold/** -text linguist-generated=true
 docs/data/** -text linguist-generated=true

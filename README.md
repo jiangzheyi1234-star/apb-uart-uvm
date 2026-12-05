@@ -17,6 +17,8 @@
 - 离线交互工作台：筛选回归、查看覆盖缺口、缩放真实 VCD、定位 APB 事件，并链接原始日志与源码。
 - 固定工具版本、seed、源码快照及原生覆盖数据库；GitHub Actions 执行真实 UVM 仿真。
 
+RX 起始位毛刺和持续过载补测将修复版核心回归扩展至 **51/51 PASS**。短脉冲拒绝分支已实际命中，RTL 行覆盖率由 **95.57%** 升至 **95.78%**，功能覆盖仍为 **272/277（98.19%）**。新增用例的六份同次日志和 VCD 可在工作台逐条查看。[验证说明](docs/rx_robustness.md) · [覆盖对照](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-coverage)
+
 ### RAM / MBIST 子系统
 
 独立的外设顶层把修复版 UART 和自研 64 × 32 位 RAM / MBIST 控制器连接到同一 APB 地址空间。控制器负责单端口 RAM 的访问仲裁、March C− 序列和首错诊断。运行 `--suite subsystem` 可复用 APB/UART Agent，验证地址边界、自检期间的访问、故障诊断和复位恢复。接口、验证计划和复跑方法见[子系统说明](docs/subsystem.md)。

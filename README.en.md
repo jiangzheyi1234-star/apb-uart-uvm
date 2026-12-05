@@ -17,6 +17,8 @@ A SystemVerilog/UVM verification environment for a pinned PULP APB UART, with in
 - An offline diagnostic workbench with run filters, coverage gaps, interactive real VCD traces, APB-event navigation and original log/source links.
 - Pinned tools, seeds, source snapshots, native coverage databases and real UVM simulation in GitHub Actions.
 
+RX start-bit glitch rejection and sustained overload extend the fixed-RTL core to **51/51 passing runs**. LCOV line coverage moves from **95.57%** to **95.78%**, with **272/277 functional bins** hit. The workbench provides six same-run logs and VCDs for the two new cases. [Test scope and replay](docs/rx_robustness.md) · [Coverage comparison](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-coverage)
+
 ### APB peripheral subsystem
 
 The subsystem places the fixed PULP UART and an original 64 × 32-bit RAM / MBIST controller in one APB address space. The controller owns single-port RAM arbitration, the March C− sequence, and first-failure diagnostics. The `subsystem` UVM suite reuses the APB and UART agents for address, fault, recovery and reset checks. See the [subsystem specification and verification plan](docs/subsystem.md).

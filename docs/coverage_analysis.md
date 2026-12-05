@@ -2,6 +2,8 @@
 
 统计对象为 [完整 CI 45321619200](https://github.com/jiangzheyi1234-star/apb-uart-uvm/actions/runs/45321619200) 中修复版核心回归的 15 场景 × seed 1/2/3，共 45 次 PASS 运行，受测提交 `127f21e0d695cd0e6aa32b46541b158196058679`。数据来自 [发布报告](release/index.html) 中保存的原生合并覆盖数据库及 LCOV；RAL 专项、检查器敏感性实验、独立 APB 协议和上游对照不并入以下分母。
 
+在该基线上增加 RX 起始位毛刺和持续过载两个用例后，扩展核心回归的 51 次运行全部通过，覆盖率增量和同次日志、波形见 [RX 接收补测](rx_robustness.md)。以下保留原 45 次运行的覆盖口径和缺口。
+
 ## 功能覆盖
 
 功能 bins 未加权命中率为 **272/277，98.19%**。每个有效 bin 按其 `at_least` 阈值判断是否命中；这与加权的 SystemVerilog covergroup API 百分比是不同统计口径。
