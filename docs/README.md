@@ -30,6 +30,7 @@
 | [验证结果](validation.md) | 核心/RAL/负向对照的独立统计、工具检查与复跑入口 |
 | [覆盖缺口分析](coverage_analysis.md) | 功能 bins、RTL LCOV 分母与剩余未覆盖项目 |
 | [UART RX 毛刺与过载补测](rx_robustness.md) | 45 次与 51 次核心回归覆盖对比和新增场景逐次日志、波形 |
+| [RX 宽度、相位与并发过载](rx_stress.md) | 起始位采样边界、APB 与 RX 交叠、51 次与 57 次覆盖对比 |
 | [核心与 RAL 报告](release/index.html) | 双 RTL 核心矩阵、RAL、原始日志、数据库和代表性波形 |
 | [RAL 与检查器报告](features/index.html) | RAL 访问计数、四类故障检出与六次正常对照 |
 | [独立 APB 协议报告](protocol/index.html) | 正向、超时负向及恢复对照的原始状态、审计分类和代表性 VCD |

@@ -1,0 +1,101 @@
+{
+  "runs": [
+    51,
+    57
+  ],
+  "binary_sha256": "042a917dd0c5d66e3857786d885165529a120c4d3d3b8f4f6403469d67fb6992",
+  "published_baseline_reproduced": true,
+  "before": {
+    "functional": [
+      272,
+      277
+    ],
+    "rtl": {
+      "lines_hit": 454,
+      "lines_total": 474,
+      "branches_hit": 1671,
+      "branches_total": 2120,
+      "line_percent": 95.78,
+      "branch_percent": 78.82
+    },
+    "uncovered_bins": [
+      [
+        "apb_uart_pkg::apb_uart_coverage::interrupt_cg.receive_threshold.<invalid_pending,auto_0>",
+        "<invalid_pending,auto_0>"
+      ],
+      [
+        "apb_uart_pkg::apb_uart_coverage::interrupt_cg.receive_threshold.<invalid_pending,auto_1>",
+        "<invalid_pending,auto_1>"
+      ],
+      [
+        "apb_uart_pkg::apb_uart_coverage::interrupt_cg.receive_threshold.<invalid_pending,auto_2>",
+        "<invalid_pending,auto_2>"
+      ],
+      [
+        "apb_uart_pkg::apb_uart_coverage::interrupt_cg.receive_threshold.<invalid_pending,auto_3>",
+        "<invalid_pending,auto_3>"
+      ],
+      [
+        "apb_uart_pkg::apb_uart_coverage::interrupt_cg.source.invalid_pending",
+        "invalid_pending"
+      ]
+    ]
+  },
+  "after": {
+    "functional": [
+      272,
+      277
+    ],
+    "rtl": {
+      "lines_hit": 454,
+      "lines_total": 474,
+      "branches_hit": 1671,
+      "branches_total": 2120,
+      "line_percent": 95.78,
+      "branch_percent": 78.82
+    },
+    "uncovered_bins": [
+      [
+        "apb_uart_pkg::apb_uart_coverage::interrupt_cg.receive_threshold.<invalid_pending,auto_0>",
+        "<invalid_pending,auto_0>"
+      ],
+      [
+        "apb_uart_pkg::apb_uart_coverage::interrupt_cg.receive_threshold.<invalid_pending,auto_1>",
+        "<invalid_pending,auto_1>"
+      ],
+      [
+        "apb_uart_pkg::apb_uart_coverage::interrupt_cg.receive_threshold.<invalid_pending,auto_2>",
+        "<invalid_pending,auto_2>"
+      ],
+      [
+        "apb_uart_pkg::apb_uart_coverage::interrupt_cg.receive_threshold.<invalid_pending,auto_3>",
+        "<invalid_pending,auto_3>"
+      ],
+      [
+        "apb_uart_pkg::apb_uart_coverage::interrupt_cg.source.invalid_pending",
+        "invalid_pending"
+      ]
+    ]
+  },
+  "rx_reject_branch_hits": [
+    9,
+    69
+  ],
+  "phase_samples": [
+    {
+      "seed": 1,
+      "accepted": 20,
+      "rejected": 20
+    },
+    {
+      "seed": 2,
+      "accepted": 20,
+      "rejected": 20
+    },
+    {
+      "seed": 3,
+      "accepted": 20,
+      "rejected": 20
+    }
+  ]
+}

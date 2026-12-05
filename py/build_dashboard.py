@@ -9,6 +9,7 @@ separate scopes and denominators.
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_right
 from datetime import datetime, timezone
 import hashlib
 from html import escape
@@ -36,6 +37,8 @@ REQUIREMENTS = {
 }
 RX_AUGMENTATION_TESTS = frozenset({"uart_rx_glitch_test", "uart_rx_overload_test"})
 RX_AUGMENTATION_SUITE = "uart_rx_augmentation"
+RX_STRESS_TESTS = frozenset({"uart_rx_phase_sweep_test", "uart_rx_concurrent_overload_test"})
+RX_STRESS_SUITE = "uart_rx_stress"
 ERROR_IDS = re.compile(r"^\s*(?:#\s*)?UVM_ERROR\b(?!\s*:)[^\r\n]*?\[([^]\r\n]+)\]", re.MULTILINE)
 FAILURE_RECORD = re.compile(r"^\s*(?:#\s*)?UVM_(?:ERROR|FATAL)\b(?!\s*:)")
 
@@ -202,12 +205,25 @@ def core_data(base: Path, root: Path, *, suite_override: str | None = None,
     return rows, coverage, waves, [tool for tool in dict.fromkeys(tools) if tool]
 
 
+def rx_transcript(row: dict, root: Path) -> str:
+    transcript = inside(root, row["log_url"]).read_text(encoding="utf-8")
+    require(f"[UART_UVM_TEST_PASS] {row['test']} completed with scoreboard checks" in transcript,
+            f"RX PASS transcript names a different test: {row['id']}")
+    return transcript
+
+
+def rx_readbacks(row: dict, wave: dict, expected: list[int]) -> list[dict]:
+    reads = [event for event in wave["apb_events"] if event["register"] == "RBR" and event["write"] is False]
+    require(len(reads) == len(expected) and all(event["status"] == "OK" and
+            int(event["read_data"], 16) == value for event, value in zip(reads, expected)),
+            f"RX waveform disagrees with expected RBR order: {row['id']}")
+    return reads
+
+
 def annotate_rx_trace(row: dict, wave: dict, root: Path) -> None:
     """Confirm the logged case and identify its actual APB readback in the VCD."""
-    transcript = inside(root, row["log_url"]).read_text(encoding="utf-8")
+    transcript = rx_transcript(row, root)
     case = row["test"]
-    require(f"[UART_UVM_TEST_PASS] {case} completed with scoreboard checks" in transcript,
-            f"RX PASS transcript names a different test: {row['id']}")
     if case == "uart_rx_glitch_test":
         marker = "[RX_GLITCH_CHECKS]"
         diagnostic = r"Pulse cycles: 1, [0-9]+, [0-9]+\. Recovery byte: a6"
@@ -219,10 +235,7 @@ def annotate_rx_trace(row: dict, wave: dict, root: Path) -> None:
     markers = [line for line in transcript.splitlines() if marker in line and re.search(diagnostic, line, re.IGNORECASE)]
     require(len(markers) == 1,
             f"RX coverage evidence lacks its named diagnostic: {row['id']}")
-    reads = [event for event in wave["apb_events"] if event["register"] == "RBR" and event["write"] is False]
-    require(len(reads) == len(expected) and all(event["status"] == "OK" and
-            int(event["read_data"], 16) == value for event, value in zip(reads, expected)),
-            f"RX waveform disagrees with expected RBR order: {row['id']}")
+    reads = rx_readbacks(row, wave, expected)
     row["diagnostic_excerpt"] = markers
     wave["rx_focus_event_id"] = reads[0]["id"]
     if case == "uart_rx_overload_test":
@@ -232,21 +245,108 @@ def annotate_rx_trace(row: dict, wave: dict, root: Path) -> None:
         wave["default_window"] = wave["range"]
 
 
-def rx_augmentation_data(base: Path, root: Path, rows: list[dict], coverage: list[dict]) -> tuple[list[dict], dict, list[dict], list[dict], dict]:
-    """Open a measured 51-run archive and expose the six new trace identities."""
+def rx_log_records(transcript: str, marker: str, fields: str) -> list[re.Match]:
+    return list(re.finditer(r"^UVM_INFO[^\r\n]*\[" + marker + r"\] " + fields + r"\s*$", transcript, re.MULTILINE))
+
+
+def rx_phase_points(row: dict, wave: dict, transcript: str, rx: list) -> None:
+    markers = rx_log_records(transcript, "RX_PHASE_SAMPLE",
+                             r"bit_cycles=(\d+) phase_ps=(\d+) width_ps=(\d+) low_samples=(\d+) outcome=(ACCEPT|REJECT)")
+    recovery = rx_log_records(transcript, "RX_PHASE_RECOVERY", r"bit_cycles=(\d+) byte=([0-9a-fA-F]{2})")
+    summary = rx_log_records(transcript, "RX_PHASE_SWEEP", r"points=40 accepted=20 rejected=20 recovery=2 compared=22")
+    phases = (1500, 4000, 6500, 9000)
+    clock_ps = 10000
+    periods = (32, 48)
+    grid = {(cycles, phase, cycles * clock_ps // 2 + offset) for cycles in periods for phase in phases
+            for offset in (-5000, 0, 5000, 10000, 15000)}
+    identity = [tuple(map(int, record.groups()[:3])) for record in markers]
+    require(len(identity) == len(grid) and set(identity) == grid and len(summary) == 1 and
+            tuple(int(match[1]) for match in recovery) == periods,
+            f"RX pulse test does not contain the recorded width/phase grid and recovery: {row['id']}")
+    # Anchor the pulse widths and phase offsets to a PCLK edge in the decoded VCD.
+    require(bool(wave["apb_events"]), f"RX pulse trace has no PCLK reference transaction: {row['id']}")
+    pclk_fall_ps = round(wave["apb_events"][0]["start"] * 1000) - clock_ps // 2
+    pulses = [(round(start * 1000), round(end * 1000)) for (start, level), (end, next_level) in zip(rx, rx[1:])
+              if level == "0" and next_level == "1" and (round(start * 1000) - pclk_fall_ps) % clock_ps in phases]
+    require(len(pulses) == len(markers), f"RX VCD must record all 40 phase-shifted pulses: {row['id']}")
+    points = []
+    for record, (start, end) in zip(markers, pulses):
+        cycles, phase, width, samples = map(int, record.groups()[:4])
+        first_rise = (clock_ps // 2 - phase) % clock_ps
+        actual_samples = (end - start - first_rise + clock_ps - 1) // clock_ps
+        require((start - pclk_fall_ps) % clock_ps == phase and end - start == width and samples == actual_samples and
+                (record[5] == "ACCEPT") == (actual_samples > cycles // 2),
+                f"RX pulse width, phase or sampled outcome disagrees with VCD: {row['id']}")
+        points.append({"bit_cycles": cycles, "phase_ps": phase, "width_ps": width, "low_samples": samples,
+                       "status": record[5], "start_ns": start / 1000, "end_ns": end / 1000})
+    expected = []
+    for record in recovery:
+        cycles = int(record[1])
+        expected.extend(0xFF for point in points if point["bit_cycles"] == cycles and point["status"] == "ACCEPT")
+        expected.append(int(record[2], 16))
+    reads = rx_readbacks(row, wave, expected)
+    row["diagnostic_excerpt"] = [summary[0][0].strip(), *[record[0].strip() for record in recovery]]
+    row["rx_phase_points"] = points
+    wave["rx_focus_event_id"] = reads[0]["id"]
+    wave["default_window"] = [max(0, points[0]["start_ns"] - 50), min(wave["range"][1], reads[0]["end"] + 250)]
+
+
+def rx_concurrent_points(row: dict, wave: dict, transcript: str, rx: list) -> None:
+    overlap = rx_log_records(transcript, "RX_CONCURRENT_OVERLAP",
+                             r"round=(\d+) frame=([0-9a-fA-F]{2}) rbr=([0-9a-fA-F]{2}) rx_start_ns=(\d+) rbr_complete_ns=(\d+) rx_stop_center_ns=(\d+)")
+    summary = rx_log_records(transcript, "RX_CONCURRENT_SUMMARY",
+                             r"pin_frames=26 rbr_checked=22 dropped_expected=4 overlaps=2 recovery=[dD]3")
+    require(len(overlap) == 2 and len(summary) == 1, f"RX concurrency trace lacks the two measured overlaps: {row['id']}")
+    reads = rx_readbacks(row, wave, [*range(0x40, 0x51), *range(0xB1, 0xB5), 0xD3])
+    points = []
+    times = [time for time, _ in rx]
+    for (checked_round, checked_frame, checked_rbr), record in zip(((1, 0xB1, 0x41), (2, 0xB3, 0x43)), overlap):
+        observed_round, frame, rbr = int(record[1]), int(record[2], 16), int(record[3], 16)
+        start, complete, stop = map(int, record.groups()[3:])
+        event = reads[checked_rbr - 0x40]
+        require((observed_round, frame, rbr) == (checked_round, checked_frame, checked_rbr) and
+                event["end"] == complete and start < complete < stop and stop - start == 3040,
+                f"RX overlap log does not match a decoded APB completion: {row['id']}")
+        sampled = [rx[bisect_right(times, start + 480 + i * 320) - 1][1] for i in range(8)]
+        fall = bisect_right(times, start) - 1
+        require(fall > 0 and rx[fall] == [start - 5, "0"] and rx[fall - 1][1] == "1" and
+                rx[bisect_right(times, stop) - 1][1] == "1" and all(value in ("0", "1") for value in sampled) and
+                int("".join(reversed(sampled)), 2) == frame,
+                f"RX overlap window does not match the sampled UART frame: {row['id']}")
+        points.append({"round": checked_round, "frame": record[2], "rbr": record[3], "start_ns": start,
+                       "complete_ns": complete, "stop_ns": stop, "event_id": event["id"]})
+    row["diagnostic_excerpt"] = [record[0].strip() for record in [*overlap, *summary]]
+    row["rx_concurrent_points"] = points
+    wave["rx_focus_event_id"] = points[0]["event_id"]
+    wave["default_window"] = [max(0, points[0]["start_ns"] - 100), min(wave["range"][1], points[0]["stop_ns"] + 100)]
+
+
+def annotate_rx_stress_trace(row: dict, wave: dict, root: Path) -> None:
+    transcript = rx_transcript(row, root)
+    serial = next((signal["events"] for signal in wave["signals"] if signal["id"] == "uart.rx"), [])
+    require(bool(serial), f"RX stress VCD lacks sampled serial RX: {row['id']}")
+    audit = rx_phase_points if row["test"] == "uart_rx_phase_sweep_test" else rx_concurrent_points
+    audit(row, wave, transcript, serial)
+
+
+def rx_campaign_data(base: Path, root: Path, *, baseline_profile_id: str, baseline_report_url: str,
+                     baseline_size: int, suite_id: str, added_tests: frozenset[str]) -> tuple[list[dict], dict, list[dict], list[dict], dict]:
+    """Verify the full expanded matrix while publishing only newly added run rows."""
     inputs = verify_bundle(base, root)
     archived = {entry["path"] for entry in inputs}
-    baseline_rows = [row for row in rows if row["suite_id"] == "uart_core" and row["variant"] == "fixed"]
-    require(len(baseline_rows) == 45 and all(row["raw_status"] == "PASS" for row in baseline_rows),
-            "RX comparison requires the 45 PASS archived fixed UART runs")
+    baseline_report = read_json(inside(root, baseline_report_url))
+    baseline_rows = baseline_report["runs"]
     baseline_identities = {(row["test"], row["seed"]) for row in baseline_rows}
-    added_identities = {(test, seed) for test in RX_AUGMENTATION_TESTS for seed in (1, 2, 3)}
-    full_rows, profiles, waves, _ = core_data(base, root, suite_override=RX_AUGMENTATION_SUITE,
-                                             trace_tests=RX_AUGMENTATION_TESTS)
+    require(baseline_report["status"] == "PASS" and baseline_report["rtl_variant"] == "fixed" and
+            len(baseline_rows) == len(baseline_identities) == baseline_size and all(row["status"] == "PASS" for row in baseline_rows),
+            f"RX comparison requires the {baseline_size} PASS archived fixed UART runs")
+    added_identities = {(test, seed) for test in added_tests for seed in (1, 2, 3)}
+    expanded_size = baseline_size + len(added_identities)
+    full_rows, profiles, waves, _ = core_data(base, root, suite_override=suite_id, trace_tests=added_tests)
     identities = {(row["test"], row["seed"]) for row in full_rows}
-    require(len(full_rows) == len(identities) == 51 and identities == baseline_identities | added_identities and
+    require(len(full_rows) == len(identities) == expanded_size and identities == baseline_identities | added_identities and
             all(row["raw_status"] == "PASS" and row["variant"] == "fixed" for row in full_rows),
-            "RX expanded coverage requires all 51 fixed-RTL test/seed pairs to PASS")
+            f"RX expanded coverage requires all {expanded_size} fixed-RTL test/seed pairs to PASS")
     require(len(profiles) == 1, "RX expanded coverage requires one native coverage profile")
     for row in full_rows:
         require(row["log_url"] in archived and row["report_url"] in archived, "RX report or transcript is missing from the evidence manifest")
@@ -255,15 +355,12 @@ def rx_augmentation_data(base: Path, root: Path, rows: list[dict], coverage: lis
             all(wave["source"]["url"] in archived for wave in waves), "Every added RX run needs its same-run hashed VCD")
     waves_by_run = {wave["run_id"]: wave for wave in waves}
     for row in new_rows:
-        annotate_rx_trace(row, waves_by_run[row["id"]], root)
-    baseline = next((item for item in coverage if item["id"] == "uart_core:fixed"), None)
-    require(baseline is not None, "RX comparison requires archived native coverage for the fixed baseline")
+        audit_trace = annotate_rx_trace if row["test"] in RX_AUGMENTATION_TESTS else annotate_rx_stress_trace
+        audit_trace(row, waves_by_run[row["id"]], root)
     expanded = profiles[0]
     require(all(item["url"] in archived for item in expanded["evidence_urls"]), "RX coverage input is missing from the evidence manifest")
-    baseline_report_url = baseline_rows[0]["report_url"]
     expanded_report_url = full_rows[0]["report_url"]
     require(all(row["report_url"] == expanded_report_url for row in full_rows), "RX comparison expects a single expanded regression report")
-    baseline_report = read_json(inside(root, baseline_report_url))
     expanded_report = read_json(inside(root, expanded_report_url))
 
     def rtl_identity(report):
@@ -272,17 +369,18 @@ def rx_augmentation_data(base: Path, root: Path, rows: list[dict], coverage: lis
 
     expanded_coverage = expanded_report["coverage"]
     native_inputs = {run.get("coverage_file") for run in expanded_report["runs"]}
-    require(expanded_coverage["status"] == "EXPORTED" and len(native_inputs) == 51 and None not in native_inputs and
-            len(expanded_coverage["inputs"]) == 51 and set(expanded_coverage["inputs"]) == native_inputs,
-            "RX expanded native coverage must merge exactly the 51 passing runs")
+    require(expanded_coverage["status"] == "EXPORTED" and len(native_inputs) == expanded_size and None not in native_inputs and
+            len(expanded_coverage["inputs"]) == expanded_size and set(expanded_coverage["inputs"]) == native_inputs,
+            f"RX expanded native coverage must merge exactly the {expanded_size} passing runs")
     baseline_rtl = rtl_identity(baseline_report)
     require(bool(baseline_rtl) and rtl_identity(expanded_report) == baseline_rtl,
             "RX comparison needs byte-identical fixed RTL snapshots")
-    expanded.update(scope="仅合并扩展报告中的 51 次 PASS，包含 45 个原核心测试/seed 组合与 6 次新增 RX 运行。",
+    inherited = "原核心" if suite_id == RX_AUGMENTATION_SUITE else "前一轮"
+    expanded.update(scope=f"仅合并扩展报告中的 {expanded_size} 次 PASS，包含 {baseline_size} 个{inherited}测试/seed 组合与 {len(new_rows)} 次新增 RX 运行。",
                     note="覆盖分母按本次原生数据库记录。新增 RX 运行在回归表中单独列出，原核心归档保持可查。",
                     recorded_pass_runs=len(full_rows))
     comparison = {
-        "baseline": {"profile_id": baseline["id"], "report_url": baseline_report_url, "runs": len(baseline_rows)},
+        "baseline": {"profile_id": baseline_profile_id, "report_url": baseline_report_url, "runs": len(baseline_rows)},
         "expanded": {"profile_id": expanded["id"], "report_url": expanded_report_url, "runs": len(full_rows)},
         "added_run_ids": [row["id"] for row in new_rows],
     }
@@ -653,7 +751,8 @@ def subsystem_data(report_path: Path, output: Path, *, published: bool = False) 
 
 
 def build(root: Path, output: Path, template: Path, version: str, repository: str, commit: str | None = None,
-          subsystem_report: Path | None = None, cdc_report: Path | None = None, *, rx_augmentation_commit: str | None = None) -> dict:
+          subsystem_report: Path | None = None, cdc_report: Path | None = None, *,
+          rx_augmentation_commit: str | None = None, rx_stress_commit: str | None = None) -> dict:
     root, output = root.resolve(), output.resolve()
     ref = commit or "main"
     # Preserve legacy repository/ref handling. New drilldown links must name a
@@ -720,16 +819,34 @@ def build(root: Path, output: Path, template: Path, version: str, repository: st
         data["suites"].append({"id": "apb_cdc", "title": "双时钟 APB", "kind": "protocol",
                                "scope": "Icarus Verilog · 4 组时钟配置", "note": "覆盖传输、从端错误响应与停钟复位恢复。"})
         extra_plan.extend(read_json(template / "cdc-verification-plan.json")["groups"])
-    augmentation_base = root / "rx_augmentation"
-    bundled_augmentation = (augmentation_base / "inputs.json").is_file()
-    if bundled_augmentation:
-        added_rows, added_coverage, added_waves, added_inputs, comparison = rx_augmentation_data(augmentation_base, root, rows, coverage)
-        if rx_augmentation_commit is not None:
-            require(valid_repository and re.fullmatch(r"[a-fA-F0-9]{40}", rx_augmentation_commit) is not None,
-                    "RX augmentation source links require a repository and a full commit SHA")
+    campaigns = (
+        ("rx_augmentation", RX_AUGMENTATION_SUITE, RX_AUGMENTATION_TESTS, "rx_coverage_comparison", 45,
+         "UART RX 扩展", "短低脉冲与持续过载 · 两类场景各三个 seed", rx_augmentation_commit),
+        ("rx_stress", RX_STRESS_SUITE, RX_STRESS_TESTS, "rx_stress_comparison", 51,
+         "UART RX 压力", "起始位宽度 × 相位与并发 APB 排空 · 每类三个 seed", rx_stress_commit),
+    )
+    previous_rx = None
+    has_rx_campaign = False
+    for directory, suite_id, tests, comparison_key, baseline_size, title, scope, revision in campaigns:
+        campaign_base = root / directory
+        if not (campaign_base / "inputs.json").is_file():
+            continue
+        if suite_id == RX_AUGMENTATION_SUITE:
+            baseline_run = next((row for row in rows if row["suite_id"] == "uart_core" and row["variant"] == "fixed"), None)
+            if baseline_run is not None:
+                previous_rx = {"profile_id": "uart_core:fixed", "report_url": baseline_run["report_url"]}
+        require(previous_rx is not None and (baseline_size == 45 or "rx_coverage_comparison" in data) and
+                any(profile["id"] == previous_rx["profile_id"] for profile in coverage),
+                f"{directory} requires the preceding archived RX matrix and native coverage")
+        added_rows, added_coverage, added_waves, added_inputs, comparison = rx_campaign_data(
+            campaign_base, root, baseline_profile_id=previous_rx["profile_id"], baseline_report_url=previous_rx["report_url"],
+            baseline_size=baseline_size, suite_id=suite_id, added_tests=tests)
+        if revision is not None:
+            require(valid_repository and re.fullmatch(r"[a-fA-F0-9]{40}", revision) is not None,
+                    f"{directory} source links require a repository and a full commit SHA")
             rx_repo = f"https://github.com/{repository}"
-            rx_source = f"{rx_repo}/blob/{rx_augmentation_commit}"
-            comparison["expanded"]["source_url"] = f"{rx_repo}/commit/{rx_augmentation_commit}"
+            rx_source = f"{rx_repo}/blob/{revision}"
+            comparison["expanded"]["source_url"] = f"{rx_repo}/commit/{revision}"
             for row in added_rows:
                 row["source_url"] = f"{rx_source}/tb/test/{row['test']}.sv"
             for file in added_coverage.get("code_files", []):
@@ -742,12 +859,14 @@ def build(root: Path, output: Path, template: Path, version: str, repository: st
         coverage.append(added_coverage)
         waves.extend(added_waves)
         inputs.extend(added_inputs)
-        data["rx_coverage_comparison"] = comparison
-        data["suites"].append({"id": RX_AUGMENTATION_SUITE, "title": "UART RX 扩展", "kind": "uart",
-                               "scope": "短低脉冲与持续过载 · 两类场景各三个 seed", "note": "回归表列出六次新增执行；覆盖报告包含完整扩展矩阵。"})
-        extra_plan.extend(read_json(template / "rx-augmentation-verification-plan.json")["groups"])
+        data[comparison_key] = comparison
+        previous_rx = comparison["expanded"]
+        has_rx_campaign = True
+        data["suites"].append({"id": suite_id, "title": title, "kind": "uart", "scope": scope,
+                               "note": "回归表列出六次新增执行；覆盖报告包含完整扩展矩阵。"})
+        extra_plan.extend(read_json(template / (directory.replace("_", "-") + "-verification-plan.json"))["groups"])
         if output != root:
-            shutil.copytree(augmentation_base, output / "rx_augmentation", dirs_exist_ok=True)
+            shutil.copytree(campaign_base, output / directory, dirs_exist_ok=True)
     frontend_base = root / "frontend"
     if (frontend_base / "inputs.json").is_file():
         checks, frontend_waves, frontend_inputs = frontend_data(frontend_base, root)
@@ -766,7 +885,7 @@ def build(root: Path, output: Path, template: Path, version: str, repository: st
         if output != root:
             shutil.copytree(hold_base, output / "frontend_hold", dirs_exist_ok=True)
     if output != root and (subsystem_report is not None or bundled_subsystem or cdc_report is not None
-                           or bundled_cdc or bundled_augmentation or "frontend_checks" in data):
+                           or bundled_cdc or has_rx_campaign or "frontend_checks" in data):
         # Supply every historical artifact referenced by the combined view.
         for directory in ("release", "features", "protocol", "reproductions", "ci"):
             if (root / directory).is_dir():
@@ -822,12 +941,14 @@ def main() -> int:
     parser.add_argument("--subsystem-report", type=Path, help="Optional real subsystem report.json for the combined local workbench")
     parser.add_argument("--cdc-report", type=Path, help="Optional real dual-clock report.json with four raw VCDs")
     parser.add_argument("--rx-augmentation-commit", help="Full source commit SHA for the expanded RX evidence")
+    parser.add_argument("--rx-stress-commit", help="Full source commit SHA for the RX phase and concurrency evidence")
     args = parser.parse_args()
     try:
         output = args.out or (ROOT / "results" / "subsystem_workbench" if args.subsystem_report else
                               ROOT / "results" / "cdc_workbench" if args.cdc_report else ROOT / "docs")
         data = build(args.evidence_root, output, args.template, args.version, args.repository, args.commit,
-                     args.subsystem_report, args.cdc_report, rx_augmentation_commit=args.rx_augmentation_commit)
+                     args.subsystem_report, args.cdc_report, rx_augmentation_commit=args.rx_augmentation_commit,
+                     rx_stress_commit=args.rx_stress_commit)
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(f"DASHBOARD_ERROR: {error}", file=sys.stderr)
         return 1

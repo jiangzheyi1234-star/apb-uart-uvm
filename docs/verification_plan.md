@@ -16,6 +16,8 @@
 | RX第17帧在接收器等待、按顺序排出 | rx_retention | PASS |
 | 24 帧持续 RX 过载，保留前 17 帧且排空后恢复 | rx_overload | 3/3 PASS |
 | 短起始位毛刺拒绝、不产生伪中断、合法帧恢复 | rx_glitch | 3/3 PASS |
+| 两档分频、起始位临界宽度与相位扫描 | rx_phase_sweep | [运行与波形](rx_stress.md) |
+| RX 突发过载、APB 读回与新帧交叠、按序恢复 | rx_concurrent_overload | [运行与波形](rx_stress.md) |
 | RX非空清空、TX空闲清空 | fifo_boundary | PASS |
 | 空RBR读取、不下溢、后续恢复 | empty_read | PASS |
 | 高位地址镜像、两bank组合 | address_mirror | PASS |
@@ -32,7 +34,7 @@
 
 功能 covergroups 的277个有效统计 bin中，272个命中，剩余5个是无效中断编码的诊断项。只有实际观察到的事件计入；没有创建覆盖率截图来代替数据库。
 
-RX 新增验收的具体时序和负载边界见 [UART 接收补测](rx_robustness.md)。活跃 TX 清 FIFO、与 APB 读并行的任意 RX 超载、热切换配置、波特率误差扫描、四态验证及完整 16550 功能仍在扩展范围内。
+RX 的具体时序和负载边界见 [UART 接收补测](rx_robustness.md) 与 [宽度、相位和并发过载](rx_stress.md)。活跃 TX 清 FIFO、任意 APB 排空与入队相位、热切换配置、波特率误差扫描、四态验证及完整 16550 功能仍在扩展范围内。
 
 ## 计划与归档运行映射
 

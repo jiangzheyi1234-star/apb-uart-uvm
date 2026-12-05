@@ -17,7 +17,7 @@ A SystemVerilog/UVM verification environment for a pinned PULP APB UART, with in
 - An offline diagnostic workbench with run filters, coverage gaps, interactive real VCD traces, APB-event navigation and original log/source links.
 - Pinned tools, seeds, source snapshots, native coverage databases and real UVM simulation in GitHub Actions.
 
-RX start-bit glitch rejection and sustained overload extend the fixed-RTL core to **51/51 passing runs**. LCOV line coverage moves from **95.57%** to **95.78%**, with **272/277 functional bins** hit. The workbench provides six same-run logs and VCDs for the two new cases. [Test scope and replay](docs/rx_robustness.md) · [Coverage comparison](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-coverage)
+RX verification extends the fixed-RTL core to **57/57 passing runs**. A width and phase sweep at two baud settings checks 120 start pulses, bringing the rejection branch hit count from 9 to 69. The concurrent overload test checks APB reads inside incoming frames, ordered data retention, and recovery after draining. The workbench links each measured pulse or overlapped read to its same-run VCD. [Test scope and replay](docs/rx_stress.md) · [Coverage comparison and traces](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-coverage)
 
 ### APB peripheral subsystem
 

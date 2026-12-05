@@ -1,0 +1,22 @@
+{
+  "groups": [
+    {
+      "id": "rx_stress",
+      "title": "UART RX · 相位与并发压力",
+      "items": [
+        {
+          "id": "rx_width_phase_sweep",
+          "title": "起始位宽度 × 相位",
+          "summary": "在两种位周期下扫描低脉冲宽度与 PCLK 相位，检查拒收或有效帧读回，并在每组结束后核对正常接收。",
+          "checks": [{"suite_id": "uart_rx_stress", "tests": ["uart_rx_phase_sweep_test"], "variants": ["fixed"]}]
+        },
+        {
+          "id": "rx_overload_concurrent_drain",
+          "title": "RX 过载与并发 APB 排空",
+          "summary": "FIFO 处于过载场景时继续发送，并在两段串行接收窗口中完成 APB 读。核对时间重叠、保留与丢弃边界、有序读回和恢复。",
+          "checks": [{"suite_id": "uart_rx_stress", "tests": ["uart_rx_concurrent_overload_test"], "variants": ["fixed"]}]
+        }
+      ]
+    }
+  ]
+}

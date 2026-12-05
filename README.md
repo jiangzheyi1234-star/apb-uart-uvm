@@ -17,7 +17,7 @@
 - 离线交互工作台：筛选回归、查看覆盖缺口、缩放真实 VCD、定位 APB 事件，并链接原始日志与源码。
 - 固定工具版本、seed、源码快照及原生覆盖数据库；GitHub Actions 执行真实 UVM 仿真。
 
-RX 起始位毛刺和持续过载补测将修复版核心回归扩展至 **51/51 PASS**。短脉冲拒绝分支已实际命中，RTL 行覆盖率由 **95.57%** 升至 **95.78%**，功能覆盖仍为 **272/277（98.19%）**。新增用例的六份同次日志和 VCD 可在工作台逐条查看。[验证说明](docs/rx_robustness.md) · [覆盖对照](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-coverage)
+RX 验证扩展至 **57/57 PASS**。起始位宽度与相位扫描共执行 120 次判定，短脉冲拒绝分支由 9 次增加到 69 次命中。并发过载用例使用被动监视器核对真实帧内的 APB 读取，以及保留顺序和排空后的恢复。工作台可从每个相位点或并发读回跳到同次波形。[验证说明](docs/rx_stress.md) · [覆盖对照与波形](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-coverage)
 
 ### RAM / MBIST 子系统
 

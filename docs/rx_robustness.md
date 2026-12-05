@@ -1,6 +1,6 @@
 # UART 接收毛刺与过载验证
 
-两项测试使用修复版 UART RTL、Verilator 5.054 和 Accellera UVM 2020.3.1。核心回归由 15 个用例扩展到 17 个，仍使用 seed 1、2、3。扩展回归的 51 次运行均通过，其中新增场景各通过 3 次。[覆盖对比与逐次波形](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-coverage) · [原始证据](rx_augmentation/index.html)
+两项测试使用修复版 UART RTL、Verilator 5.054 和 Accellera UVM 2020.3.1。核心回归由 15 个用例扩展到 17 个，仍使用 seed 1、2、3。扩展回归的 51 次运行均通过，其中新增场景各通过 3 次。[历史覆盖对照与逐次波形](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-coverage-history) · [原始证据](rx_augmentation/index.html) · [后续 RX 压力测试](rx_stress.md)
 
 ## 检查与结果
 
