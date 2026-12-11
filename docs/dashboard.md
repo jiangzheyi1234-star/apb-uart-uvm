@@ -200,6 +200,8 @@ python3 py/build_dashboard.py --version main \
 
 最新的 RX 容限矩阵读取 `docs/rx_tolerance/`。选定分频和 seed 后，每个波特率偏差与相位组合可进入同次 VCD，核对起始边沿、帧内位间隔和实际 APB 读回。生成时用 `--rx-tolerance-commit` 指定受测源码。形式化页读取 `docs/rx_formal/`，分别提供有界检查、归纳和并发可达性记录，并链接对应求解日志与见证 VCD。[波特率容限](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-coverage) · [形式化证据](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-formal)
 
+在「回归耗时对照」选定用例和 seed，可打开串行、并行各自的日志和 VCD。总耗时链接到两轮原始计时，覆盖导出耗时取原报告各覆盖工具进程的计时之和。生成时校验 `docs/rx_performance/` 的归档清单、两份测试矩阵、源码与二进制身份、波形和覆盖核对记录。[回归耗时对照](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-performance) · [验证流程图](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#verification-flow)
+
 `docs/rx_stress/` 提供 51→57 次对照。生成工作台时用 `--rx-stress-commit` 指定本轮受测提交。宽度与相位表的每个单元可定位到同次 VCD 的脉冲，APB 并发记录可定位到帧内实际完成的 RBR 事务。45→51 次对照仍可从「短脉冲与过载」进入。[RX 压力验证范围与复跑](rx_stress.md)
 
 协议打包器重读全部 15 份日志，调用与运行审计相同的纯判定函数，核对日志 SHA-256、原始状态、统计及分类；同时校验各阶段报告、源码快照与暂存映射的一致性。它原样复制报告、日志、版本/编译记录，以及 seed 1 的等待、复位中止和超时负向三份代表性 VCD。二进制身份来自执行时记录，跨系统打包不要求 Linux 可执行文件仍存在。

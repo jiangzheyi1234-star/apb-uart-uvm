@@ -58,7 +58,7 @@ python3 py/run_mutation.py --baseline-report results/core/report.json \
   --out results/checker_controls
 ```
 
-每次使用新的输出目录；工具拒绝复用非空目录。暂存工具按字节校验源码并使用 ASCII Linux 编译路径，支持原始 Windows 工作目录包含中文字符。
+每次使用新的输出目录。暂存工具按字节校验源码并使用 ASCII Linux 编译路径，支持原始 Windows 工作目录包含中文字符。Verilator 可用 `--run-jobs 3` 并行执行回归，`--jobs` 控制 C++ 编译并行度。60 组带覆盖和波形的回归总耗时实测从 213.09 s 降至 83.26 s。[在线耗时、同用例日志与波形](https://jiangzheyi1234-star.github.io/apb-uart-uvm/#rx-performance) · [验证流程与复验说明](docs/verification_flow.md)
 
 ### 独立 APB 协议验证
 

@@ -21,8 +21,10 @@ class DashboardInputTests(unittest.TestCase):
     def fixture(self, root, raw_status="PASS"):
         base = root / "release"
         (base / "inputs").mkdir(parents=True)
-        log = ("UVM_INFO @ 1 [SB_COUNTS] TX=1 RX=2 resets=1 max_tx=1 max_rx=1\n"
-               "UVM_INFO @ 1 [UART_UVM_TEST_PASS] done\n"
+        log = ("UVM_INFO @ 0: reporter [RNTST] Running test uart_parity_requirement_test...\n"
+               "UVM_INFO @ 1 [SB_COUNTS] TX=1 RX=2 resets=1 max_tx=1 max_rx=1\n"
+               "UVM_INFO @ 1 [UART_UVM_TEST_PASS] uart_parity_requirement_test completed with scoreboard checks\n"
+               "--- UVM Report Summary ---\n"
                "UVM_WARNING : 2\nUVM_ERROR : 0\nUVM_FATAL : 0\n")
         (base / "inputs/log.txt").write_text(log, encoding="utf-8")
         raw = {"status": raw_status, "simulator": "verilator", "runs": [
@@ -55,6 +57,16 @@ class DashboardInputTests(unittest.TestCase):
             summary["reports"][0]["runs"][0]["scoreboard"]["tx"] = 999
             (base / "summary.json").write_text(json.dumps(summary), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "contradict"):
+                dashboard.core_data(base, root)
+
+    def test_clean_completion_from_a_different_test_cannot_be_published(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            base, _ = self.fixture(root)
+            transcript = base / "inputs/log.txt"
+            transcript.write_text(transcript.read_text(encoding="utf-8").replace(
+                "uart_parity_requirement_test", "uart_smoke_test"), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Stored PASS is contradicted"):
                 dashboard.core_data(base, root)
 
     def test_changed_or_outside_manifest_inputs_are_rejected(self):

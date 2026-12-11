@@ -9,6 +9,7 @@
 | [验证架构](architecture.md) | Agent、独立观测、Scoreboard、FIFO 时序模型、RAL 与复位处理 |
 | [接口与寄存器](registers.md) | 字节地址、DLAB、寄存器副作用、分频与上游行为 |
 | [验证计划](verification_plan.md) | 功能需求、测试场景、检查器及范围边界 |
+| [验证流程图](verification_flow.md) | 从需求到动态回归、形式证明、失败复现和复验 |
 | [上游 RTL 发现](rtl_findings.md) | 源码依据、缺陷及对应严格需求 |
 | [本地 RTL 修复约定](rtl_fixes.md) | 错误标记、中断行为与保留的实现边界 |
 | [RAL 实现](../tb/ral/README.md) | 四寄存器双 map、互斥 frontdoor 与观察式预测 |

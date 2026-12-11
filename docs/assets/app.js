@@ -8,7 +8,7 @@
   const raw = window.UART_DASHBOARD;
   const portable = raw?.mode === "portable";
   const SVG = "http://www.w3.org/2000/svg";
-  const VIEWS = {overview:"验证总览",plan:"验证计划",regressions:"回归记录",frontend:"实现与 DFT",coverage:"覆盖与缺口",waveforms:"波形与总线",architecture:"验证架构",defects:"缺陷对照"};
+  const VIEWS = {overview:"验证总览",plan:"验证计划",regressions:"回归记录",frontend:"实现与 DFT",coverage:"覆盖与缺口",waveforms:"波形与总线",architecture:"架构与流程",defects:"缺陷对照"};
   const missing = "未记录";
   const list = value => Array.isArray(value) ? value : [];
   const finite = value => typeof value === "number" && Number.isFinite(value);
@@ -126,12 +126,14 @@
   const planGroups=list(data.verification_plan?.groups).filter(group=>group&&hasId(group.id)&&list(group.items).length);
   const portableViews = {overview:"验证总览", ...(planGroups.length ? {plan:"验证计划"} : {}),
     regressions:"回归记录", ...(waves.length ? {waveforms:"波形"} : {})};
-  const viewTitles = portable ? portableViews : VIEWS;
+  const rxPerformance = !portable ? data.rx_performance : null;
+  const viewTitles = portable ? portableViews : rxPerformance ? {...VIEWS,"rx-performance":"回归耗时"} : VIEWS;
   const planByRun = new Map();
   for (const group of planGroups) for (const item of list(group.items)) for (const id of list(item?.run_ids)) {
     if (!planByRun.has(id)) planByRun.set(id,{groupId:group.id,itemId:item.id});
   }
   const suitesById=new Map(suites.map(suite=>[suite.id,suite]));
+  const hasVerificationFlow = !portable && planGroups.length > 0 && suitesById.has("uart_core");
   const runsById=new Map(runs.filter(run=>hasId(run.id)).map(run=>[run.id,run]));
   const suiteTitle = id => text(suitesById.get(id)?.title || id);
   const cdcDemo = !portable && runsById.get("apb_cdc:close_rates");
@@ -152,7 +154,8 @@
     failureBuckets:{open:false,opened:new Set(),runIds:new Map()},
     coverageId:coverage[0]?.id,coverageMode:"source",coverageFile:"",waveId:waves[0]?.id,waveState:new Map(),waveReturn:null,
     timingPathsOpen:new Set(),rxEvidenceOpen:new Set(),rxCampaign:rxCampaigns[0]?.route,rxSeed:1,rxBitCycles:32,rxOverlapOpen:false,
-    rxToleranceSeed:1,rxToleranceCycles:32,rxTolerancePayload:0};
+    rxToleranceSeed:1,rxToleranceCycles:32,rxTolerancePayload:0,
+    rxPerformanceTest:"uart_rx_baud_tolerance_test",rxPerformanceSeed:1};
   let cleanupView=()=>{};
 
   function isReproductionWave(wave) {
@@ -198,12 +201,13 @@
     title.textContent=viewTitles[name];
     document.title=`${viewTitles[name]} · ${text(data.project?.title || (portable ? "验证工作台" : "APB UART"))}`;
     nav.querySelectorAll("button[data-tab]").forEach(node=>{
-      if(node.dataset.tab===name||(!portable&&node.dataset.tab==="plan"&&["regressions","frontend"].includes(name)))node.setAttribute("aria-current","page");else node.removeAttribute("aria-current");
+      if(node.dataset.tab===name||(!portable&&node.dataset.tab==="plan"&&["regressions","frontend"].includes(name))||
+        (node.dataset.tab==="architecture"&&name==="rx-performance"))node.setAttribute("aria-current","page");else node.removeAttribute("aria-current");
     });
     const route = anchor || name;
     try { if(location.hash!=="#"+route)history.replaceState(null,"","#"+route); } catch (_) { if(location.hash!=="#"+route)location.hash=route; }
     root.replaceChildren();
-    ({overview:portable ? renderPortableOverview : renderOverview,plan:renderVerificationPlan,regressions:renderRegressions,frontend:renderFrontend,coverage:renderCoverage,waveforms:renderWaveforms,architecture:renderArchitecture,defects:renderDefects})[name]();
+    ({overview:portable ? renderPortableOverview : renderOverview,plan:renderVerificationPlan,regressions:renderRegressions,frontend:renderFrontend,coverage:renderCoverage,waveforms:renderWaveforms,architecture:renderArchitecture,defects:renderDefects,"rx-performance":renderRxPerformance})[name]();
     if(focus) {
       root.focus({preventScroll:true});
       window.scrollTo(0, 0);
@@ -456,10 +460,12 @@
       return run?.suite_id === "apb_protocol" && run.phase === "negative" && run.raw_status === "FAIL";
     });
     const debugEntries = [
+      hasVerificationFlow ? link("验证流程图", "#verification-flow") : null,
       failures ? button(`原始 FAIL · ${number(failures)} 次`, showFailures, {className:"link-button"}) : null,
       timeoutWave ? button("APB 超时波形", () => showWave(timeoutWave.id), {className:"link-button"}) : null,
       rxComparison ? link("RX 覆盖对照", "#rx-coverage") : null,
       rxFormal ? link("RX 形式检查", "#rx-formal") : null,
+      rxPerformance ? link("回归耗时对照", "#rx-performance") : null,
       core ? button("覆盖缺口", () => {
         state.coverageId = core.id;
         state.coverageMode = "functional";
@@ -1285,6 +1291,69 @@
       el("div", {className:"evidence-links"}, link("形式检查原始报告", rxFormal.report_url)));
   }
 
+  function renderRxPerformance() {
+    const {before, after, consistency, cases} = rxPerformance;
+    const sides = [before, after];
+    const ratio = (before.wall_seconds / after.wall_seconds).toFixed(2);
+    const scale = Math.max(before.wall_seconds, after.wall_seconds);
+    const seconds = value => `${number(value)} s`;
+    const phases = [["wall_seconds","总耗时"],["build_seconds","缓存构建"],["coverage_tool_seconds","覆盖率命令合计"]];
+    if (sides.every(side=>finite(side.simulation_seconds))) phases.splice(2,0,["simulation_seconds","仿真阶段"]);
+    const headings = sides.map(side=>el("span", {}, side.label, el("span", {className:"row-secondary"}, `并行度 ${number(side.run_jobs)}`)));
+    const timingRows = phases.map(([key,label]) => el("tr", {"data-phase":key}, el("th",{scope:"row"},label),
+      sides.map((side,index)=>el("td", {}, el("strong", {className:"mono"}, seconds(side[key])),
+        key === "wall_seconds" ? el("div", {className:`rx-performance-bar ${index ? "after" : "before"}`, "aria-hidden":"true"},
+          el("span", {style:{width:`${100 * side[key] / scale}%`}})) : null))));
+    root.append(el("section", {className:"panel rx-performance", id:"rx-performance-results","aria-labelledby":"rx-performance-title"},
+      el("div", {className:"panel-heading"}, el("div", {},
+        el("h2", {id:"rx-performance-title"}, `${number(rxPerformance.testcase_count)} 次固定版回归`),
+        el("p", {}, "两轮使用相同源码快照与已编译二进制。总耗时按墙钟计量，覆盖率耗时为该轮各命令之和。")),
+        el("p", {className:"rx-performance-ratio"}, el("strong", {}, `${ratio}×`), el("span", {}, "串行／并行总耗时比"))),
+      table(["计时项", ...headings],timingRows,{className:"table-scroll compact rx-performance-timing","aria-label":"实测耗时对照"}),
+      el("p", {className:"inline-note rx-performance-equivalence"},
+        `${number(consistency.runs)}/${number(rxPerformance.testcase_count)} 次运行均通过。逐次原生覆盖数据与 VCD 字节一致，合并数据库和 LCOV 一致。`),
+      el("details", {className:"rx-coverage-evidence"}, el("summary", {}, "计时、等价审计与编译身份"),
+        el("div", {className:"evidence-links"}, link("对照报告",rxPerformance.report_url), link("等价审计",rxPerformance.equivalence_url),
+          link("串行计时",before.timing_log), link("并行计时",after.timing_log),
+          link("串行回归报告",before.raw_report), link("并行回归报告",after.raw_report)),
+        el("dl", {className:"detail-list"}, el("dt", {}, "二进制 SHA-256"),el("dd", {className:"mono"},rxPerformance.compiled_binary_sha256),
+          el("dt", {}, "源码快照 SHA-256"),el("dd", {className:"mono"},rxPerformance.source_snapshot_sha256)))));
+
+    const tests = [...new Set(cases.map(item=>item.test))].sort(collator.compare);
+    if (!tests.includes(state.rxPerformanceTest)) state.rxPerformanceTest = tests[0];
+    const evidence = el("div", {className:"rx-performance-case", "aria-live":"polite"});
+    const seedPicker = el("select", {"aria-label":"选择同用例 seed",onChange:event=>{
+      state.rxPerformanceSeed = Number(event.target.value);
+      showCase();
+    }});
+    const testPicker = makeSelect(tests.map(test=>({value:test,label:test})),state.rxPerformanceTest,test=>{
+      state.rxPerformanceTest = test;
+      showSeeds();
+    }, {"aria-label":"选择对照用例"});
+    function showSeeds() {
+      const seeds = cases.filter(item=>item.test===state.rxPerformanceTest).map(item=>item.seed).sort((a,b)=>a-b);
+      if (!seeds.includes(state.rxPerformanceSeed)) state.rxPerformanceSeed = seeds[0];
+      seedPicker.replaceChildren(...seeds.map(seed=>el("option",{value:seed},number(seed))));
+      seedPicker.value = String(state.rxPerformanceSeed);
+      showCase();
+    }
+    function showCase() {
+      const selected = cases.find(item=>item.test===state.rxPerformanceTest&&item.seed===state.rxPerformanceSeed);
+      evidence.replaceChildren(...["before","after"].map(side=>{
+        const result = selected[side];
+        return el("section", {className:"rx-performance-case-side", "data-performance-side":side},
+          el("div", {className:"rx-performance-case-heading"},el("h3",{},rxPerformance[side].label),badge(result.status)),
+          finite(result.elapsed_seconds) ? el("p", {className:"secondary"}, `单次仿真进程 ${seconds(result.elapsed_seconds)}`) : null,
+          el("div", {className:"row-actions"}, link("原始日志",result.log,{target:"_blank",rel:"noopener"}),
+            link("原始 VCD",result.vcd,{target:"_blank",rel:"noopener"})));
+      }));
+    }
+    showSeeds();
+    root.append(panel("同用例、同 seed 的前后证据", "PASS 要求选定用例仅完成一次，之后给出零 ERROR/FATAL 汇总，并生成所请求的覆盖率与波形产物。",
+      el("div", {className:"rx-performance-filters"},makeField("用例",testPicker),makeField("Seed",seedPicker)), evidence,
+      hasVerificationFlow ? el("p", {className:"evidence-links"},link("返回验证流程","#verification-flow")) : null));
+  }
+
   function renderCoverage() {
     const profiles=coverage.filter(item=>item&&typeof item==="object");
     if(!profiles.length){root.append(empty("没有覆盖率数据","尚未提供可复核的覆盖率记录。"));return;}
@@ -1674,7 +1743,52 @@
     if(hasId(state.waveFocusEventId)){const event=allEvents.find(event=>event.id===state.waveFocusEventId);if(event){state.waveFocusEventId=null;focusEvent(event);}}
   }
 
+  function renderVerificationFlow() {
+    const latest = rxCampaigns[0];
+    const rxRuns = latest?.data.expanded.runs;
+    const measured = latest ? latest.data.added_run_ids.reduce((sum,id)=>sum+list(runsById.get(id)?.rx_tolerance_points).length,0) : 0;
+    const formalChecks = list(rxFormal?.runs);
+    const induction = formalChecks.find(check=>check.mode==="induction"&&check.unbounded);
+    const base = formalChecks.find(check=>check.id===induction?.base_run_id);
+    const covers = formalChecks.filter(check=>check.mode==="cover"&&check.status==="PASS"&&check.witness_url).length;
+    const steps = (items) => el("ol", {className:"verification-flow-steps"}, items.map(([label,description,action])=>el("li", {},
+      el("strong", {}, label), el("p", {}, description), action)));
+    const simulation = el("section", {className:"verification-flow-lane", "aria-label":"UVM 动态验证"},
+      el("h3", {}, "UVM 动态验证"),
+      steps([
+        ["驱动场景", "APB Agent 配置和读写，UART Agent 向 RX 注入帧。"],
+        ["独立判定", "APB 与引脚 Monitor 给 Scoreboard 和覆盖率供数，SVA 检查接口。"]
+      ]),
+      el("p", {className:"verification-flow-output"},
+        finite(rxRuns) ? link(`修复版回归 ${number(rxRuns)}/${number(rxRuns)} PASS`, `#${latest.route}`) : link("回归记录", "#regressions"),
+        measured ? el("span", {className:"secondary"}, `${number(measured)} 个波特率扫点`) : null,
+        rxPerformance ? link("回归耗时对照", "#rx-performance") : null));
+    const formal = rxFormal ? el("section", {className:"verification-flow-lane", "aria-label":"RX 形式验证"},
+      el("h3", {}, "RX 形式验证"),
+      steps([
+        ["建立受限模型", "真实 APB 译码与 16 槽 RX FIFO，字节源遵守 ready/valid。"],
+        ["检查读出顺序", "核对已接受的字节按序读出，每次非空 RBR 读退队一个字节。"]
+      ]),
+      el("p", {className:"verification-flow-output"}, link(base ? `${number(base.depth)} 步基例与归纳` : "原始求解状态", "#rx-formal"),
+        covers ? el("span", {className:"secondary"}, `${number(covers)} 份可达性见证`) : null)) : null;
+    const association = uartAssociationCase();
+    return el("section", {id:"verification-flow", className:"panel verification-flow", tabIndex:-1,"aria-labelledby":"verification-flow-title"},
+      el("h2", {id:"verification-flow-title"}, "APB UART 验证流程"),
+      el("div", {className:`verification-flow-entry${formal ? " has-fork" : ""}`}, link("需求与验证计划", "#plan")),
+      el("div", {className:`verification-flow-lanes${formal ? " has-formal" : ""}`}, simulation, formal),
+      el("section", {className:"verification-flow-debug", "aria-label":"失败定位与复验"},
+        el("h3", {}, "失败定位与复验"),
+        steps([
+          ["定位首错", "锁定用例、seed 和 RTL 版本，读同次日志。",
+            runs.some(run=>run.raw_status==="FAIL") ? button("打开原始 FAIL", showFailures, {className:"link-button"}) : null],
+          ["找波形证据", "优先用同次 VCD。缺失时按原配置开 TRACE，保留复现身份。"],
+          ["对照后复跑", "在 APB 完成拍核对 LSR／RBR，修复后复跑同场景与扩展矩阵。",
+            association ? button("看 LSR 实测对照", () => { state.caseIndex=1; setView("overview", true); }, {className:"link-button"}) : null]
+        ])));
+  }
+
   function renderArchitecture() {
+    if(hasVerificationFlow) root.append(renderVerificationFlow());
     intro("组件与数据通路由项目记录提供。节点可通过 Tab 聚焦并打开对应源码；图只表达记录的连接关系。");
     const architecture=data.architecture||{},nodes=list(architecture.nodes),edges=list(architecture.edges);
     if(!nodes.length){root.append(empty("没有架构记录","尚未提供组件节点与源码链接。"));return;}
@@ -1810,6 +1924,13 @@
   nav.addEventListener("keydown",event=>{const buttons=[...nav.querySelectorAll("button[data-tab]")],index=buttons.indexOf(document.activeElement);if(index<0)return;let next=null;if(["ArrowDown","ArrowRight"].includes(event.key))next=(index+1)%buttons.length;if(["ArrowUp","ArrowLeft"].includes(event.key))next=(index-1+buttons.length)%buttons.length;if(event.key==="Home")next=0;if(event.key==="End")next=buttons.length-1;if(next!==null){event.preventDefault();buttons[next].focus();}});
   function openLocation(initial=false) {
     const requested = location.hash.slice(1);
+    if (hasVerificationFlow && requested === "verification-flow") {
+      setView("architecture", false, requested);
+      const flow = document.getElementById("verification-flow");
+      flow?.focus({preventScroll:true});
+      flow?.scrollIntoView?.({block:"start"});
+      return;
+    }
     if (rxFormal && requested === "rx-formal") {
       setView("coverage", false, requested);
       const formal = document.getElementById("rx-formal");

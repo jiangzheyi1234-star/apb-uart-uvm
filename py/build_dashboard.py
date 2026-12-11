@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 import hashlib
 from html import escape
 import json
+import math
 from pathlib import Path
 import re
 import shutil
@@ -560,6 +561,127 @@ def rx_formal_data(base: Path, root: Path) -> tuple[dict, list[dict]]:
             "report_url": href(report_path, root), "sources": sources, "source_normalization": normalization}, inputs
 
 
+def rx_performance_data(base: Path, root: Path) -> tuple[dict, list[dict]]:
+    """Validate the timed same-binary regression pair and its archived evidence."""
+    inputs = verify_bundle(base, root)
+    archived = {item["path"]: item for item in inputs}
+
+    def verified_file(relative: str) -> Path:
+        path = inside(base, relative)
+        require(href(path, root) in archived, f"RX performance file is missing from the manifest: {relative}")
+        return path
+
+    def duration(value, description: str) -> float:
+        require(type(value) in (int, float) and math.isfinite(value) and value >= 0, f"Invalid RX performance duration: {description}")
+        return value
+
+    report_path = verified_file("report.json")
+    report = read_json(report_path)
+    count = report.get("testcase_count")
+    require(type(report.get("schema_version")) is int and report["schema_version"] == 1 and type(count) is int and count == 60,
+            "RX performance requires the complete 60-run fixed UART matrix")
+    compiled_binary = report.get("compiled_binary_sha256")
+    snapshot = report.get("source_snapshot_sha256")
+    require(all(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) for value in (compiled_binary, snapshot)),
+            "RX performance requires recorded binary and source snapshot hashes")
+    consistency = report["consistency"]
+    require(all(type(consistency.get(key)) is int and consistency[key] == count
+                for key in ("runs", "raw_coverage_matches", "raw_vcd_matches")) and
+            consistency.get("merged_database_match") is True and consistency.get("lcov_match") is True,
+            "RX performance equivalence must cover all runs, coverage databases, VCDs and LCOV")
+    normalized = {"schema_version": 1, "testcase_count": count, "compiled_binary_sha256": compiled_binary,
+                  "source_snapshot_sha256": snapshot, "consistency": consistency,
+                  "report_url": href(report_path, root)}
+    side_runs = {}
+    for side in ("before", "after"):
+        phase = report[side]
+        jobs = phase.get("run_jobs")
+        require(isinstance(phase.get("label"), str) and bool(phase["label"].strip()) and type(jobs) is int and jobs > 0,
+                f"Invalid RX performance execution description: {side}")
+        wall = duration(phase.get("wall_seconds"), f"{side} wall time")
+        require(wall > 0, f"RX performance wall time needs a measured positive duration: {side}")
+        values = {"label": phase["label"], "run_jobs": jobs, "wall_seconds": wall}
+        for name in ("build_seconds", "coverage_tool_seconds", "simulation_seconds"):
+            if name == "simulation_seconds" and name not in phase:
+                continue
+            values[name] = duration(phase.get(name), f"{side} {name}")
+            require(values[name] <= wall, f"RX performance phase exceeds the measured wall time: {side} {name}")
+        path = verified_file(phase["raw_report"])
+        raw = read_json(path)
+        raw_runs = raw["runs"]
+        identities = {(row["test"], row["seed"]): row for row in raw_runs}
+        require(raw.get("status") == "PASS" and raw.get("rtl_variant") == "fixed" and raw.get("run_jobs", 1) == jobs and
+                raw["compiled_binary"]["sha256"] == compiled_binary and raw["source_manifest"]["snapshot_sha256"] == snapshot and
+                len(identities) == len(raw_runs) == count and all(row["status"] == "PASS" for row in raw_runs),
+                f"RX performance execution identity disagrees with its archived matrix: {side}")
+        for field, commands in (("build_seconds", raw["build"]), ("coverage_tool_seconds", raw["coverage"]["commands"])):
+            actual = sum(duration(item["elapsed_seconds"], field) for item in commands)
+            require(math.isclose(values[field], actual, rel_tol=0, abs_tol=0.001), f"RX performance phase time disagrees with its archived commands: {side} {field}")
+        side_runs[side] = identities
+        values["raw_report"] = href(path, root)
+        path = verified_file(phase["timing_log"])
+        timing = read_json(path)
+        require(timing.get("returncode") == 0 and duration(timing.get("wall_seconds"), f"{side} timing log") == wall,
+                f"RX performance wall time disagrees with the archived measurement: {side}")
+        values["timing_log"] = href(path, root)
+        normalized[side] = values
+    require(normalized["before"]["run_jobs"] == 1 and normalized["after"]["run_jobs"] > 1,
+            "RX performance comparison expects a serial and a parallel execution")
+    path = verified_file(report["equivalence_url"])
+    normalized["equivalence_url"] = href(path, root)
+    equivalence = read_json(path)
+    audited_runs = {}
+    for case in equivalence["matrix"]:
+        pair = (case["test"], case["seed"])
+        require(pair not in audited_runs and all(isinstance(case["before"].get(key), str) and
+                re.fullmatch(r"[0-9a-f]{64}", case["before"][key]) and case["before"][key] == case["after"].get(key)
+                for key in ("coverage_dat_sha256", "vcd_sha256")), f"RX performance equivalence disagrees at case: {pair}")
+        audited_runs[pair] = case["before"]["vcd_sha256"]
+    require(len(audited_runs) == count, "RX performance equivalence must identify the full case and seed matrix")
+    for metric in ("merged_database", "lcov"):
+        audit = equivalence["merged"][metric]
+        record = archived[href(verified_file(audit["url"]), root)]
+        require(record["sha256"] == audit["before_sha256"] == audit["after_sha256"],
+                f"RX performance merged evidence does not match both executions: {metric}")
+    cases = []
+    pairs = set()
+    case_paths = set()
+    for case in report["cases"]:
+        test, seed = case.get("test"), case.get("seed")
+        pair = (test, seed)
+        require(isinstance(test, str) and bool(test.strip()) and type(seed) is int and seed > 0 and pair not in pairs,
+                "Invalid or duplicated RX performance case identity")
+        pairs.add(pair)
+        entry = {"test": test, "seed": seed}
+        for side in ("before", "after"):
+            item = case[side]
+            require(item.get("status") == "PASS", f"RX performance case did not pass: {side} {pair}")
+            log = verified_file(item["log"])
+            transcript = log.read_text(encoding="utf-8")
+            original = side_runs[side].get(pair)
+            require(original is not None, f"RX performance case is missing from the raw matrix: {side} {pair}")
+            outcome = classify_log(transcript, original["returncode"], original["timed_out"], expected_test=test)
+            require(outcome.status == "PASS", f"RX performance transcript disagrees with the selected case: {side} {pair}: {outcome.reason}")
+            vcd = href(verified_file(item["vcd"]), root)
+            log_path = href(log, root)
+            require(log_path != vcd and not case_paths.intersection((log_path, vcd)),
+                    f"RX performance cases must keep separate raw artifact paths: {side} {pair}")
+            case_paths.update((log_path, vcd))
+            require(archived[vcd]["sha256"] == audited_runs.get(pair), f"RX performance VCD differs from the matching equivalence record: {side} {pair}")
+            values = {"log": log_path, "vcd": vcd, "status": item["status"]}
+            if "elapsed_seconds" in item:
+                elapsed = duration(item["elapsed_seconds"], f"{side} {pair}")
+                require(elapsed <= normalized[side]["wall_seconds"] and elapsed == original["elapsed_seconds"],
+                        f"RX performance case duration disagrees with its archived execution: {side} {pair}")
+                values["elapsed_seconds"] = elapsed
+            entry[side] = values
+        cases.append(entry)
+    require(len(cases) == count and all(set(runs) == pairs for runs in side_runs.values()),
+            "RX performance case evidence must track the complete before and after matrix")
+    normalized["cases"] = cases
+    return normalized, inputs
+
+
 def control_data(base: Path, root: Path) -> list[dict]:
     data = read_json(base / "summary.json")
     require(data.get("status") == "PASS", "Checker evidence did not pass its independent audit")
@@ -1051,6 +1173,13 @@ def build(root: Path, output: Path, template: Path, version: str, repository: st
         inputs.extend(formal_inputs)
         if output != root:
             shutil.copytree(formal_base, output / "rx_formal", dirs_exist_ok=True)
+    performance_base = root / "rx_performance"
+    bundled_rx_performance = (performance_base / "inputs.json").is_file()
+    if bundled_rx_performance:
+        data["rx_performance"], performance_inputs = rx_performance_data(performance_base, root)
+        inputs.extend(performance_inputs)
+        if output != root:
+            shutil.copytree(performance_base, output / "rx_performance", dirs_exist_ok=True)
     frontend_base = root / "frontend"
     if (frontend_base / "inputs.json").is_file():
         checks, frontend_waves, frontend_inputs = frontend_data(frontend_base, root)
@@ -1069,7 +1198,7 @@ def build(root: Path, output: Path, template: Path, version: str, repository: st
         if output != root:
             shutil.copytree(hold_base, output / "frontend_hold", dirs_exist_ok=True)
     if output != root and (subsystem_report is not None or bundled_subsystem or cdc_report is not None
-                           or bundled_cdc or has_rx_campaign or bundled_rx_formal or "frontend_checks" in data):
+                           or bundled_cdc or has_rx_campaign or bundled_rx_formal or bundled_rx_performance or "frontend_checks" in data):
         # Supply every historical artifact referenced by the combined view.
         for directory in ("release", "features", "protocol", "reproductions", "ci"):
             if (root / directory).is_dir():

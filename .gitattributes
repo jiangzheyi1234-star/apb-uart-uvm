@@ -11,6 +11,7 @@ docs/cdc/** -text linguist-generated=true
 docs/rx_augmentation/** -text linguist-generated=true
 docs/rx_stress/** -text linguist-generated=true
 docs/rx_tolerance/** -text linguist-generated=true
+docs/rx_performance/** -text linguist-generated=true
 docs/rx_formal/** -text linguist-generated=true
 docs/frontend/** -text linguist-generated=true
 docs/frontend_hold/** -text linguist-generated=true
