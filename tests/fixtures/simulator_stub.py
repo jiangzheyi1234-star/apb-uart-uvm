@@ -21,7 +21,8 @@ if args.operation == "compile":
         raise SystemExit(1)
     print("Fixture compile succeeded")
 else:
-    print("UVM_INFO @ 100 [UART_UVM_TEST_PASS] Fixture scoreboard drained")
+    print(f"UVM_INFO @ 0: reporter [RNTST] Running test {args.test}...")
+    print(f"UVM_INFO @ 100 [UART_UVM_TEST_PASS] {args.test} completed with scoreboard checks")
     if args.result != "truncated":
         if args.result == "fail":
             print("UVM_ERROR @ 110 [COMPARE] Fixture data mismatch")

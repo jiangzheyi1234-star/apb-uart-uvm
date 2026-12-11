@@ -9,6 +9,7 @@ Only Python's standard library is needed.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 import hashlib
@@ -19,6 +20,7 @@ import re
 import shutil
 import subprocess
 import sys
+from threading import Event
 import time
 
 
@@ -70,15 +72,16 @@ class ProcessResult:
 
 
 def classify_log(text: str, returncode: int | None, timed_out: bool = False,
-                 pass_marker: str = "UART_UVM_TEST_PASS") -> Outcome:
+                 pass_marker: str = "UART_UVM_TEST_PASS", *, expected_test: str | None = None) -> Outcome:
     """Reject empty, truncated, simulator-error and false-success transcripts."""
     counts: dict[str, int | None] = {}
+    severity_records = []
     for severity in ("ERROR", "FATAL"):
-        matches = re.findall(
-            rf"^\s*(?:#\s*)?UVM_{severity}\s*:\s*(\d+)\s*$", text, re.MULTILINE
-        )
+        matches = list(re.finditer(rf"^[ \t]*(?:#[ \t]*)?UVM_{severity}[ \t]*:[ \t]*(\d+)[ \t]*\r?$",
+                                   text, re.MULTILINE))
         # Every summary must be clean, including a repeated/earlier summary.
-        counts[severity] = max(map(int, matches)) if matches else None
+        counts[severity] = max(int(match[1]) for match in matches) if matches else None
+        severity_records.append(matches)
     errors, fatals = counts["ERROR"], counts["FATAL"]
     if timed_out:
         return Outcome("TIMEOUT", "Simulator exceeded the wall-clock timeout", errors, fatals)
@@ -90,13 +93,31 @@ def classify_log(text: str, returncode: int | None, timed_out: bool = False,
         return Outcome("FAIL", "UVM reported an error or fatal", errors, fatals)
     if errors is None or fatals is None:
         return Outcome("FAIL", "Missing complete UVM severity summary", errors, fatals)
-    completion = re.compile(r"^\s*(?:#\s*)?UVM_INFO\b[^\r\n]*\[" + re.escape(pass_marker) + r"\]", re.MULTILINE)
-    if not completion.search(text):
+    uvm_info = r"^[ \t]*(?:#[ \t]*)?UVM_INFO\b[^\r\n]*?"
+    if expected_test is not None:
+        # The report ID is the first bracket on the message side of the UVM
+        # timestamp. A marker quoted inside another reporter's text is not it.
+        uvm_info += r"@[ \t]*\d+(?:\.\d+)?[^\[\r\n]*"
+    uvm_info += r"\["
+    completion = list(re.finditer(uvm_info + re.escape(pass_marker) + r"\]([^\r\n]*)", text, re.MULTILINE))
+    if not completion:
         return Outcome("FAIL", f"Missing completion marker {pass_marker}", errors, fatals)
+    if expected_test is not None:
+        starts = list(re.finditer(uvm_info + r"RNTST\]([^\r\n]*)", text, re.MULTILINE))
+        if (len(completion) != 1 or completion[0][1].split(maxsplit=1)[:1] != [expected_test]
+                or len(starts) != 1 or starts[0][1].strip() != f"Running test {expected_test}..."
+                or starts[0].start() >= completion[0].start()):
+            return Outcome("FAIL", f"Expected one start and completion for selected test {expected_test}", errors, fatals)
+        headers = list(re.finditer(r"^[ \t]*(?:#[ \t]*)?--- UVM Report Summary ---[ \t]*\r?$", text, re.MULTILINE))
+        if (len(headers) != 1 or completion[0].start() >= headers[0].start()
+                or any(len(matches) != 1 or matches[0].start() <= headers[0].start()
+                       for matches in severity_records)):
+            return Outcome("FAIL", "Missing a unique UVM severity summary after test completion", errors, fatals)
     return Outcome("PASS", "Completion marker observed; UVM error/fatal counts are zero", errors, fatals)
 
 
-def run_process(command: list[str], cwd: Path, log: Path, timeout: float) -> ProcessResult:
+def run_process(command: list[str], cwd: Path, log: Path, timeout: float, *,
+                cancel: Event | None = None) -> ProcessResult:
     """Keep shell=False so test names, paths and seeds cannot become shell code."""
     start = time.monotonic()
     timed_out = False
@@ -112,8 +133,22 @@ def run_process(command: list[str], cwd: Path, log: Path, timeout: float) -> Pro
             creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0,
         )
         try:
-            returncode = process.wait(timeout=timeout)
-        except (subprocess.TimeoutExpired, KeyboardInterrupt) as error:
+            if cancel is None:
+                returncode = process.wait(timeout=timeout)
+            else:
+                deadline = time.monotonic() + timeout
+                while not cancel.is_set():
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise subprocess.TimeoutExpired(command, timeout)
+                    try:
+                        returncode = process.wait(timeout=min(remaining, 0.2))
+                        break
+                    except subprocess.TimeoutExpired:
+                        continue
+                else:
+                    raise InterruptedError("Parallel simulation cancelled")
+        except (subprocess.TimeoutExpired, KeyboardInterrupt, InterruptedError) as error:
             timed_out = isinstance(error, subprocess.TimeoutExpired)
             # Simulators may launch worker children; kill the process tree.
             if os.name == "nt":
@@ -130,9 +165,67 @@ def run_process(command: list[str], cwd: Path, log: Path, timeout: float) -> Pro
             if process.poll() is None:
                 process.kill()
             returncode = process.wait()
-            if isinstance(error, KeyboardInterrupt):
+            if not timed_out:
                 raise
     return ProcessResult(command, returncode, timed_out, round(time.monotonic() - start, 3), str(log))
+
+
+def run_case(args: argparse.Namespace, run: dict, cancel: Event | None = None) -> dict:
+    if cancel is not None and cancel.is_set():
+        raise InterruptedError("Parallel simulation cancelled")
+    directory = Path(run["directory"])
+    directory.mkdir()
+    log = directory / "simulation.log"
+    process = (run_process(run["command"], directory, log, args.timeout) if cancel is None else
+               run_process(run["command"], directory, log, args.timeout, cancel=cancel))
+    outcome = classify_log(read_log(process.log), process.returncode, process.timed_out,
+                           SUITE_PASS_MARKERS[args.suite], expected_test=run["test"])
+    result = {"test": run["test"], "seed": run["seed"], **asdict(process), **asdict(outcome)}
+    missing_artifacts = []
+    for key in ("coverage_file", "waveform_file"):
+        requested = run.get(key)
+        result[key] = None
+        if not requested:
+            continue
+        path = Path(requested)
+        if key == "coverage_file" and args.sim == "vcs" and path.is_dir():
+            present = any(entry.is_file() and entry.stat().st_size for entry in path.rglob("*"))
+        else:
+            present = path.is_file() and path.stat().st_size > 0
+        if present:
+            result[key] = requested
+        else:
+            missing_artifacts.append(requested)
+    if outcome.status == "PASS" and missing_artifacts:
+        result.update(status="FAIL", reason="Missing requested artifact(s) or artifact is empty: " + ", ".join(missing_artifacts))
+    return result
+
+
+def execute_cases(args: argparse.Namespace, runs: list[dict], output: Path, report: dict) -> None:
+    completed = {}
+
+    def record(index: int, result: dict) -> None:
+        completed[index] = result
+        report["runs"] = [completed[i] for i in sorted(completed)]
+        report["status"] = "RUNNING"
+        write_reports(output, report)
+        print(f"{result['status']}: {result['test']} seed={result['seed']} ({result['reason']})", flush=True)
+
+    if args.run_jobs == 1:
+        for index, run in enumerate(runs):
+            record(index, run_case(args, run))
+        return
+
+    cancel = Event()
+    with ThreadPoolExecutor(max_workers=min(args.run_jobs, len(runs))) as executor:
+        try:
+            futures = {executor.submit(run_case, args, run, cancel): index for index, run in enumerate(runs)}
+            for future in as_completed(futures):
+                record(futures[future], future.result())
+        except BaseException:
+            cancel.set()
+            executor.shutdown(cancel_futures=True)
+            raise
 
 
 def read_log(path: str | Path) -> str:
@@ -370,7 +463,7 @@ def export_verilator_coverage(args: argparse.Namespace, output: Path, report: di
     directory.mkdir()
     commands = [
         [args.verilator_coverage, "--write", str(directory / "merged.dat"), *inputs],
-        [args.verilator_coverage, "--write-info", str(directory / "coverage.info"), *inputs],
+        [args.verilator_coverage, "--write-info", str(directory / "coverage.info"), str(directory / "merged.dat")],
         [args.verilator_coverage, "--annotate", str(directory / "annotated"), "--annotate-points", str(directory / "merged.dat")],
         [sys.executable, str(Path(__file__).with_name("report_coverage.py")), str(directory / "merged.dat"),
          "--lcov", str(directory / "coverage.info"), "--out", str(directory)],
@@ -448,6 +541,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--trace", action="store_true", help="Save a per-run VCD waveform using the testbench dump hook")
     p.add_argument("--uvm-home", type=Path, help="UVM root (or src directory); also reads UVM_HOME. Recent Verilator officially supports UVM2020 3.2.")
     p.add_argument("--jobs", type=int, default=2, help="Verilator C++ build parallelism (default: 2)")
+    p.add_argument("--run-jobs", type=int, default=1, help="Concurrent Verilator simulations after a single build (default: 1)")
     p.add_argument("--verilator-arg", action="append", default=[], help="Extra Verilator build argument (repeat; use --verilator-arg=--flag)")
     p.add_argument("--verilator-coverage", default="verilator_coverage", help="Path to verilator_coverage executable")
     p.add_argument("--questa-uvm-lib", default="mtiUvm", help="Questa precompiled UVM library (default: mtiUvm)")
@@ -467,8 +561,10 @@ def main(argv: list[str] | None = None) -> int:
         args.build_dir = args.build_dir.resolve()
         if args.build_dir.exists() and not args.build_dir.is_dir():
             arg_parser.error("--build-dir must be a directory")
-    if args.timeout <= 0 or args.build_timeout <= 0 or args.jobs < 1:
-        arg_parser.error("timeouts and --jobs must be positive")
+    if args.timeout <= 0 or args.build_timeout <= 0 or args.jobs < 1 or args.run_jobs < 1:
+        arg_parser.error("timeouts, --jobs and --run-jobs must be positive")
+    if args.run_jobs > 1 and args.sim != "verilator":
+        arg_parser.error("--run-jobs greater than 1 requires Verilator")
     if any(seed < 1 or seed > 2147483647 for seed in args.seeds):
         arg_parser.error("seeds must be in 1..2147483647")
     if len(args.seeds) != len(set(args.seeds)) or (args.test and len(args.test) != len(set(args.test))):
@@ -491,7 +587,7 @@ def main(argv: list[str] | None = None) -> int:
               "completion_marker": SUITE_PASS_MARKERS[args.suite],
               "source_file_list": str(source_list(args)),
               "build_directory": str(args.build_dir or output / "build"),
-              "started_utc": datetime.now(timezone.utc).isoformat(), "build": [], "runs": []}
+              "started_utc": datetime.now(timezone.utc).isoformat(), "build": [], "runs": [], "run_jobs": args.run_jobs}
     uvm_src = (find_uvm_home(args.uvm_home, args.vlog) if args.sim == "questa" else
                find_source_uvm(args.uvm_home) if args.sim == "verilator" else None)
     report["uvm_source"] = str(uvm_src) if uvm_src else None
@@ -552,26 +648,9 @@ def main(argv: list[str] | None = None) -> int:
             if not binary.is_file():
                 raise FileNotFoundError(f"Build returned without producing executable: {binary}")
             report["compiled_binary"] = {"path": str(binary), "sha256": file_digest(binary), "bytes": binary.stat().st_size}
-        for run in runs:
-            directory = Path(run["directory"])
-            directory.mkdir()
-            process = run_process(run["command"], directory, directory / "simulation.log", args.timeout)
-            outcome = classify_log(read_log(process.log), process.returncode, process.timed_out,
-                                   SUITE_PASS_MARKERS[args.suite])
-            result = {"test": run["test"], "seed": run["seed"], **asdict(process), **asdict(outcome)}
-            missing_artifacts = []
-            for key in ("coverage_file", "waveform_file"):
-                requested = run.get(key)
-                result[key] = requested if requested and Path(requested).exists() else None
-                if requested and not result[key]:
-                    missing_artifacts.append(requested)
-            if outcome.status == "PASS" and missing_artifacts:
-                result.update(status="FAIL", reason="Missing requested artifact(s): " + ", ".join(missing_artifacts))
-            report["runs"].append(result)
-            print(f"{result['status']}: {run['test']} seed={run['seed']} ({result['reason']})", flush=True)
-            # Persist after every run so interrupted regressions retain completed evidence.
-            report["status"] = "RUNNING"
-            write_reports(output, report)
+        started = time.monotonic()
+        execute_cases(args, runs, output, report)
+        report["simulation_wall_seconds"] = round(time.monotonic() - started, 3)
         coverage_ok = export_verilator_coverage(args, output, report) if args.sim == "verilator" and args.coverage else True
     except (OSError, KeyboardInterrupt) as error:
         report["status"] = "INTERRUPTED" if isinstance(error, KeyboardInterrupt) else "ERROR"

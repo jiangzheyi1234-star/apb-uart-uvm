@@ -23,11 +23,12 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 
+from run_regression import classify_log
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SUMMARY = {severity: re.compile(rf"^\s*(?:#\s*)?UVM_{severity}\s*:\s*(\d+)\s*$", re.MULTILINE)
            for severity in ("ERROR", "FATAL", "WARNING")}
-MARKER = re.compile(r"^\s*(?:#\s*)?UVM_INFO\b[^\r\n]*\[UART_UVM_TEST_PASS\]", re.MULTILINE)
 ERROR = re.compile(r"^\s*(?:#\s*)?(?:UVM_(?:ERROR|FATAL)\b(?!\s*:)|\*\*\s*(?:Error|Fatal)|%Error|(?:Error|Fatal)-\[|FATAL:)", re.MULTILINE)
 COUNTS = re.compile(r"\[SB_COUNTS\][^\r\n]*?TX=(\d+)\s+RX=(\d+)\s+resets=(\d+)\s+max_tx=(\d+)\s+max_rx=(\d+)")
 BOUNDARIES = re.compile(r"\[SB_BOUNDARIES\][^\r\n]*?TX accepted=(\d+)\s+dropped=(\d+)\s+empty_RBR_reads=(\d+)")
@@ -95,9 +96,11 @@ def validate_transcript(run: dict, transcript: str) -> dict:
     for severity, pattern in SUMMARY.items():
         values = pattern.findall(transcript)
         severities[severity.lower()] = max(map(int, values)) if values else None
-    clean = (run.get("returncode") == 0 and not run.get("timed_out", False)
-             and severities["error"] == 0 and severities["fatal"] == 0
-             and bool(MARKER.search(transcript)) and not ERROR.search(transcript))
+    test = run.get("test")
+    clean = (isinstance(test, str) and bool(test)
+             and classify_log(transcript, run.get("returncode"), run.get("timed_out", False),
+                              expected_test=test).status == "PASS"
+             and not ERROR.search(transcript))
     if run.get("status") == "PASS" and not clean:
         raise ValueError(f"Stored PASS is contradicted by its transcript: {run.get('test')} / {run.get('seed')}")
     checks = COUNTS.findall(transcript)

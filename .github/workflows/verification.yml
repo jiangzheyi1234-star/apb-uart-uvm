@@ -142,7 +142,7 @@ jobs:
           python3 py/run_linux_regression.py --rtl fixed --test uart_rx_glitch_test \
             --test uart_rx_overload_test --test uart_rx_phase_sweep_test \
             --test uart_rx_concurrent_overload_test --test uart_rx_baud_tolerance_test \
-            --seeds 1 2 3 --coverage --trace --jobs 2 \
+            --seeds 1 2 3 --coverage --trace --jobs 2 --run-jobs 3 \
             --verilator-arg=--output-groups --verilator-arg=96 \
             --verilator-arg=--output-groups-size --verilator-arg=8388608 \
             --verilator-arg=-CFLAGS --verilator-arg=-O0 \

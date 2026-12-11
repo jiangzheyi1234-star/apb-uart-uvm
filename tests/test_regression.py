@@ -21,6 +21,8 @@ CLEAN = """UVM_INFO @ 100 [UART_UVM_TEST_PASS] Scoreboard completed
 UVM_ERROR : 0
 UVM_FATAL : 0
 """
+BOUND = "UVM_INFO @ 0: reporter [RNTST] Running test uart_smoke_test...\n" + CLEAN.replace(
+    "Scoreboard completed", "uart_smoke_test completed with scoreboard checks")
 
 
 class ParserTests(unittest.TestCase):
@@ -58,6 +60,33 @@ class ParserTests(unittest.TestCase):
 
     def test_repeated_summary_must_all_be_clean(self):
         self.assertEqual(regression.classify_log("UVM_FATAL : 1\n" + CLEAN, 0).status, "FAIL")
+
+    def test_selected_test_requires_matching_start_and_unique_completion(self):
+        for prefix in ("", "# "):
+            transcript = "\r\n".join(prefix + line for line in BOUND.splitlines())
+            self.assertEqual(regression.classify_log(transcript, 0, expected_test="uart_smoke_test").status, "PASS")
+        self.assertEqual(regression.classify_log(BOUND, 0, expected_test="uart_fifo_boundary_test").status, "FAIL")
+        for transcript in (
+            BOUND.replace("[RNTST] Running test uart_smoke_test...", "[RNTST] Running test uart_fifo_boundary_test..."),
+            BOUND.replace("[UART_UVM_TEST_PASS] uart_smoke_test", "[UART_UVM_TEST_PASS] uart_smoke_test_extra"),
+            BOUND.replace("[UART_UVM_TEST_PASS]", "[UNRELATED] [UART_UVM_TEST_PASS]"),
+            "\n".join(BOUND.splitlines()[1:]),
+            BOUND + BOUND.splitlines()[1] + "\n",
+        ):
+            with self.subTest(transcript=transcript):
+                self.assertEqual(regression.classify_log(transcript, 0, expected_test="uart_smoke_test").status, "FAIL")
+
+    def test_selected_test_rejects_a_reused_or_split_severity_summary(self):
+        start, completion, header, errors, fatals = BOUND.splitlines()
+        for lines in (
+            [start, header, errors, fatals, completion],
+            [start, completion, errors, header, fatals],
+            [start, completion, header, errors, fatals, header, errors, fatals],
+            [start, completion, header, errors, fatals, fatals],
+        ):
+            with self.subTest(lines=lines):
+                self.assertEqual(regression.classify_log("\n".join(lines), 0,
+                                                         expected_test="uart_smoke_test").status, "FAIL")
 
     def test_protocol_marker_must_be_selected_explicitly_and_cannot_use_uart_pass(self):
         protocol = CLEAN.replace("UART_UVM_TEST_PASS", "APB_AGENT_TEST_PASS")
@@ -330,6 +359,50 @@ class CommandPlanTests(unittest.TestCase):
         self.assertIn(str(Path("/tmp/uart-cache") / "obj_dir"), build[0])
         self.assertEqual(runs[0]["command"][0], str(Path("/tmp/uart-cache") / "Vtb_top"))
         self.assertEqual(runs[0]["directory"], str(Path("/tmp/fresh-report") / "uart_smoke_test_seed_1"))
+
+
+class ParallelExecutionTests(unittest.TestCase):
+    def test_out_of_order_completions_are_saved_in_plan_order(self):
+        second_saved = regression.Event()
+        args = regression.parser().parse_args(["--sim", "verilator", "--run-jobs", "2"])
+        runs = [{"test": "uart_smoke_test", "seed": seed} for seed in (1, 2)]
+        snapshots = []
+
+        def simulate(_, run, cancel):
+            if run["seed"] == 1 and not second_saved.wait(3):
+                raise RuntimeError("Second simulation did not complete concurrently")
+            return {**run, "status": "PASS" if run["seed"] == 1 else "TIMEOUT", "reason": "fixture"}
+
+        def save(_, report):
+            snapshots.append([(row["seed"], row["status"]) for row in report["runs"]])
+            second_saved.set()
+
+        with patch.object(regression, "run_case", side_effect=simulate), \
+                patch.object(regression, "write_reports", side_effect=save), \
+                contextlib.redirect_stdout(io.StringIO()):
+            regression.execute_cases(args, runs, Path("."), {})
+        self.assertEqual(snapshots, [[(2, "TIMEOUT")], [(1, "PASS"), (2, "TIMEOUT")]])
+
+    def test_runner_failure_signals_active_simulation_to_stop(self):
+        first_started = regression.Event()
+        first_cancelled = regression.Event()
+        args = regression.parser().parse_args(["--sim", "verilator", "--run-jobs", "2"])
+        runs = [{"test": "uart_smoke_test", "seed": seed} for seed in (1, 2)]
+
+        def simulate(_, run, cancel):
+            if run["seed"] == 1:
+                first_started.set()
+                if cancel.wait(3):
+                    first_cancelled.set()
+                raise InterruptedError("fixture stop")
+            if not first_started.wait(3):
+                raise RuntimeError("First simulation did not start concurrently")
+            raise OSError("fixture runner failure")
+
+        with patch.object(regression, "run_case", side_effect=simulate), \
+                self.assertRaisesRegex(OSError, "fixture runner failure"):
+            regression.execute_cases(args, runs, Path("."), {})
+        self.assertTrue(first_cancelled.is_set())
 
 
 if __name__ == "__main__":
